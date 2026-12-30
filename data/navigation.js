@@ -19,7 +19,15 @@ Object.assign(titles, {
   words: "Словарь",
   saved: "Избранное",
 });
-for (const [id, v] of Object.entries(lessons)) titles[id] = v[0];
+const publishedGuides = guideRecords.filter(g => g.status === "published").sort((a,b) => a.order-b.order);
+const lessons = Object.fromEntries(publishedGuides.map(g => [g.id,g]));
+function guidesIn(section) {
+  return publishedGuides.filter(g => g.section === section).map(g => g.id);
+}
+for (const guide of publishedGuides) {
+  titles[guide.id] = guide.title;
+  if (guide.card) grammarCards[guide.id] = [guide.card.question, guide.card.example];
+}
 for (const id of keys) titles[id] = entries[id].base;
 titles.parts = "Части речи и члены предложения";
 titles.basicOrder = "Базовый порядок слов";
@@ -30,8 +38,9 @@ const groups = [
     "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
     {
       Обзор: ["topics"],
-      Основы: ["parts", "basicOrder", "be", "articles", "timeprep", "ability"],
-      Предложение: ["order", "there", "voice"],
+      Основы: ["parts", "basicOrder", ...guidesIn("Основы")],
+      Местоимения: guidesIn("Местоимения"),
+      Предложение: ["order", ...guidesIn("Предложение"), "voice"],
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
     },
   ],
@@ -39,9 +48,9 @@ const groups = [
     "Лексика",
     "M3 5h12v10H8l-5 4zM18 9h3v12l-4-3h-6",
     {
-      "Глаголы и предлоги": ["phrase", "lookverbs"],
-      Сочетаемость: ["collocations"],
-      "Близкие глаголы": ["saytell", "bringtake"],
+      "Глаголы и предлоги": ["phrase", ...guidesIn("Глаголы и предлоги")],
+      Сочетаемость: guidesIn("Сочетаемость"),
+      "Близкие глаголы": guidesIn("Близкие глаголы"),
     },
   ],
   [

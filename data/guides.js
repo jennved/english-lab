@@ -1,0 +1,519 @@
+// Формат описан в docs/architecture/guides.md. Правильный ответ не зависит от порядка вариантов.
+const guideRecords = [
+  {
+    "id": "saytell",
+    "title": "Say или tell",
+    "section": "Близкие глаголы",
+    "order": 0,
+    "intro": "Сравните две формы передачи одного сообщения.",
+    "examples": [
+      {
+        "label": "say",
+        "line": "Mia <em>said</em> she was tired.",
+        "translation": "Мия сказала, что устала.",
+        "explanation": "После said сразу идёт сообщение."
+      },
+      {
+        "label": "tell",
+        "line": "Mia <em>told</em> me she was tired.",
+        "translation": "Мия сказала мне, что устала.",
+        "explanation": "В этой конструкции после told указываем, кому передали сообщение."
+      },
+      {
+        "label": "say to",
+        "line": "Mia <em>said</em> to me, “I’m tired.”",
+        "translation": "Мия сказала мне «Я устала».",
+        "explanation": "С say перед адресатом ставим to."
+      }
+    ],
+    "quiz": {
+      "prompt": "She ___ us that the train was late.",
+      "choices": [
+        "said",
+        "told"
+      ],
+      "answer": "told",
+      "explanation": "Перед us без предлога в этом предложении нужен told."
+    },
+    "next": "say",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/say-or-tell",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "bringtake",
+    "title": "Bring или take",
+    "section": "Близкие глаголы",
+    "order": 10,
+    "intro": "Выберите направление движения относительно говорящего.",
+    "examples": [
+      {
+        "label": "Сюда",
+        "line": "Please <em>bring</em> the book here.",
+        "translation": "Принеси сюда книгу, пожалуйста.",
+        "explanation": "Книга движется к говорящему."
+      },
+      {
+        "label": "Отсюда",
+        "line": "Please <em>take</em> the book to school.",
+        "translation": "Отнеси книгу в школу, пожалуйста.",
+        "explanation": "Книгу уносят от говорящего в другое место."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я здесь. Can you ___ my bag here?",
+      "choices": [
+        "take",
+        "bring"
+      ],
+      "answer": "bring",
+      "explanation": "Сумку просят принести к говорящему."
+    },
+    "next": "bring",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/bring-or-take",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "be",
+    "title": "Глагол to be",
+    "section": "Основы",
+    "order": 20,
+    "card": {
+      "question": "Как сказать, кто я и где я?",
+      "example": "I am at home."
+    },
+    "intro": "Выберите, кто сейчас дома.",
+    "examples": [
+      {
+        "label": "I",
+        "line": "I <i>am</i> at home.",
+        "translation": "Я дома.",
+        "explanation": "С I используем am."
+      },
+      {
+        "label": "She",
+        "line": "She <i>is</i> at home.",
+        "translation": "Она дома.",
+        "explanation": "С he, she и it используем is."
+      },
+      {
+        "label": "They",
+        "line": "They <i>are</i> at home.",
+        "translation": "Они дома.",
+        "explanation": "С you, we и they используем are."
+      }
+    ],
+    "quiz": {
+      "prompt": "We ___ ready.",
+      "choices": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "С we, you и they используем are."
+    },
+    "next": "order",
+    "source": null,
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "articles",
+    "title": "Артикли a и an",
+    "section": "Основы",
+    "order": 30,
+    "card": {
+      "question": "Как выбрать a или an?",
+      "example": "an hour · a university"
+    },
+    "intro": "Какой звук слышен в начале следующего слова?",
+    "examples": [
+      {
+        "label": "book",
+        "line": "<i>a</i> book",
+        "translation": "книга",
+        "explanation": "Перед согласным звуком /b/ ставим a."
+      },
+      {
+        "label": "apple",
+        "line": "<i>an</i> apple",
+        "translation": "яблоко",
+        "explanation": "Перед гласным звуком /æ/ ставим an."
+      },
+      {
+        "label": "hour",
+        "line": "<i>an</i> hour",
+        "translation": "час",
+        "explanation": "Буква h не произносится. Слово начинается с гласного звука."
+      },
+      {
+        "label": "university",
+        "line": "<i>a</i> university",
+        "translation": "университет",
+        "explanation": "Начальный звук /j/ — согласный, как «й»."
+      }
+    ],
+    "quiz": {
+      "prompt": "It takes ___ hour.",
+      "choices": [
+        "a",
+        "an"
+      ],
+      "answer": "an",
+      "explanation": "В hour буква h не произносится, поэтому an."
+    },
+    "next": "be",
+    "source": null,
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "timeprep",
+    "title": "Предлоги времени",
+    "section": "Основы",
+    "order": 40,
+    "card": {
+      "question": "Как указать день или время?",
+      "example": "on Monday · at nine"
+    },
+    "intro": "Выберите, когда начинается занятие.",
+    "examples": [
+      {
+        "label": "Время",
+        "line": "The class starts <em>at</em> nine.",
+        "translation": "Занятие начинается в девять.",
+        "explanation": "Для точного времени используем at."
+      },
+      {
+        "label": "День",
+        "line": "The class starts <em>on</em> Monday.",
+        "translation": "Занятие начинается в понедельник.",
+        "explanation": "Перед названием дня недели ставим on."
+      },
+      {
+        "label": "Месяц",
+        "line": "The class starts <em>in</em> May.",
+        "translation": "Занятие начинается в мае.",
+        "explanation": "Перед названием месяца ставим in."
+      }
+    ],
+    "quiz": {
+      "prompt": "We meet ___ Friday.",
+      "choices": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": "on",
+      "explanation": "Friday — день недели, поэтому on Friday."
+    },
+    "next": "articles",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "ability",
+    "title": "Модальный глагол can",
+    "section": "Основы",
+    "order": 50,
+    "card": {
+      "question": "Как сказать, что я умею делать?",
+      "example": "I can swim."
+    },
+    "intro": "Измените тип предложения. Обратите внимание на место can.",
+    "examples": [
+      {
+        "label": "Утверждение",
+        "line": "She <i>can</i> <em>swim</em>.",
+        "translation": "Она умеет плавать.",
+        "explanation": "После can используем глагол без to. Даже с she у swim нет окончания -s."
+      },
+      {
+        "label": "Вопрос",
+        "line": "<i>Can</i> she <em>swim</em>?",
+        "translation": "Она умеет плавать?",
+        "explanation": "Переносим can перед подлежащим. Does здесь не нужен."
+      },
+      {
+        "label": "Отрицание",
+        "line": "She <i>can</i><strong>not</strong> <em>swim</em>.",
+        "translation": "Она не умеет плавать.",
+        "explanation": "В полной форме cannot пишется слитно. Сокращённая форма — can’t."
+      }
+    ],
+    "quiz": {
+      "prompt": "Can he ___ a bike?",
+      "choices": [
+        "rides",
+        "ride",
+        "to ride"
+      ],
+      "answer": "ride",
+      "explanation": "После can ставим начальную форму ride без to."
+    },
+    "next": "order",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/can",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "lookverbs",
+    "title": "Сочетания с look",
+    "section": "Глаголы и предлоги",
+    "order": 50,
+    "intro": "Замените слово после look и сравните значения.",
+    "examples": [
+      {
+        "label": "at",
+        "line": "I <em>look at</em> the dog.",
+        "translation": "Я смотрю на собаку.",
+        "explanation": "Look at означает направить взгляд на кого-то или что-то."
+      },
+      {
+        "label": "for",
+        "line": "I <em>look for</em> the dog.",
+        "translation": "Я ищу собаку.",
+        "explanation": "Look for означает пытаться найти."
+      },
+      {
+        "label": "after",
+        "line": "I <em>look after</em> the dog.",
+        "translation": "Я присматриваю за собакой.",
+        "explanation": "Look after означает заботиться или присматривать."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я ищу ключи. I’m looking ___ my keys.",
+      "choices": [
+        "after",
+        "at",
+        "for"
+      ],
+      "answer": "for",
+      "explanation": "Поиск передаёт сочетание look for."
+    },
+    "next": "phrase",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/look",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "there",
+    "title": "There is и there are",
+    "section": "Предложение",
+    "order": 70,
+    "card": {
+      "question": "Как сказать, что где-то что-то есть?",
+      "example": "There are two books."
+    },
+    "intro": "Расскажите, что лежит на столе. Измените количество предметов.",
+    "examples": [
+      {
+        "label": "Одна книга",
+        "line": "There <i>is</i> a book on the desk.",
+        "translation": "На столе лежит книга.",
+        "explanation": "Один предмет — is. Перед book нужен артикль a."
+      },
+      {
+        "label": "Две книги",
+        "line": "There <i>are</i> two books on the desk.",
+        "translation": "На столе лежат две книги.",
+        "explanation": "Несколько предметов — are. У books появляется окончание -s."
+      },
+      {
+        "label": "Вода",
+        "line": "There <i>is</i> some water on the desk.",
+        "translation": "На столе есть вода.",
+        "explanation": "Здесь water обозначает вещество. С неисчисляемым существительным используем is."
+      }
+    ],
+    "quiz": {
+      "prompt": "There ___ three cups on the table.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "Three cups — множественное число. Нужна форма are."
+    },
+    "next": "be",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-s-and-there-are",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "collocations",
+    "title": "Make или do",
+    "section": "Сочетаемость",
+    "order": 80,
+    "intro": "Выберите дополнение и сравните сочетания.",
+    "examples": [
+      {
+        "label": "homework",
+        "line": "I <em>do</em> my homework.",
+        "translation": "Я делаю домашнее задание.",
+        "explanation": "Делать домашнее задание — do homework."
+      },
+      {
+        "label": "breakfast",
+        "line": "I <em>make</em> breakfast.",
+        "translation": "Я готовлю завтрак.",
+        "explanation": "Готовить завтрак — make breakfast."
+      },
+      {
+        "label": "a mistake",
+        "line": "I <em>make</em> a mistake.",
+        "translation": "Я допускаю ошибку.",
+        "explanation": "Совершать ошибку — make a mistake."
+      }
+    ],
+    "quiz": {
+      "prompt": "I ___ my homework after school.",
+      "choices": [
+        "make",
+        "do"
+      ],
+      "answer": "do",
+      "explanation": "С homework используем do."
+    },
+    "next": "phrase",
+    "source": null,
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "personal",
+    "title": "Личные местоимения",
+    "section": "Местоимения",
+    "order": 90,
+    "card": {
+      "question": "Когда выбирать I, а когда me?",
+      "example": "She sees him. He sees her."
+    },
+    "intro": "Сравните две роли. Сначала местоимение отвечает на вопрос «кто видит?», затем — «кого видит Сэм?».",
+    "examples": [
+      {
+        "label": "I / me",
+        "line": "<b>I</b> see Sam. Sam sees <b>me</b>.",
+        "translation": "Я вижу Сэма. Сэм видит меня.",
+        "explanation": "I обозначает того, кто видит. Me обозначает того, кого видят."
+      },
+      {
+        "label": "you / you",
+        "line": "<b>You</b> see Sam. Sam sees <b>you</b>.",
+        "translation": "Ты видишь Сэма. Сэм видит тебя.",
+        "explanation": "Форма you одинакова в обеих ролях. Она подходит и при обращении к нескольким людям."
+      },
+      {
+        "label": "he / him",
+        "line": "<b>He</b> sees Sam. Sam sees <b>him</b>.",
+        "translation": "Он видит Сэма. Сэм видит его.",
+        "explanation": "После he в Present Simple глагол принимает форму sees. После глагола в роли дополнения используем him."
+      },
+      {
+        "label": "she / her",
+        "line": "<b>She</b> sees Sam. Sam sees <b>her</b>.",
+        "translation": "Она видит Сэма. Сэм видит её.",
+        "explanation": "She — подлежащее. Her здесь отвечает на вопрос «кого?»."
+      },
+      {
+        "label": "it / it",
+        "line": "<b>It</b> sees Sam. Sam sees <b>it</b>.",
+        "translation": "Котёнок видит Сэма. Сэм видит его.",
+        "explanation": "Здесь it заменяет слово kitten (котёнок). В обеих ролях можно использовать it."
+      },
+      {
+        "label": "we / us",
+        "line": "<b>We</b> see Sam. Sam sees <b>us</b>.",
+        "translation": "Мы видим Сэма. Сэм видит нас.",
+        "explanation": "В роли подлежащего используем we. После see и после предлога, например with us, нужна форма us."
+      },
+      {
+        "label": "they / them",
+        "line": "<b>They</b> see Sam. Sam sees <b>them</b>.",
+        "translation": "Они видят Сэма. Сэм видит их.",
+        "explanation": "Здесь речь о нескольких людях. They обозначает группу, которая видит Сэма, а them — группу, которую видит Сэм."
+      }
+    ],
+    "quiz": {
+      "prompt": "Мия рядом. Sam can see ___.",
+      "choices": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "answer": "her",
+      "explanation": "Мия — та, кого видит Сэм. После see здесь нужна объектная форма her."
+    },
+    "next": "possessives",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "possessives",
+    "title": "Притяжательные формы",
+    "section": "Местоимения",
+    "order": 100,
+    "card": {
+      "question": "Когда ставить my, а когда mine?",
+      "example": "my book · mine"
+    },
+    "intro": "Перед существительным нужна форма вроде my. Если из контекста понятно, о каком предмете речь, всю группу my book можно заменить словом mine.",
+    "examples": [
+      {
+        "label": "I",
+        "line": "This is <b>my</b> book. This book is <b>mine</b>.",
+        "translation": "Это моя книга. Эта книга — моя.",
+        "explanation": "My стоит перед book. Mine заменяет сочетание my book."
+      },
+      {
+        "label": "you",
+        "line": "This is <b>your</b> book. This book is <b>yours</b>.",
+        "translation": "Это твоя книга. Эта книга — твоя.",
+        "explanation": "В конце yours пишем s без апострофа."
+      },
+      {
+        "label": "he",
+        "line": "This is <b>his</b> book. This book is <b>his</b>.",
+        "translation": "Это его книга. Эта книга — его.",
+        "explanation": "Обе формы совпадают. Роль понятна по соседним словам."
+      },
+      {
+        "label": "she",
+        "line": "This is <b>her</b> book. This book is <b>hers</b>.",
+        "translation": "Это её книга. Эта книга — её.",
+        "explanation": "Her определяет слово book. Hers употребляется самостоятельно."
+      },
+      {
+        "label": "we",
+        "line": "This is <b>our</b> book. This book is <b>ours</b>.",
+        "translation": "Это наша книга. Эта книга — наша.",
+        "explanation": "Перед book используем our, самостоятельно — ours."
+      },
+      {
+        "label": "they",
+        "line": "This is <b>their</b> book. This book is <b>theirs</b>.",
+        "translation": "Это их книга. Эта книга — их.",
+        "explanation": "Their стоит перед существительным. Theirs заменяет всю группу."
+      }
+    ],
+    "quiz": {
+      "prompt": "Это наша комната. This room is ___.",
+      "choices": [
+        "we",
+        "our",
+        "ours"
+      ],
+      "answer": "ours",
+      "explanation": "После пропуска нет существительного. Всю группу our room заменяет ours."
+    },
+    "next": "personal",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc",
+    "status": "published",
+    "review": "rule-checked"
+  }
+];
