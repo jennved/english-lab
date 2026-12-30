@@ -47,6 +47,26 @@ function timeExample(aspect, period) {
   return `${cap(p)} ${helper ? '<span class="helper">'+helper+'</span> ' : ''}<span class="action">${verb}</span> ${endings[aspect][period]}.`;
 }
 
+function timeTranslation(aspect, period, subject) {
+  const [who, present, past, future, suffix] = {
+    I: ["Я", "работаю", "работал(а)", "буду", "(а)"],
+    you: ["Вы", "работаете", "работали", "будете", "и"],
+    he: ["Он", "работает", "работал", "будет", ""],
+    she: ["Она", "работает", "работала", "будет", "а"],
+    it: ["Оно", "работает", "работало", "будет", "о"],
+    we: ["Мы", "работаем", "работали", "будем", "и"],
+    they: ["Они", "работают", "работали", "будут", "и"],
+  }[subject];
+  const finish = {I:"разберу",you:"разберёте",he:"разберёт",she:"разберёт",
+    it:"разберёт",we:"разберём",they:"разберут"}[subject];
+  return [
+    [`${who} ${past} вчера.`, `${who} ${present} каждый день.`, `${who} ${future} работать завтра.`],
+    [`Вчера в пять ${who.toLowerCase()} ${past}.`, `${who} сейчас ${present}.`, `Завтра в пять ${who.toLowerCase()} ${future} работать.`],
+    [`Вчера к полудню ${who.toLowerCase()} уже разобрал${suffix} весь список.`, `${who} уже разобрал${suffix} весь список.`, `К пятнице ${who.toLowerCase()} ${finish} весь список.`],
+    [`Вчера к полудню ${who.toLowerCase()} ${past} уже два часа.`, `${who} ${present} уже два часа.`, `Завтра к полудню ${who.toLowerCase()} ${future} работать уже два часа.`],
+  ][aspect][period];
+}
+
 function tenseOverview() {
   page.innerHTML = `<div class="row" role="group" aria-label="Местоимение">
     ${["I","you","he","she","it","we","they"].map(s =>
@@ -55,7 +75,9 @@ function tenseOverview() {
     <p class="timeKey">Точка — завершённое действие. Кружок — повторение или план. Волна — процесс. Цветная черта — момент, с которым сравниваем действие.</p>
     <div class="timeGrid">${aspects.map((name,i) => times.map((period,j) =>
       `<a class="timeTile" href="#tense${j}${i}"><strong>${period} ${name}</strong>
-      ${timeFigure(i,j)}<div>${timeExample(i,j)}</div></a>`).join("")).join("")}</div>`;
+      <div lang="en">${timeExample(i,j)}</div>
+      <span class="translation">${timeTranslation(i,j,p)}</span>
+      ${timeFigure(i,j)}</a>`).join("")).join("")}</div>`;
   animateTimes();
 }
 
