@@ -10,6 +10,8 @@ with sync_playwright() as pw:
         assert page.locator('.timeTile').count()==12
         for subject, phrase in [('I','I am working'),('she','She has worked'),('they','They work every day')]:
             page.click(f'[data-p="{subject}"]')
+            assert page.locator('.timeTile > strong + div + .translation + figure').count()==12
+            assert {'I':'Я работаю','she':'Она работает','they':'Они работают'}[subject] in page.locator('.translation').nth(1).inner_text()
             assert phrase in page.inner_text('.timeGrid')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.click('.timeTile[href="#tense13"]')
