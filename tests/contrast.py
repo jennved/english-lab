@@ -1,7 +1,6 @@
 """Run with python tests/contrast.py using Playwright and Chromium."""
-from pathlib import Path
+from local_site import load
 from playwright.sync_api import sync_playwright
-source = Path(__file__).resolve().parents[1] / 'prototypes/sidebar.html'
 audit = """() => {
  const issues = new Set();
  function luminance(color){
@@ -43,7 +42,7 @@ with sync_playwright() as pw:
     for width in (375,1440):
         for light in (False,True):
             page=browser.new_page(viewport=dict(width=width,height=920))
-            page.set_content(source.read_text())
+            load(page)
             if light: page.click('#theme')
             page.set_default_timeout(2500)
             page.click(".catalog a[href='#be']")
