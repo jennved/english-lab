@@ -17,6 +17,7 @@ function openPage() {
     draw();
   } else if (group === 3) dictionary(route === "words" ? null : route);
   else if (route === "parts") partsLesson();
+  else if (route === "basicOrder") basicOrderLesson();
   else if (lessons[route]) lesson();
   else if (route === "saved")
     page.innerHTML =

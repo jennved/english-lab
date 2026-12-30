@@ -1,5 +1,5 @@
 const topics = {
-  order: ["Порядок слов", "Вопросы с do и does", "вопросы word order"],
+  order: ["Вопросы с do и does", "Вопросы с do и does", "вопросы word order"],
   voice: ["Активный и пассивный залог", "Active & Passive Voice", "залоги"],
   phrase: ["Фразовые глаголы", "Look after", "заботиться присматривать"],
 };
@@ -261,6 +261,7 @@ const sentenceSets = [
 ];
 const grammarCards = {
   parts: ["Какую роль играет каждое слово?", "She reads books daily."],
+  basicOrder: ["Кто совершает действие и на кого оно направлено?", "Mia helps Leo. · SVO"],
   be: ["Как сказать, кто я и где я?", "I am at home."],
   articles: ["Как выбрать a или an?", "an hour · a university"],
   timeprep: ["Как указать день или время?", "on Monday · at nine"],
@@ -270,3 +271,10 @@ const grammarCards = {
   voice: ["Как перенести внимание на результат?", "Lunch is prepared by the chef."],
   tenses: ["Как выбрать время действия?", "Past · Present · Future"],
 };
+
+// В каждом примере оба имени могут быть подлежащим. Перестановка меняет смысл.
+const orderExamples = [
+  { words: ["Mia", "helps", "Leo"], translations: ["Мия помогает Лео.", "Лео помогает Мии."] },
+  { words: ["Max", "calls", "Anna"], translations: ["Макс звонит Анне.", "Анна звонит Максу."] },
+  { words: ["Kate", "sees", "Tom"], translations: ["Кейт видит Тома.", "Том видит Кейт."] }
+];

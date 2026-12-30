@@ -22,6 +22,7 @@ Object.assign(titles, {
 for (const [id, v] of Object.entries(lessons)) titles[id] = v[0];
 for (const id of keys) titles[id] = entries[id].base;
 titles.parts = "Части речи и члены предложения";
+titles.basicOrder = "Базовый порядок слов";
 const groups = [
   ["Главная", "M2 6l10-4 10 4-10 4zM2 12l10 4 10-4M2 18l10 4 10-4", { Платформа: ["home"] }],
   [
@@ -29,7 +30,7 @@ const groups = [
     "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
     {
       Обзор: ["topics"],
-      Основы: ["parts", "be", "articles", "timeprep", "ability"],
+      Основы: ["parts", "basicOrder", "be", "articles", "timeprep", "ability"],
       Предложение: ["order", "there", "voice"],
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
     },
