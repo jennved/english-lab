@@ -42,7 +42,7 @@ function partsLesson() {
  <div class="study"><section><h2 id="kind"></h2><p id="role"></p><div class="options" id="swap"></div><p id="why" aria-live="polite"></p></section>
  <section><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
  <div class="options" id="trial"><button>Подлежащее</button><button>Сказуемое</button><button>Дополнение</button></div><p role="status" id="reply"></p></section></div>
- <footer><a href="#topics" class="link">Каталог грамматики</a><a href="#tense10">Present Simple →</a></footer>`;
+ <footer><a href="#topics" class="link">Каталог грамматики</a><a href="#basicOrder">Базовый порядок слов →</a></footer>`;
   const tokens = [...page.querySelectorAll("#tokens button")];
   // Временное наречие оставляем в конце для обоих вариантов.
   function render() {
@@ -119,4 +119,98 @@ function grammarCatalog() {
    .join("")}</section>`,
    )
    .join("")}</div>`;
+}
+
+function basicOrderLesson() {
+  page.innerHTML = `
+    <p class="lead">В обычном утверждении с прямым дополнением сначала называем того, кто действует, затем действие и его объект.</p>
+    <div class="study">
+      <section>
+        <h2>Кто кому помогает?</h2>
+        <div id="roles" class="order-words" aria-live="polite"></div>
+        <p id="translated"></p>
+        <button class="cta" id="reverse">Поменять имена местами</button>
+        <p id="explain"></p>
+        <p>У некоторых глаголов дополнение не требуется. Например, в <span lang="en">Mia <em>smiles</em>.</span> есть только подлежащее и сказуемое. Мия улыбается.</p>
+      </section>
+      <section>
+        <h2>Соберите предложение</h2>
+        <div id="orderTasks" class="options"></div>
+        <p class="question" id="goal"></p>
+        <p>Нажмите на два слова, чтобы поменять их местами. Начните с того, кто выполняет действие.</p>
+        <div class="order-words" id="arrange" lang="en"></div>
+        <button class="cta" id="verify">Проверить</button>
+        <button class="link" id="restart">Сначала</button>
+        <p role="status" id="orderHint"></p>
+      </section>
+    </div>
+    <footer><a class="link" href="#order">Вопросы с do и does →</a>
+    <a href="https://dictionary.cambridge.org/grammar/british-grammar/clauses" target="_blank" rel="noopener noreferrer">Cambridge Grammar · Clauses</a></footer>`;
+
+  let reversed = false;
+  function demonstrate() {
+    const { words, translations } = orderExamples[0];
+    const [who, verb, whom] = reversed ? [...words].reverse() : words;
+    $("#roles").innerHTML = `<span><small>Кто?</small>${who}</span>
+      <span><small>Что делает?</small><em>${verb}</em></span>
+      <span><small>Кому?</small>${whom}.</span>`;
+    $("#translated").textContent = translations[Number(reversed)];
+    $("#explain").textContent = `${who} — подлежащее, ${whom} — дополнение. Оба имени стоят в единственном числе, поэтому форма helps сохраняется.`;
+  }
+  $("#reverse").onclick = () => { reversed = !reversed; demonstrate(); };
+  demonstrate();
+
+  const hint = $("#orderHint");
+  let task, target, arrangement, selected;
+  function start(index) {
+    task = index;
+    const item = orderExamples[index];
+    target = index === 1 ? item.words : [...item.words].reverse();
+    arrangement = [target[1], target[2], target[0]];
+    selected = null;
+    hint.textContent = "";
+    $("#goal").textContent = item.translations[Number(index !== 1)];
+    [...$("#orderTasks").children].forEach((b,i) => b.setAttribute("aria-pressed", i === index));
+    refresh();
+  }
+  function refresh() {
+    [...$("#arrange").children].forEach((b,i) => {
+      b.textContent = arrangement[i];
+      b.setAttribute("aria-pressed", selected === i);
+    });
+  }
+  function swap(i) {
+    hint.textContent = "";
+    if (selected === null) selected = i;
+    else {
+      [arrangement[i], arrangement[selected]] = [arrangement[selected], arrangement[i]];
+      selected = null;
+    }
+    refresh();
+  }
+  orderExamples.forEach((item,i) => {
+    const tab = document.createElement("button");
+    tab.textContent = "№ " + (i+1);
+    tab.onclick = () => start(i);
+    $("#orderTasks").append(tab);
+  });
+
+  orderExamples[0].words.forEach((_,i) => {
+    const word = document.createElement("button");
+    word.onclick = () => swap(i);
+    $("#arrange").append(word);
+  });
+  $("#restart").onclick = () => start(task);
+  $("#verify").onclick = () => {
+    selected = null;
+    refresh();
+    if (arrangement[1] !== target[1]) {
+      hint.textContent = "Поставьте глагол " + target[1] + " между именами.";
+    } else if (arrangement[0] !== target[0]) {
+      hint.textContent = "Так тоже можно сказать, но смысл изменился. Сейчас действие выполняет " + arrangement[0] + ". Сверьтесь с переводом.";
+    } else {
+      hint.textContent = "Верно! " + arrangement.join(" ") + ". " + $("#goal").textContent;
+    }
+  };
+  start(0);
 }
