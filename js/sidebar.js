@@ -32,8 +32,8 @@ function renderNav() {
     "</button>";
   $("nav a").insertAdjacentHTML("afterend", '<button id="theme"></button>');
   updateTheme();
-  $("#expand").hidden = group === 3;
-  $("#expand").style.display = group === 3 ? "none" : "grid";
+  $("#expand").hidden = group === dictionaryGroup;
+  $("#expand").style.display = group === dictionaryGroup ? "none" : "grid";
   $("#expand").onclick = () => toggle(!body.classList.contains("closed"));
   $("header span").textContent = groups[group][0];
   input.value = "";
@@ -41,7 +41,7 @@ function renderNav() {
 }
 function renderTree() {
   const query = input.value.trim().toLowerCase();
-  if (group === 3 && !query) {
+  if (group === dictionaryGroup && !query) {
     tree.innerHTML = "";
     return;
   }
@@ -134,7 +134,7 @@ $("nav").onclick = (e) => {
   const target = e.target.closest("a");
   if (!target) return;
   e.preventDefault();
-  if (target.dataset.group === "3") {
+  if (target.hash === "#words") {
     lastQuery = "";
     if (location.hash === "#words") openPage();
     else location.hash = "words";
@@ -144,7 +144,7 @@ $("nav").onclick = (e) => {
   renderNav();
   toggle(false);
   if (!mobile.matches || !group) location.hash = target.hash;
-  if ((!group || group === 6) && mobile.matches) {
+  if ((!group || target.hash === "#saved") && mobile.matches) {
     location.hash = target.hash;
     toggle(true);
   }

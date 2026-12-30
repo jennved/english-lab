@@ -66,19 +66,21 @@ function paint() {
     page.innerHTML =
       "<p>В общем вопросе в Present Simple с глаголом work порядок такой</p><h2><i>Do / Does</i> + кто + <em>work</em> + где?</h2>" +
       example();
-  else if (route === "voice")
-    page.innerHTML =
-      "<section><small>Исходное предложение</small><h2>The chef prepares lunch.</h2>" +
-      options(["Активный", "Пассивный"], passive, "changeVoice") +
-      '<div class="line" aria-live="polite">' +
-      (passive
-        ? "Lunch <i>is</i> <em>prepared</em> by the chef."
-        : "The chef <em>prepares</em> lunch.") +
-      "</div><p>" +
-      (passive
-        ? "Теперь lunch — подлежащее. Добавляем is и третью форму глагола, prepared."
-        : "Подлежащее the chef называет того, кто готовит обед.") +
-      "</p></section>";
+  else if (route === "voice") {
+    const e=voiceExamples[voiceIndex];
+    const agent=e.subject.replace(/^The /,"the ");
+    const object=e.object[0].toUpperCase()+e.object.slice(1);
+    page.innerHTML=`<p class="lead">Смените залог и проследите, что становится подлежащим. Время действия сохраняется.</p>
+    ${options(voiceExamples.map(x=>x.label),voiceIndex,"chooseVoiceExample")}
+    <p>${e.translation}</p>
+    ${options(["Активный","Пассивный"],passive,"changeVoice")}
+    <div aria-live="polite"><div class="line" lang="en">${passive
+      ? `${object} <i>${e.passive}</i> <em>${e.participle}</em> by ${agent}.`
+      : `${e.subject} <em>${e.verb}</em> ${e.object}.`}</div>
+    <p>${passive
+      ? `Теперь подлежащее — ${object}. Форма be — ${e.passive}, третья форма глагола — ${e.participle}. После by указан исполнитель.`
+      : `Подлежащее ${e.subject} называет исполнителя. В пассиве на первое место перейдёт ${e.object}.`}</p></div>`;
+  }
   else if (route === "phrase")
     page.innerHTML =
       "<section><h2>Кто присматривает за сестрой?</h2>" +
@@ -107,4 +109,10 @@ function paint() {
       '">← ' +
       (topics[route] ? "Все темы" : "Словарь") +
       "</a>";
+}
+
+let voiceIndex = 0;
+function chooseVoiceExample(index) {
+  voiceIndex = index;
+  paint();
 }

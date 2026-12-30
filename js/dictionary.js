@@ -44,7 +44,7 @@ function displayEntry(id) {
     `<h2>${e.base}</h2><small>${e.type || "Глагол"}</small><div class="meaning">${e.ru}</div>
  ${nouns[id] ? "<p><small>Существительное</small><br>" + nouns[id] + "</p>" : ""}
  ${e.forms ? '<div class="forms">' + e.forms.map((v, i) => "<span><small>" + labels[i] + "</small><em>" + v + "</em></span>").join("") + "</div>" + options(["Прошедшее", "Настоящее", "Будущее"], 1, "shiftTime") : ""}
- <div id="sentence"></div><a class="link" href="#${e.topic}">${titles[e.topic]} →</a>`;
+ <div id="sentence"></div>${titles[e.topic] ? `<a class="link" href="#${e.topic}">${titles[e.topic]} →</a>` : ""}`;
   if (e.forms) shiftTime(1);
   else
     $("#sentence").innerHTML =
