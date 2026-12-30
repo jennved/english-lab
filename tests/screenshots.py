@@ -14,6 +14,8 @@ with sync_playwright() as pw:
         ('pronouns-mobile', 'possessives', 390, 844, True),
         ('word-order', 'basicOrder', 1440, 900, False),
         ('word-order-mobile', 'basicOrder', 390, 844, True),
+        ('overview', 'tenses', 1440, 1000, False),
+        ('overview-mobile', 'tenses', 375, 840, True),
         ('tenses', 'tense10', 1440, 1000, False),
         ('sentence', 'parts', 390, 844, False),
         ('lesson', 'ability', 390, 844, True),
