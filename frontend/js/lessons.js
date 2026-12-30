@@ -1,11 +1,11 @@
 function lesson(n = 0) {
-  const [, intro, variants, next] = lessons[route];
+  const {intro, examples, next, source, quiz} = lessons[route];
 
-  const [prompt, choices, , , source] = checks[route];
+  const {prompt,choices} = quiz;
   page.innerHTML = `<p class="lead">${intro}</p>
  <div class="study"><section><h2>Попробуйте сами</h2>
  ${options(
-   variants.map((v) => v[0]),
+   examples.map(example => example.label),
    n,
    "selectVariant",
  )}
@@ -13,24 +13,24 @@ function lesson(n = 0) {
  <section><h2>Проверьте себя</h2><p class="question">${prompt}</p>
  ${options(choices, -1, "grade")}<p role="status" id="feedback">Выберите подходящий вариант.</p></section></div>
  <footer><a class="link" href="#${next}">${titles[next]} →</a>
- ${source ? '<a href="https://dictionary.cambridge.org/grammar/british-grammar/' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+ ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
   selectVariant(n);
 }
 function selectVariant(n) {
-  const [, line, reason, translation] = lessons[route][2][n];
+  const {line, explanation: reason, translation} = lessons[route].examples[n];
   page
     .querySelectorAll(".study section:first-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
   $("#sample").innerHTML =
-    `<div class="line">${line}</div><p class="translation">${translation || translations[route][n]}</p><p>${reason}</p>`;
+    `<div class="line">${line}</div><p class="translation">${translation}</p><p>${reason}</p>`;
 }
 function grade(n) {
-  const [prompt, choices, key, reason] = checks[route];
+  const {prompt, choices, answer, explanation: reason} = lessons[route].quiz;
   page
     .querySelectorAll(".study section:last-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
   $(".question").textContent = prompt.replace("___", choices[n]);
-  $("#feedback").textContent = (n === key ? "Верно. " : "Попробуйте ещё раз. ") + reason;
+  $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
 }
 function partsLesson() {
   const choices = [0, 0, 0, 0];

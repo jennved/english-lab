@@ -8,6 +8,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
+        ('pronouns', 'personal', 1440, 900, False),
+        ('pronouns-mobile', 'possessives', 390, 844, True),
         ('word-order', 'basicOrder', 1440, 900, False),
         ('word-order-mobile', 'basicOrder', 390, 844, True),
         ('tenses', 'tense10', 1440, 1000, False),
