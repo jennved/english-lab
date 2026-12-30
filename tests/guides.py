@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         load(page)
         page.click('.catalog a[href="#personal"]')
         page.click('#page footer a.link')
-        page.wait_for_selector('a[href="#personal"].link')
+        page.wait_for_selector('a[href="#reflexive"].link')
         print(width, page.evaluate("""()=>{
           const ids = new Set();
           const paths = groups.flatMap(group => Object.values(group[2]).flat());

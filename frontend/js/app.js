@@ -1,12 +1,13 @@
 function openPage() {
-  const hash = location.hash.slice(1);
+  const requested = location.hash.slice(1);
+  const hash = oldRoutes.get(requested) || requested;
   route = Object.hasOwn(titles, hash) ? hash : "topics";
   current = route;
   updateSave();
   const contains = (g) => Object.values(g[2]).flat().includes(route);
   if (!contains(groups[group])) group = groups.findIndex(contains);
   renderNav();
-  toggle(mobile.matches || group === 3);
+  toggle(mobile.matches || group === dictionaryGroup);
   tree.querySelector(".active")?.scrollIntoView({ block: "nearest" });
   document.title = titles[route] + " · English Lab";
   $("h1").textContent = /^tense[0-2][0-3]$/.test(route) ? "" : titles[route];
@@ -15,14 +16,14 @@ function openPage() {
     c = +route[5];
     a = +route[6];
     draw();
-  } else if (group === 3) dictionary(route === "words" ? null : route);
+  } else if (group === dictionaryGroup) dictionary(route === "words" ? null : route);
   else if (route === "parts") partsLesson();
   else if (route === "basicOrder") basicOrderLesson();
   else if (lessons[route]) lesson();
   else if (route === "saved")
     page.innerHTML =
       [...saved]
-        .filter((id) => titles[id])
+        .filter((id) => Object.hasOwn(titles,id))
         .map((id) => row(id, titles[id], id === "tenses" ? "12 форм" : "Открыть"))
         .join("") ||
       '<p>Здесь будут ваши материалы. Нажмите на закладку справа от заголовка любой темы.</p><a class="link" href="#topics">Выбрать тему →</a>';
@@ -44,8 +45,6 @@ function openPage() {
       .map(([name, , set]) => row(Object.values(set)[0][0], name, Object.keys(set).join(" · ")))
       .join("");
   else {
-    if (route === "builder") route = "order";
-    if (route === "transform") route = "voice";
     paint();
   }
   scrollTo(0, 0);

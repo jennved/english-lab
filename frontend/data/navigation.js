@@ -2,8 +2,6 @@ const timesMenu = {},
   titles = {
     home: "English Lab",
     practice: "Соберите вопрос",
-    transform: "Смена залога",
-    builder: "Конструктор вопросов",
   };
 for (const [id, v] of Object.entries({ ...topics, ...words })) titles[id] = v[0];
 ["Прошедшее", "Настоящее", "Будущее"].forEach((group, j) => {
@@ -45,24 +43,20 @@ const groups = [
     },
   ],
   [
-    "Лексика",
-    "M3 5h12v10H8l-5 4zM18 9h3v12l-4-3h-6",
-    {
-      "Глаголы и предлоги": ["phrase", ...guidesIn("Глаголы и предлоги")],
-      Сочетаемость: guidesIn("Сочетаемость"),
-      "Близкие глаголы": guidesIn("Близкие глаголы"),
-    },
-  ],
-  [
     "Словарь",
     "M5 20V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6M9 10h4",
     { "Поиск по слову": ["words", ...keys] },
   ],
-  [
-    "Инструменты",
-    "M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z",
-    { Конструкторы: ["builder"], Преобразования: ["transform"] },
-  ],
   ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"] }],
   ["Избранное", bookmark, { "Мои материалы": ["saved"] }],
 ];
+
+const dictionaryGroup = groups.findIndex(([, , sections]) => Object.values(sections).flat().includes("words"));
+const oldRoutes = new Map([
+  ["builder", "order"], ["transform", "voice"], ["phrase", "look"],
+  ["lookverbs", "look"], ["saytell", "say"], ["bringtake", "bring"], ["collocations", "make"]
+]);
+
+for (const id of ["builder", "transform"]) {
+  if (saved.delete(id)) saved.add(oldRoutes.get(id));
+}

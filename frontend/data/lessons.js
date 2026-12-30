@@ -1,7 +1,6 @@
 const topics = {
   order: ["Вопросы с do и does", "Вопросы с do и does", "вопросы word order"],
   voice: ["Активный и пассивный залог", "Active & Passive Voice", "залоги"],
-  phrase: ["Фразовые глаголы", "Look after", "заботиться присматривать"],
 };
 const words = {
   work: [
@@ -47,4 +46,11 @@ const orderExamples = [
   { words: ["Mia", "helps", "Leo"], translations: ["Мия помогает Лео.", "Лео помогает Мии."] },
   { words: ["Max", "calls", "Anna"], translations: ["Макс звонит Анне.", "Анна звонит Максу."] },
   { words: ["Kate", "sees", "Tom"], translations: ["Кейт видит Тома.", "Том видит Кейт."] }
+];
+
+// Один смысл, два способа расставить акценты.
+const voiceExamples = [
+  {label:"Обед", subject:"The chef", verb:"prepares", object:"lunch", passive:"is", participle:"prepared", translation:"Повар готовит обед."},
+  {label:"Письма", subject:"Mia", verb:"writes", object:"the letters", passive:"are", participle:"written", translation:"Мия пишет письма."},
+  {label:"Окно", subject:"Leo", verb:"opened", object:"the window", passive:"was", participle:"opened", translation:"Лео открыл окно."}
 ];

@@ -37,7 +37,7 @@ const guideRecords = [
     },
     "next": "say",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/say-or-tell",
-    "status": "published",
+    "status": "draft",
     "review": "pending"
   },
   {
@@ -71,7 +71,7 @@ const guideRecords = [
     },
     "next": "bring",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/bring-or-take",
-    "status": "published",
+    "status": "draft",
     "review": "pending"
   },
   {
@@ -297,7 +297,7 @@ const guideRecords = [
     },
     "next": "phrase",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/look",
-    "status": "published",
+    "status": "draft",
     "review": "pending"
   },
   {
@@ -381,7 +381,7 @@ const guideRecords = [
     },
     "next": "phrase",
     "source": null,
-    "status": "published",
+    "status": "draft",
     "review": "pending"
   },
   {
@@ -511,8 +511,201 @@ const guideRecords = [
       "answer": "ours",
       "explanation": "После пропуска нет существительного. Всю группу our room заменяет ours."
     },
-    "next": "personal",
+    "next": "reflexive",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "reflexive",
+    "title": "Возвратные и усилительные формы",
+    "order": 110,
+    "section": "Местоимения",
+    "card": {
+      "question": "Чем herself отличается от her?",
+      "example": "She sees herself."
+    },
+    "intro": "Мия и Анна стоят у зеркала. Мия смотрит в него. Кого она видит?",
+    "examples": [
+      {
+        "label": "herself",
+        "line": "She sees <b>herself</b>.",
+        "translation": "Она видит себя.",
+        "explanation": "Мия видит собственное отражение. Действие направлено на того же человека."
+      },
+      {
+        "label": "her",
+        "line": "She sees <b>her</b>.",
+        "translation": "Она видит её.",
+        "explanation": "В этом примере she — Мия, а her — Анна. Это два разных человека."
+      },
+      {
+        "label": "she herself",
+        "line": "She <b>herself</b> sees Anna.",
+        "translation": "Она сама видит Анну.",
+        "explanation": "Herself подчёркивает, кто именно видит Анну. Если его убрать, предложение останется грамматически правильным."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я вижу себя в зеркале. I see ___ in the mirror.",
+      "choices": [
+        "me",
+        "myself",
+        "mine"
+      ],
+      "answer": "myself",
+      "explanation": "Когда I и дополнение обозначают одного человека, здесь нужна возвратная форма myself."
+    },
+    "next": "reciprocal",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-reflexive-myself-themselves-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "reciprocal",
+    "title": "Взаимные местоимения",
+    "order": 120,
+    "section": "Местоимения",
+    "card": {
+      "question": "Друг друга или самих себя?",
+      "example": "They draw each other."
+    },
+    "intro": "Два художника рисуют портреты. Измените последнюю часть предложения и проследите, кто попал на холст.",
+    "examples": [
+      {
+        "label": "each other",
+        "line": "They draw <b>each other</b>.",
+        "translation": "Они рисуют друг друга.",
+        "explanation": "Анна рисует Лео, а Лео рисует Анну. Действие взаимно."
+      },
+      {
+        "label": "one another",
+        "line": "They draw <b>one another</b>.",
+        "translation": "Они рисуют друг друга.",
+        "explanation": "Здесь one another и each other взаимозаменяемы. Обе формы подходят и для двух людей, и для группы."
+      },
+      {
+        "label": "themselves",
+        "line": "They draw <b>themselves</b>.",
+        "translation": "Они рисуют самих себя.",
+        "explanation": "Теперь каждый создаёт автопортрет. Это возвратное значение."
+      }
+    ],
+    "quiz": {
+      "prompt": "Они помогают друг другу. They help ___.",
+      "choices": [
+        "themselves",
+        "each other",
+        "ourselves"
+      ],
+      "answer": "each other",
+      "explanation": "Each other передаёт взаимность. Themselves означало бы «самим себе»."
+    },
+    "next": "demonstratives",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/each-other-one-another",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "demonstratives",
+    "title": "Указательные местоимения",
+    "order": 130,
+    "section": "Местоимения",
+    "card": {
+      "question": "Как выбрать this, that, these или those?",
+      "example": "This is my book."
+    },
+    "intro": "Представьте книги рядом с вами и на дальней полке. Выберите расстояние и количество.",
+    "examples": [
+      {
+        "label": "Рядом · 1",
+        "line": "<b>This</b> is my book.",
+        "translation": "Это моя книга.",
+        "explanation": "Одна книга рядом. This употребляется с is."
+      },
+      {
+        "label": "Рядом · 2",
+        "line": "<b>These</b> are my books.",
+        "translation": "Это мои книги.",
+        "explanation": "Книг несколько. Меняются сразу три формы — these, are и books."
+      },
+      {
+        "label": "Далеко · 1",
+        "line": "<b>That</b> is my book.",
+        "translation": "Вон та книга моя.",
+        "explanation": "Для одной книги в отдалении выбираем that и is."
+      },
+      {
+        "label": "Далеко · 2",
+        "line": "<b>Those</b> are my books.",
+        "translation": "Вон те книги мои.",
+        "explanation": "Для нескольких книг в отдалении выбираем those и are."
+      }
+    ],
+    "quiz": {
+      "prompt": "Вон те ключи мои. ___ are my keys over there.",
+      "choices": [
+        "This",
+        "That",
+        "These",
+        "Those"
+      ],
+      "answer": "Those",
+      "explanation": "Ключей несколько, а over there указывает на расстояние."
+    },
+    "next": "indefinite",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "indefinite",
+    "title": "Неопределённые местоимения",
+    "order": 140,
+    "section": "Местоимения",
+    "card": {
+      "question": "Как сказать «кто-то», «кто-нибудь» или «никто»?",
+      "example": "Someone is here."
+    },
+    "intro": "Сравните четыре сообщения об одной комнате. Обратите внимание на форму глагола be.",
+    "examples": [
+      {
+        "label": "someone",
+        "line": "<b>Someone</b> is here.",
+        "translation": "Здесь кто-то есть.",
+        "explanation": "Говорящий знает, что в комнате есть человек, но не называет его."
+      },
+      {
+        "label": "anyone",
+        "line": "Is <b>anyone</b> here?",
+        "translation": "Здесь кто-нибудь есть?",
+        "explanation": "В нейтральном вопросе о присутствии людей обычно подходит anyone."
+      },
+      {
+        "label": "no one",
+        "line": "<b>No one</b> is here.",
+        "translation": "Здесь никого нет.",
+        "explanation": "Отрицание уже выражено словами no one. Ещё одно not не требуется."
+      },
+      {
+        "label": "everyone",
+        "line": "<b>Everyone</b> is here.",
+        "translation": "Все здесь.",
+        "explanation": "Хотя речь идёт о нескольких людях, с everyone используется форма единственного числа is."
+      }
+    ],
+    "quiz": {
+      "prompt": "Все готовы. Everyone ___ ready.",
+      "choices": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "Everyone требует согласования в единственном числе."
+    },
+    "next": "personal",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-indefinite-body-one-thing-where",
     "status": "published",
     "review": "rule-checked"
   }

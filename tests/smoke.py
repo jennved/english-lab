@@ -16,7 +16,7 @@ with sync_playwright() as pw:
         page.click('#save')
         page.reload()
         assert page.locator('body.light #save[aria-pressed=true]').count()
-        page.click('nav a[data-group="3"]')
+        page.click('nav a[href="#words"]')
         page.fill('#lookup','written')
         page.click('#hits button')
         assert 'wrote' in page.inner_text('#sentence')

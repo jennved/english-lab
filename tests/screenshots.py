@@ -8,6 +8,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
+        ('reflexive', 'reflexive', 1440, 900, False),
+        ('voice-mobile', 'voice', 390, 844, True),
         ('pronouns', 'personal', 1440, 900, False),
         ('pronouns-mobile', 'possessives', 390, 844, True),
         ('word-order', 'basicOrder', 1440, 900, False),
@@ -22,6 +24,9 @@ with sync_playwright() as pw:
         page.wait_for_function('id => current === id', arg=route)
         if light:
             page.click('#theme')
+        if route == 'voice':
+            page.get_by_text('Письма', exact=True).click()
+            page.get_by_text('Пассивный', exact=True).click()
         if route == 'parts':
             page.click('#swap button:last-child')
         if route == 'ability':
