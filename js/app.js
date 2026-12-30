@@ -28,17 +28,7 @@ function openPage() {
         .join("") ||
       '<p>Здесь будут ваши материалы. Нажмите на закладку справа от заголовка любой темы.</p><a class="link" href="#topics">Выбрать тему →</a>';
   else if (route === "topics") grammarCatalog();
-  else if (route === "tenses")
-    page.innerHTML = Object.entries(timesMenu)
-      .map(
-        ([name, ids]) =>
-          "<section><h2>" +
-          name +
-          "</h2>" +
-          ids.map((id) => row(id, titles[id], "Открыть")).join("") +
-          "</section>",
-      )
-      .join("");
+  else if (route === "tenses") tenseOverview();
   else if (route === "home")
     page.innerHTML = groups
       .slice(1)

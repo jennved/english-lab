@@ -53,7 +53,7 @@ function draw() {
 <h2 class="lessonTitle">${times[c]} ${aspects[a]}</h2><p class="use">${use.replace(/\*(.+?)\*/g, "<mark>$1</mark>")}</p><p class="m">Слова-подсказки: ${marks
     .split(", ")
     .map((m) => tip(RU[m] || m, m))
-    .join(" ")}</p>${scheme()}
+    .join(" ")}</p>${timeFigure(a,c)}${scheme()}
 <div class="cols"><section class="card"><h3>С какими местоимениями какая форма</h3><div class="scroll"><table><tr><th>Кто</th>${names.map((n) => `<th>${n}</th>`).join("")}</tr>${[
     ["I", "I"],
     ["he, she, it", "he"],
@@ -64,6 +64,7 @@ function draw() {
 <section class="card"><h3>Попробуйте сами</h3>${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${btn("w", ["work", "write", "go", "study"], w)}
 ${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section></div>
 `;
+  animateTimes();
 }
 page.addEventListener("click", (e) => {
   const b = e.target.closest("[data-p],[data-w]");
@@ -71,6 +72,7 @@ page.addEventListener("click", (e) => {
   if (b.dataset.p) p = b.dataset.p;
   else w = b.dataset.w;
   const attr = b.attributes[0].name;
-  draw();
+  if (route === "tenses") tenseOverview();
+  else draw();
   page.querySelector("[" + attr + '="' + b.getAttribute(attr) + '"]').focus({ preventScroll: true });
 });

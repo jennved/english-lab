@@ -26,7 +26,8 @@ const hint = (k, x) =>
 const sp = (k, x) => (x ? tip(hint(k, x), x, k) : "");
 
 const cap = (x) => x[0].toUpperCase() + x.slice(1);
-function aux(s) {
+function aux(s, aspect = a, period = c) {
+  const a = aspect, c = period;
   const one = ["he", "she", "it"].includes(s),
     have = one ? "has" : "have";
   if (a == 0) return c == 2 ? "will" : c == 0 ? "did" : one ? "does" : "do";
