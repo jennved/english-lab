@@ -703,36 +703,71 @@ h3 {
   font-size: clamp(17px, 1.7cqw, 20px);
   max-width: 65ch;
 }
-.study {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7cqw;
-  margin: 48px 0 40px;
+/* One reading column keeps the self-check after the entire explanation. */
+article:has(.study) {
+  max-width: 740px;
 }
-.study section {
-  min-width: 0;
+article:has(.study) h1 {
+  font-size: clamp(29px, 4cqw, 40px);
+  margin-bottom: 20px;
+}
+.study {
+  margin: 36px 0;
+  line-height: 1.62;
+  letter-spacing: -.012em;
+}
+.study h2 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.2cqw, 23px);
+  letter-spacing: -.03em;
+}
+.study p {
+  margin: 10px 0;
+  color: var(--text);
+}
+.study .phrase {
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+  margin: 16px 0;
 }
 .study .line {
-  margin-top: 10px;
   border: 0;
+  padding: 0;
+  margin: 0;
 }
 .study .translation {
-  margin: 0;
+  margin: 3px 0 0;
   font-size: 15px;
+  color: var(--grey);
 }
 .study .question {
   font-size: 20px;
-  color: inherit;
-}
-.study p {
-  max-width: 52ch;
 }
 .study .options {
   border-bottom: 1px solid var(--line);
 }
-.study button {
+.study .options button {
   padding: 10px 8px;
 }
+.lessonRule, .readingPair:not(:last-child) {
+  margin-bottom: 32px;
+}
+.readingPair + .readingPair:not(:has(h2)) {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.lessonNote {
+  margin-top: 34px;
+}
+.lessonNote [lang=en] {font-size:19px}
+.lessonNote a {color:var(--accent);font-size:15px}
+.lessonNote a:hover {text-decoration:underline}
+.selfCheck {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.selfCheck [role=status] {color:var(--grey)}
 footer {
   display: flex;
   align-items: baseline;
@@ -745,16 +780,6 @@ footer {
 }
 footer a:hover {
   text-decoration: underline;
-}
-@container (max-width:800px) {
-  .study {
-    grid-template-columns: 1fr;
-    margin: 32px 0;
-    gap: 26px;
-  }
-  .study h2 {
-    margin-bottom: 12px;
-  }
 }
 .dictionary {
   max-width: 720px;
@@ -983,33 +1008,12 @@ input:autofill {
 .order-words button[aria-pressed=true] {outline:2px solid var(--accent);color:var(--accent)}
 #reverse {margin-top:0}
 
-.readingPair, .lessonNote {
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-}
-.readingPair .line {margin:0;padding:0 0 4px}
-.readingPair p {margin:8px 0 0}
-.readingPair p + .line {margin-top:20px}
-.lessonNote {border-top:0; border-bottom:1px solid var(--line);padding:0 0 24px;margin-bottom:26px}
-.lessonNote [lang=en] {font-size:19px}
-.lessonNote a {color:var(--accent);font-size:15px}
-.lessonNote a:hover {text-decoration:underline}
-.study .translation {color:var(--grey)}
 .drill {max-width:650px;margin:40px 0}
 .drill h2 {margin:16px 0 22px}
 .drill .options {border-bottom:1px solid var(--line);margin-bottom:18px}
 .drill #result .link {margin:0;font-size:15px}
 .drill .cta[hidden] {display:none}
 .drill button:disabled {cursor:default;opacity:1}
-.readingPair h3 {
-  color:var(--grey);
-  font-size:16px;
-  line-height:1.4;
-  letter-spacing:-.02em;
-  margin:0 0 8px;
-}
-.readingPair .line + .translation {margin:0 0 10px}
-.readingPair .line {line-height:1.35}
 
 </style>
   <style>
@@ -1397,25 +1401,25 @@ const guideRecords = [
       "question": "Как сказать, кто я и где я?",
       "example": "I am at home."
     },
-    "intro": "В русском можно сказать «Я дома» или «Она врач». В английском между подлежащим и местом, профессией или признаком нужна связка. В настоящем времени у be три формы — am, is и are.",
+    "intro": "Представьте, что вам пишут «Ты где?». По-русски достаточно двух слов — «Я дома». В английском ответе I’m at home легко пропустить на слух короткое ’m. Это и есть глагол am.",
     "examples": [
       {
         "label": "I",
         "line": "I <i>am</i> at home.",
         "translation": "Я дома.",
-        "explanation": "С I используем am."
+        "explanation": "Только с I нужна форма am. В разговоре I am обычно сокращают до I’m."
       },
       {
         "label": "She",
         "line": "She <i>is</i> at home.",
         "translation": "Она дома.",
-        "explanation": "С he, she и it используем is."
+        "explanation": "С he, she и it нужна форма is. Имя одного человека ведёт себя так же. Mia is at home можно сократить до Mia’s at home."
       },
       {
         "label": "They",
         "line": "They <i>are</i> at home.",
         "translation": "Они дома.",
-        "explanation": "С you, we и they используем are."
+        "explanation": "С we, they и you нужна форма are. Даже если обращаетесь к одному человеку, говорите You’re at home."
       }
     ],
     "quiz": {
@@ -1434,10 +1438,14 @@ const guideRecords = [
     "review": "rule-checked",
     "note": [
       "Как задать вопрос и ответить коротко?",
-      "Перенесите am, is или are в начало. Для отрицания поставьте not после связки. В утвердительном кратком ответе сохраните полную форму глагола.",
+      "Из She is at home легко получить вопрос. Переставьте is перед she и сохраните остальную часть фразы. В ответе можно опустить at home, ведь место уже понятно. В коротком «да» оставьте is полностью. В «нет» к нему добавляется not, и эти слова можно сократить до isn’t.",
       "Is Mia at home? — Yes, she is. / No, she isn’t.",
       "Мия дома? — Да. / Нет."
-    ]
+    ],
+    "rule": {
+      "title": "Зачем нужен be, если никто ничего не делает?",
+      "text": "В предложении I am at home глагол am связывает человека с местом. Так же можно назвать профессию (I am a doctor — «Я врач») или описать состояние (I am tired — «Я устала»). Во всех трёх случаях форму be выбираем по тому, о ком говорим. Посмотрим, что произойдёт, если дома окажется кто-то другой."
+    }
   },
   {
     "id": "articles",
@@ -1448,7 +1456,7 @@ const guideRecords = [
       "question": "Как выбрать a или an?",
       "example": "an hour · a university"
     },
-    "intro": "A и an ставим перед исчисляемым существительным в единственном числе, когда говорим об одном из многих. Выберите слово и обратите внимание на первый звук.",
+    "intro": "Вы просите у подруги ручку. Подойдёт любая, лишь бы писала. По-английски это Can I borrow a pen? Подруга ещё не знает, какую именно ручку вы возьмёте.",
     "examples": [
       {
         "label": "book",
@@ -1466,7 +1474,7 @@ const guideRecords = [
         "label": "hour",
         "line": "<i>an</i> hour",
         "translation": "час",
-        "explanation": "Буква h не произносится. Слово начинается с гласного звука."
+        "explanation": "В hour буква h не произносится. Слово начинается так же, как our, поэтому вслух артикль и слово легко произнести вместе — an hour."
       },
       {
         "label": "university",
@@ -1487,7 +1495,11 @@ const guideRecords = [
     "next": "definiteArticle",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "rule": {
+      "title": "Как услышать нужный артикль",
+      "text": "A и an — две формы одного артикля. Здесь он нужен, потому что речь об одном предмете, который можно посчитать, и конкретный предмет ещё не выбран. Произнесите следующее слово вслух. Если первым слышен согласный звук, ставьте a, если гласный — an. Особенно полезно сравнить hour и university, где первая буква может сбить с толку."
+    }
   },
   {
     "id": "timeprep",
@@ -1498,25 +1510,25 @@ const guideRecords = [
       "question": "Как указать день или время?",
       "example": "on Monday · at nine"
     },
-    "intro": "Русское «в» перед временем переводится по-разному. Для точного часа нужен at, для дня или даты — on, для месяца, года или сезона — in. Сравните, как меняется одна и та же фраза.",
+    "intro": "Вы записываетесь на курс и хотите уточнить, когда он начнётся. Секретарь может назвать месяц, день или точное время. Во всех трёх ответах по-русски прозвучит «в», а в английском предлог будет зависеть от того, насколько точно указано время.",
     "examples": [
       {
-        "label": "Время",
-        "line": "The class starts <em>at</em> nine.",
-        "translation": "Занятие начинается в девять.",
-        "explanation": "Для точного времени используем at."
-      },
-      {
-        "label": "День",
-        "line": "The class starts <em>on</em> Monday.",
-        "translation": "Занятие начинается в понедельник.",
-        "explanation": "Перед названием дня недели ставим on."
-      },
-      {
-        "label": "Месяц",
+        "label": "In — в каком месяце?",
         "line": "The class starts <em>in</em> May.",
         "translation": "Занятие начинается в мае.",
-        "explanation": "Перед названием месяца ставим in."
+        "explanation": "Пока известен только месяц. Занятие состоится в какой-то момент внутри этого периода. Так же говорят о годах и временах года — in 2027, in spring."
+      },
+      {
+        "label": "On — в какой день?",
+        "line": "The class starts <em>on</em> Monday.",
+        "translation": "Занятие начинается в понедельник.",
+        "explanation": "Теперь в календаре можно отметить конкретный день. On подойдёт и для полной даты, например on 12 May. Если занятия проходят каждый понедельник, можно сказать on Mondays."
+      },
+      {
+        "label": "At — во сколько?",
+        "line": "The class starts <em>at</em> nine.",
+        "translation": "Занятие начинается в девять.",
+        "explanation": "Для времени на часах используйте at. Так же говорят at noon («в полдень») и at midnight («в полночь»). День и час можно объединить в одном ответе — on Monday at nine."
       }
     ],
     "quiz": {
@@ -1539,7 +1551,8 @@ const guideRecords = [
       "We meet on Friday morning. We meet again next Friday.",
       "Мы встречаемся в пятницу утром. Следующая встреча — в следующую пятницу."
     ],
-    "reading": true
+    "reading": true,
+    "headings": true
   },
   {
     "id": "ability",
@@ -1550,7 +1563,7 @@ const guideRecords = [
       "question": "Как сказать, что я умею делать?",
       "example": "I can swim."
     },
-    "intro": "Can показывает умение или возможность. Для всех лиц форма одна. После can ставьте начальную форму глагола без to. Сравните утверждение, вопрос и отрицание.",
+    "intro": "У бассейна вам могут задать два похожих вопроса. Can you swim? — «Ты умеешь плавать?» А Can I swim here? — «Здесь можно плавать?» В первом случае речь об умении, во втором — о разрешении.",
     "examples": [
       {
         "label": "Утверждение",
@@ -1590,7 +1603,11 @@ const guideRecords = [
       "Вопрос Can you swim? обычно касается умения. Когда собеседник стоит рядом с окном, вопрос о том, может ли он его закрыть, скорее всего означает просьбу.",
       "Can you close the window, please?",
       "Закрой, пожалуйста, окно."
-    ]
+    ],
+    "rule": {
+      "title": "Почему в She can swim нет окончания -s?",
+      "text": "Обычно в Present Simple мы говорим She swims. Когда хотим сказать, что она умеет плавать, перед swim появляется модальный глагол can. У него одна форма для всех лиц, а следующий глагол остаётся в начальной форме без to. Сам can помогает и задать вопрос, и выразить отрицание."
+    }
   },
   {
     "id": "lookverbs",
@@ -1642,7 +1659,7 @@ const guideRecords = [
       "question": "Как сказать, что где-то что-то есть?",
       "example": "There are two books."
     },
-    "intro": "There is и there are вводят новый предмет в разговор. В русском переводе обычно сначала называют место. В английской фразе начните с there, затем выберите is или are по числу предметов.",
+    "intro": "«Что лежит на столе?» и «Где моя книга?» могут относиться к одной и той же книге. Но в первом случае вы только собираетесь о ней рассказать, а во втором собеседник уже знает, о какой книге речь.",
     "examples": [
       {
         "label": "Одна книга",
@@ -1677,11 +1694,15 @@ const guideRecords = [
     "status": "published",
     "review": "rule-checked",
     "note": [
-      "Что меняется, если книгу уже назвали?",
-      "В первой фразе мы сообщаем, что книга есть. Во второй собеседник уже знает о книге, и мы уточняем, где она.",
-      "There’s a book on the desk. The book is next to the lamp.",
-      "На столе лежит книга. Она рядом с лампой."
-    ]
+      "А если спрашивают именно о книге?",
+      "На вопрос Where’s my book? естественно ответить It’s on the desk. Собеседник уже назвал книгу, поэтому можно заменить её словом it и сразу сказать, где она. А вот как обе конструкции работают в одном разговоре.",
+      "There’s a book on the desk. Is it yours?",
+      "На столе лежит книга. Она твоя?"
+    ],
+    "rule": {
+      "title": "С чего начать ответ",
+      "text": "Если первым делом хочется сказать «там есть…», начните с there is или there are. Само место удобно назвать в конце. В предложении There is a book on the desk слово there помогает ввести книгу в разговор, а где она лежит, сообщает on the desk. Отдельно переводить there словом «там» здесь не нужно."
+    }
   },
   {
     "id": "collocations",
@@ -1732,7 +1753,7 @@ const guideRecords = [
       "question": "Когда выбирать I, а когда me?",
       "example": "She sees him. He sees her."
     },
-    "intro": "Сравните две роли. Сначала местоимение отвечает на вопрос «кто видит?», затем — «кого видит Сэм?».",
+    "intro": "Вы заметили Сэма в толпе и помахали ему. Он тоже вас увидел. По-русски в первом предложении вы скажете «я», а во втором — «меня». В английском для этих двух ролей тоже есть разные формы.",
     "examples": [
       {
         "label": "I / me",
@@ -1790,7 +1811,11 @@ const guideRecords = [
     "next": "possessives",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "rule": {
+      "title": "От чего зависит выбор между I и me?",
+      "text": "В I see Sam действие выполняю я. Для подлежащего подходит I. В Sam sees me действие выполняет Сэм, а я отвечаю на вопрос «кого он видит?». Здесь нужна форма дополнения me. Ту же форму выбираем после предлога, например в with me — «со мной». Попробуйте заменить рассказчика и посмотрите, какие местоимения совпадают в обеих ролях."
+    }
   },
   {
     "id": "possessives",
@@ -1801,7 +1826,7 @@ const guideRecords = [
       "question": "Когда ставить my, а когда mine?",
       "example": "my book · mine"
     },
-    "intro": "Перед существительным нужна форма вроде my. Если из контекста понятно, о каком предмете речь, всю группу my book можно заменить словом mine.",
+    "intro": "На столе лежат две одинаковые книги. На вопрос «Чья это книга?» можно ответить «Это моя книга» или просто «Моя». По-русски слово «моя» остаётся тем же. По-английски понадобятся my и mine.",
     "examples": [
       {
         "label": "I",
@@ -1853,7 +1878,17 @@ const guideRecords = [
     "next": "reflexive",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "rule": {
+      "title": "Нужно ли повторять название предмета?",
+      "text": "Когда вы называете предмет, ставьте my перед ним. Можно даже добавить описание — my old book («моя старая книга»). Если собеседнику уже ясно, что речь о книге, достаточно одного Mine. Оно заменяет сразу всю группу my book, поэтому повторять book после mine не нужно."
+    },
+    "note": [
+      "Почему hers и yours пишутся без апострофа?",
+      "Мы ставим апостроф в Mia’s book, чтобы показать связь книги с именем Mia. В словах hers, yours, ours и theirs значение принадлежности уже заложено в самой форме.",
+      "This copy is hers. Where’s yours?",
+      "Этот экземпляр её. А где твой?"
+    ]
   },
   {
     "id": "reflexive",
@@ -2512,15 +2547,15 @@ guideRecords.push(
   {
     id:"usedTo",title:"Used to, be used to и get used to",section:"Конструкции",order:10,
     card:{question:"«Раньше делала», «привыкла» или «привыкаю»?",example:"used to work · used to working"},
-    intro:"Мия сменила офис на работу из дома. Через год она вернулась в офис. Вот как она описала бы работу из дома в три разных момента.",
+    intro:"Мия год работала из дома, а потом вернулась в офис. На вопрос «Как тебе работается дома?» в первую неделю и через полгода она ответила бы по-разному. А что она скажет, когда работа из дома останется в прошлом?",
     reading:true,headings:true,
     examples:[
       {label:"Первая неделя · привыкаю",line:"I’m <i>getting used to</i> <em>working</em> from home.",
-        translation:"Я привыкаю работать из дома.",explanation:"Меняется отношение к новому распорядку. Getting used to показывает, что привыкание ещё идёт."},
+        translation:"Я привыкаю работать из дома.",explanation:"Раньше дорога до офиса помогала Мии настроиться на работу. Теперь между завтраком и первым звонком всего пять минут, и Мия ещё осваивается. В I’m getting used to слышно, что привыкание идёт прямо сейчас."},
       {label:"Через полгода · уже привычно",line:"I <i>am used to</i> <em>working</em> from home.",
-        translation:"Я привыкла работать из дома.",explanation:"Мии уже комфортно. Am used to описывает её состояние сейчас, хотя в русском переводе звучит «привыкла»."},
+        translation:"Я привыкла работать из дома.",explanation:"Новый распорядок стал для Мии обычным. По-русски мы говорим «привыкла», и это звучит как прошедшее время. По-английски Мия описывает своё состояние сейчас, поэтому выбирает am. Если убрать am и заменить working на work, смысл изменится."},
       {label:"После возвращения в офис · раньше",line:"I <i>used to</i> <em>work</em> from home.",
-        translation:"Раньше я работала из дома.",explanation:"Мия больше не работает из дома. Здесь used to сообщает о прошлом, а после to стоит начальная форма work."}
+        translation:"Раньше я работала из дома.",explanation:"Теперь собеседник понимает, что прежде Мия работала из дома, а сейчас всё изменилось. О том, легко ли ей тогда было привыкнуть к такому режиму, эта фраза ничего не говорит."}
     ],
     note:["Когда писать work, а когда working?", "В значении «раньше» после used to идёт начальная форма глагола. В be used to и get used to слово to — предлог. После него ставят существительное, местоимение или форму на -ing.",
       "I’m used to the noise. I’m used to it.", "Я привыкла к шуму. Я к нему привыкла.", "https://www.perfect-english-grammar.com/used-to.html"],
@@ -2621,7 +2656,193 @@ guideRecords.push(
       "I had my phone stolen.", "У меня украли телефон.",getSource],
     quiz:{prompt:"Мастер заменил мне экран. I got my screen ___.",choices:["replace","replacing","replaced"],answer:"replaced",
       explanation:"После предмета my screen ставим третью форму replaced. Время уже показано словом got."},
-    next:"voice",source:cambridgeGrammar+"have-something-done",status:"published",review:"rule-checked"
+    next:"wouldRather",source:cambridgeGrammar+"have-something-done",status:"published",review:"rule-checked"
+  }
+);
+
+</script>
+    <script>
+// Короткие истории для чтения. Каждый пример продолжает ситуацию из вводного абзаца.
+guideRecords.push(
+  {
+    id:"wouldRather", title:"Would rather", section:"Конструкции", order:70,
+    card:{question:"Как сказать «я бы предпочла» и попросить о чём-то другого?", example:"I’d rather go. · I’d rather you went."},
+    intro:"Вам предлагают остаться на вечеринке, но вы устали и хотите домой. Вы можете сказать, что сами предпочли бы уйти, или попросить друга уйти вместе с вами. От того, кто должен уйти, зависит форма глагола.",
+    reading:true, headings:true,
+    examples:[
+      {label:"Вы говорите о своём выборе",
+        line:"I<i>’d rather</i> <em>go</em> home than <em>stay</em> here.",
+        translation:"Я бы лучше пошла домой, чем осталась здесь.",
+        explanation:"I’d здесь означает I would. Уйти и остаться можете вы сами, поэтому оба глагола стоят в начальной форме без to. Если варианты уже понятны из разговора, достаточно I’d rather go home."},
+      {label:"Как мягко отказаться",
+        before:"Друг предлагает пойти домой пешком. Уходить вы по-прежнему хотите, а вот идти пешком в темноте вам не хочется.",
+        line:"I<i>’d rather</i> <strong>not</strong> <em>walk</em> home in the dark.",
+        translation:"Я бы предпочла не идти домой пешком в темноте.",
+        explanation:"Поставьте not перед действием, от которого отказываетесь. В ответ на предложение можно опустить само действие и сказать I’d rather not, thanks."},
+      {label:"Теперь действие зависит от друга",
+        line:"I<i>’d rather</i> you <em>came</em> with me.",
+        translation:"Я бы хотела, чтобы ты пошёл со мной.",
+        explanation:"Предпочтение по-прежнему ваше, но пойти с вами должен друг. После would rather появляется второе подлежащее you. Следом идёт форма Past Simple — came. Просьба относится к сегодняшнему вечеру, хотя форма глагола выглядит как прошедшее время."}
+    ],
+    note:["Куда поставить отрицание, если есть you?",
+      "В таком пожелании отрицание относится к действию другого человека. Поставьте didn’t после you и верните смысловой глагол в начальную форму.",
+      "I’d rather you didn’t drive tonight.", "Я бы предпочла, чтобы ты сегодня вечером не садился за руль."],
+    quiz:{prompt:"Мне бы хотелось, чтобы ты остался. I’d rather you ___ here.",choices:["to stay","stayed","staying"],answer:"stayed",
+      explanation:"После I’d rather появилось новое подлежащее you. Для пожелания о настоящем используем Past Simple — stayed."},
+    next:"hadBetter",source:cambridgeGrammar+"would-rather-would-sooner",status:"published",review:"rule-checked"
+  },
+  {
+    id:"hadBetter",title:"Had better и should",section:"Конструкции",order:80,
+    card:{question:"Когда совет звучит как предупреждение?",example:"We’d better hurry."},
+    intro:"До вокзала пятнадцать минут пешком. Поезд отправляется через двадцать. Сейчас фраза «Нам лучше поторопиться» звучит особенно убедительно, потому что вы оба понимаете, чем грозит задержка.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Когда можно спокойно обдумать совет",
+        before:"Накануне вы обсуждали, как удобнее добраться до вокзала. Подруга предложила простой вариант.",
+        line:"We <i>should</i> <em>walk</em> to the station.",
+        translation:"Нам стоит пойти на вокзал пешком.",
+        explanation:"Should хорошо подходит для рекомендации. Подруга считает прогулку хорошей идеей. Из самой фразы мы ещё не знаем, случится ли что-то плохое, если поехать на автобусе."},
+      {label:"Когда есть риск опоздать",
+        line:"We<i>’d better</i> <em>hurry</em> or we’ll miss the train.",
+        translation:"Нам лучше поторопиться, иначе мы опоздаем на поезд.",
+        explanation:"Теперь важно действовать сразу. We’d better раскрывается как we had better. Слово had здесь остаётся одним и тем же с любым подлежащим. Совет касается ближайшего будущего, а после better идёт глагол без to."},
+      {label:"Когда лучше чего-то не делать",
+        line:"We<i>’d better</i> <strong>not</strong> <em>stop</em> for coffee.",
+        translation:"Нам лучше не останавливаться за кофе.",
+        explanation:"Оба знают про поезд, и повторять причину уже незачем. Для отрицания поставьте not между better и действием. В разговоре с малознакомым человеком You’d better… может прозвучать довольно резко."}
+    ],
+    note:["Что скрывается за ’d?", "Следующее слово помогает раскрыть сокращение. Перед better это had, а перед rather — would. В первой фразе есть причина поторопиться, во второй человек просто сообщает, что ему больше хочется.",
+      "I’d better leave. I’d rather stay.", "Мне лучше уйти. Я бы предпочла остаться.",cambridgeGrammar+"would-rather-would-sooner"],
+    quiz:{prompt:"It’s getting late. We’d better ___ a taxi.",choices:["call","to call","called"],answer:"call",
+      explanation:"После had better ставим начальную форму без to — call."},
+    next:"supposedTo",source:cambridgeGrammar+"had-better",status:"published",review:"rule-checked"
+  },
+  {
+    id:"supposedTo",title:"Be supposed to",section:"Конструкции",order:90,
+    card:{question:"Как передать договорённость, правило или чужое мнение?",example:"We’re supposed to meet at six."},
+    intro:"В переписке друг спрашивает, во сколько вы сегодня встречаетесь. В календаре стоит шесть, хотя один из друзей пока не ответил. Вы можете напомнить о договорённости, даже если ещё не уверены, что всё пойдёт по плану.",
+    reading:true,headings:true,
+    examples:[
+      {label:"О чём мы договорились",
+        line:"We<i>’re supposed to</i> <em>meet</em> at six.",
+        translation:"Мы договорились встретиться в шесть.",
+        explanation:"За ’re скрывается are. С I было бы I’m supposed to, с she — she’s supposed to. Меняется только форма be, а после supposed to вы называете действие в начальной форме."},
+      {label:"Что полагается делать",
+        before:"У входа в театр вы замечаете табличку и спрашиваете у сотрудника, нужно ли показать билеты.",
+        line:"<i>Are</i> we <i>supposed to</i> <em>show</em> our tickets here?",
+        translation:"Здесь нужно показать билеты?",
+        explanation:"Мы спрашиваем, какого поведения от нас ждут. Для вопроса перенесите are перед we. Если правило что-то запрещает, поставьте not после be. We’re not supposed to take photos означает «Здесь не положено фотографировать»."},
+      {label:"Что говорят другие",
+        line:"The play <i>is supposed to</i> <em>be</em> funny.",
+        translation:"Говорят, спектакль смешной.",
+        explanation:"Спектакль вы ещё не видели. В таком контексте is supposed to передаёт впечатления других людей. Первое is согласуется с the play, а второе be связывает спектакль с его описанием funny."}
+    ],
+    note:["Встреча состоялась?", "Was или were переносит договорённость в прошлое. Часто так начинают рассказ о том, что пошло не по плану. Чтобы узнать, встретились ли друзья на самом деле, нужно услышать продолжение.",
+      "We were supposed to meet at six, but Leo was late.", "Мы собирались встретиться в шесть, но Лео опоздал."],
+    quiz:{prompt:"Где нам положено ждать? Where ___ we supposed to wait?",choices:["do","are","have"],answer:"are",
+      explanation:"We’re supposed to wait содержит are. В вопросе ставим are сразу после where."},
+    next:"haveTo",source:cambridgeGrammar+"be-supposed-to",status:"published",review:"rule-checked"
+  },
+  {
+    id:"haveTo",title:"Have to, must и их отрицания",section:"Конструкции",order:100,
+    card:{question:"«Можно не делать» или «нельзя делать»?",example:"You don’t have to. · You mustn’t."},
+    intro:"В музее нужно показать билет. Печатать его необязательно, а фотографировать со вспышкой запрещено. Если перевести оба последних правила словом «нельзя», посетитель решит, что с бумажным билетом его не пустят. Как избежать этой путаницы?",
+    reading:true,headings:true,
+    examples:[
+      {label:"Что обязательно",
+        line:"You <i>have to</i> <em>show</em> your ticket at the entrance.",
+        translation:"На входе нужно показать билет.",
+        explanation:"Have to часто описывает требование, которое задают обстоятельства или чужие правила. С she получилось бы She has to show her ticket. В самом объявлении музей может написать Visitors must show their tickets. Оба варианта передают обязанность."},
+      {label:"Когда выбор за вами",
+        line:"You <i>do</i><strong>n’t</strong> <i>have to</i> <em>print</em> it.",
+        translation:"Печатать билет необязательно.",
+        explanation:"На входе примут и билет на телефоне, и бумажную копию. Don’t have to снимает обязанность. Если вам удобнее распечатать билет, вы по-прежнему можете это сделать."},
+      {label:"Когда выбора нет",
+        line:"You <i>must</i><strong>n’t</strong> <em>use</em> flash.",
+        translation:"Пользоваться вспышкой нельзя.",
+        explanation:"Mustn’t — сокращение от must not. Здесь это запрет. Полезная проверка при переводе — спросить себя, разрешено ли действие. Если разрешено, но можно обойтись без него, подойдёт don’t have to."}
+    ],
+    note:["Как спросить, обязательно ли это?", "Для вопроса с have to в Present Simple понадобятся do или does. В вопросе о прошлом используйте did. В утверждении прошедшего времени будет had to.",
+      "Did you have to wait? — Yes, we had to queue for an hour.", "Вам пришлось ждать? — Да, мы простояли в очереди час.",cambridgeGrammar+"have-got-to-and-have-to"],
+    quiz:{prompt:"Вход бесплатный. You ___ pay to get in.",choices:["mustn’t","don’t have to"],answer:"don’t have to",
+      explanation:"Бесплатный вход означает, что платить не требуется. Mustn’t выражало бы прямой запрет платить."},
+    next:"makeLet",source:britishCouncil+"b1-b2-grammar/modals-permission-and-obligation",status:"published",review:"rule-checked"
+  },
+  {
+    id:"makeLet",title:"Make, let и allow",section:"Конструкции",order:110,
+    card:{question:"Нас заставили остаться или разрешили остаться?",example:"made us stay · let us stay · allowed us to stay"},
+    intro:"Репетиция закончилась в шесть, но вся группа осталась ещё на час. Из этой детали трудно понять, хотели ли ребята остаться. Одно слово в английской фразе поможет восстановить, что произошло.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Решение принял преподаватель",
+        line:"The teacher <em>made</em> us <em>stay</em> for another hour.",
+        translation:"Преподаватель заставил нас остаться ещё на час.",
+        explanation:"Made — прошедшая форма make. Сразу за ней называем того, на кого повлияли, поэтому здесь us. Дальше идёт действие stay без to. Make может описывать и невольную реакцию. The joke made us laugh значит «Шутка нас рассмешила»."},
+      {label:"Ребята сами попросили ещё час",
+        line:"The teacher <em>let</em> us <em>stay</em> for another hour.",
+        translation:"Преподаватель разрешил нам остаться ещё на час.",
+        explanation:"Порядок слов сохранился. Мы по-прежнему говорим us stay, но теперь преподаватель даёт разрешение. У let совпадают начальная и прошедшая формы, так что время в этом примере понятно из рассказа."},
+      {label:"Как написать об этом в отчёте",
+        line:"The teacher <em>allowed</em> us <i>to</i> <em>stay</em> for another hour.",
+        translation:"Преподаватель разрешил нам остаться ещё на час.",
+        explanation:"Allow звучит чуть официальнее, чем let. За словом us появляется to. Удобно запомнить целые пары — let me go и allow me to go. Обе означают «разрешить мне уйти»."}
+    ],
+    note:["А если начать с «нас заставили»?", "В пассивном залоге у make появляется to. Для смысла «нам разрешили» в пассиве обычно выбирают be allowed to.",
+      "We were made to stay. We were allowed to leave.", "Нас заставили остаться. Нам разрешили уйти.",cambridgeGrammar+"make"],
+    quiz:{prompt:"My parents let me ___ their car.",choices:["to use","use","using"],answer:"use",
+      explanation:"После let и местоимения me используем начальную форму без to. С allowed понадобилось бы me to use."},
+    next:"soSuch",source:cambridgeGrammar+"allow-permit-or-let",status:"published",review:"rule-checked"
+  },
+  {
+    id:"soSuch",title:"So и such",section:"Конструкции",order:120,
+    card:{question:"Почему so good, но such a good film?",example:"so funny · such a funny film"},
+    intro:"Вы только что посмотрели комедию. По дороге домой говорите другу «Фильм такой смешной!» или «Это такой смешной фильм!». В русском изменился порядок слов. В английском вместе с ним меняется и способ усилить впечатление.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Хотите подчеркнуть, насколько смешно было",
+        line:"The film was <i>so</i> <em>funny</em>!",
+        translation:"Фильм был такой смешной!",
+        explanation:"После so здесь осталось только прилагательное funny. Точно так же можно усилить наречие. Например, We laughed so loudly означает «Мы так громко смеялись». Слово loudly уточняет, как вы смеялись."},
+      {label:"Хотите описать сам фильм",
+        line:"It was <i>such a</i> <em>funny film</em>!",
+        translation:"Это был такой смешной фильм!",
+        explanation:"Теперь за funny идёт существительное film. Слово such относится ко всей группе a funny film. Для одного исчисляемого предмета артикль ставится после such. Если дальше слышен гласный звук, получится, например, such an unusual film — «такой необычный фильм»."},
+      {label:"Фильмов было несколько",
+        line:"They make <i>such</i> <em>funny films</em>!",
+        translation:"Они снимают такие смешные фильмы!",
+        explanation:"Во множественном числе артикль a исчезает. С неисчисляемым существительным он тоже не нужен. Так можно похвалить музыку к фильму — such beautiful music."}
+    ],
+    note:["Почему перед many всё-таки so?", "Если вы удивлены количеством, усиливайте само слово many, much, few или little. Поэтому рядом могут оказаться so many people («так много людей») и such nice people («такие приятные люди»).",
+      "There were so many people that we had to stand.", "Людей было так много, что нам пришлось стоять.",cambridgeGrammar+"such-or-so"],
+    quiz:{prompt:"It was ___ an exciting game!",choices:["so","such"],answer:"such",
+      explanation:"Вы описываете целую группу an exciting game. Перед ней нужно such. Можно сказать и The game was so exciting!" },
+    next:"wishIfOnly",source:britishCouncil+"b1-b2-grammar/so-and-such",status:"published",review:"rule-checked"
+  },
+  {
+    id:"wishIfOnly",title:"I wish и if only",section:"Конструкции",order:130,
+    card:{question:"Как выразить сожаление о настоящем или прошлом?",example:"I wish I knew. · If only I’d known!"},
+    intro:"Начался ливень, а ваш зонт остался дома. Можно пожалеть, что зонта сейчас нет под рукой, вспомнить утреннее решение или просто помечтать, чтобы дождь прекратился. От того, какой момент вы хотите изменить, зависит форма глагола после I wish или if only.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Чего не хватает сейчас",
+        line:"I <i>wish</i> I <em>had</em> an umbrella with me.",
+        translation:"Жаль, что у меня с собой нет зонта.",
+        explanation:"В действительности зонта нет. После I wish вы представляете обратную ситуацию — зонт у вас есть. На английском это выражает форма Past Simple. Здесь had — форма глагола have, а речь идёт о настоящем."},
+      {label:"Что хотелось бы изменить в прошлом",
+        before:"Теперь вы вспоминаете, как утром вышли из дома. Тогда ещё можно было захватить зонт.",
+        line:"<i>If only</i> I <i>had</i> <em>taken</em> my umbrella!",
+        translation:"Если бы только я взяла с собой зонт!",
+        explanation:"Утро уже прошло. Для такого сожаления нужен Past Perfect — had и третья форма глагола. В had taken слово had помогает построить время, а действие выражено словом taken. В разговоре вы также услышите If only I’d taken…"},
+      {label:"Что уже начинает раздражать",
+        line:"I <i>wish</i> it <i>would</i> <em>stop</em> raining.",
+        translation:"Скорее бы этот дождь закончился.",
+        explanation:"Дождь всё ещё идёт. С помощью would вы показываете, какого изменения ждёте. Так часто говорят, когда устали от происходящего. О человеке можно сказать I wish he would call — «Хоть бы он уже позвонил»."}
+    ],
+    note:["Меняется ли время после if only?", "Если оставить ситуацию прежней, форма глагола сохранится. If only обычно добавляет эмоций. Обе фразы ниже относятся к тому, чего говорящий не знает сейчас.",
+      "I wish I knew the answer. If only I knew the answer!", "Жаль, что я не знаю ответа. Если бы я только знала ответ!",cambridgeGrammar+"if-only"],
+    quiz:{prompt:"Вчера я пропустила поезд. I wish I ___ home earlier yesterday.",choices:["leave","would leave","had left"],answer:"had left",
+      explanation:"Выйти раньше нужно было вчера. Мы мысленно меняем прошлое и используем Past Perfect — had left."},
+    next:"usedTo",source:britishCouncil+"b1-b2-grammar/wish-if-only",status:"published",review:"rule-checked"
   }
 );
 
@@ -2716,6 +2937,26 @@ drills.adverbPractice = {
       explanation:"Спрашиваем, хватит ли стульев. Enough ставим перед chairs."},
     {lesson:"adverbCompare",context:"Теперь он играет лучше, чем раньше.",prompt:"He plays ___ than before.",choices:["well","better","best"],answer:"better",
       explanation:"Сравнительная форма наречия well — better."}
+  ]
+};
+
+drills.expressionPractice = {
+  title:"Практика от would rather до wish",section:"Конструкции",
+  tasks:[
+    {lesson:"wouldRather",context:"Я бы предпочла забронировать билеты сегодня.",prompt:"I’d rather ___ the tickets today.",choices:["book","to book","booking"],answer:"book",
+      explanation:"Выбор и действие принадлежат одному человеку. После rather достаточно начальной формы book."},
+    {lesson:"hadBetter",context:"Дороги обледенели. Нам лучше не ехать на машине.",prompt:"We’d better ___ today.",choices:["don’t drive","not drive","not to drive"],answer:"not drive",
+      explanation:"Отрицание ставим перед глаголом без to. Получается had better not drive."},
+    {lesson:"supposedTo",context:"По вчерашней договорённости звонить должна была я.",prompt:"I ___ supposed to call yesterday.",choices:["am","were","was"],answer:"was",
+      explanation:"Договорённость относится к прошлому. С I в этом случае используем was."},
+    {lesson:"haveTo",context:"Секретный код запрещено передавать другим.",prompt:"You ___ share this code.",choices:["don’t have to","mustn’t"],answer:"mustn’t",
+      explanation:"Делиться кодом запрещено. Don’t have to оставило бы вам выбор."},
+    {lesson:"makeLet",context:"Нам разрешили пользоваться словарём.",prompt:"They allowed us ___ a dictionary.",choices:["use","using","to use"],answer:"to use",
+      explanation:"После allowed us нужен инфинитив с to. При замене allowed на let получилось бы let us use."},
+    {lesson:"soSuch",prompt:"The guide spoke ___ quickly that I missed the address.",choices:["so","such"],answer:"so",
+      explanation:"Quickly описывает, как говорил гид. Перед наречием нужен усилитель so."},
+    {lesson:"wishIfOnly",context:"Я не знаю её номера. Как жаль!",prompt:"I wish I ___ her number right now.",choices:["know","knew","had known"],answer:"knew",
+      explanation:"Вы хотели бы знать номер сейчас. После wish для такой воображаемой ситуации ставим Past Simple — knew."}
   ]
 };
 
@@ -3468,12 +3709,15 @@ page.addEventListener("click", (e) => {
 </script>
     <script>
 function sampleText({line, translation, explanation}) {
-  return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
+  return `<div class="phrase"><div class="line" lang="en">${line}</div>
+    <p class="translation">${translation}</p></div><p>${explanation}</p>`;
 }
 
 function readingExamples(examples, headings) {
   return examples.map(example =>
-    `<div class="readingPair">${headings ? `<h3>${example.label}</h3>` : ""}${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+    `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
+      ${example.before ? `<p>${example.before}</p>` : ""}
+      ${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
   ).join("");
 }
 
@@ -3490,22 +3734,27 @@ function lessonNote(note) {
   if (!note) return "";
   const [title, text, en, ru, reference] = note;
   return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
-    <div lang="en">${en}</div><p class="translation">${ru}</p>
+    <div class="phrase"><div lang="en">${en}</div><p class="translation">${ru}</p></div>
     ${reference ? sourceLink(reference) : ""}</div>`;
 }
 
 function lesson(n = 0) {
-  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings} = lessons[route];
-  const drillId = Object.keys(drills).find(id => drills[id].section === section);
-  const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
+  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings, rule} = lessons[route];
+  const drillId = Object.keys(drills).find(id =>
+    drills[id].section === section && drills[id].tasks.some(task => task.lesson === route)
+  );
+  const interactive = () => `<h2>Попробуйте сами</h2>${options(examples.map(example => example.label), n, "selectVariant")}
     ${contexts ? options(contexts, 0, "selectContext") : ""}
     <div aria-live="polite" id="sample"></div>`;
 
   page.innerHTML = `<p class="lead">${intro}</p>
-    <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
+    <div class="study"><section>
+      ${rule ? `<div class="lessonRule"><h2>${rule.title}</h2><p>${rule.text}</p></div>` : ""}
+      ${reading && !headings ? "<h2>Сравните примеры</h2>" : ""}
       ${reading ? readingExamples(examples, headings) : interactive()}
+      ${lessonNote(note || guideNotes[route])}
     </section>
-    <section>${lessonNote(note || guideNotes[route])}
+    <section class="selfCheck">
       <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
       ${options(quiz.choices, -1, "grade")}
       <p role="status" id="feedback">Выберите подходящий вариант.</p>
@@ -3516,7 +3765,7 @@ function lesson(n = 0) {
   if (!reading) selectVariant(n);
 }
 function selectVariant(n) {
-  const buttons = page.querySelectorAll(".study section:first-child .options:first-of-type button");
+  const buttons = page.querySelectorAll(".study section:first-child h2 + .options button");
   buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === n));
   const sample = $("#sample");
   sample.dataset.example = n;
@@ -3538,7 +3787,7 @@ function grade(n) {
   page
     .querySelectorAll(".study section:last-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $(".question").textContent = completePrompt(prompt, choices[n]);
+  $(".question").textContent = choices[n] === answer ? completePrompt(prompt, answer) : prompt;
   $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
 }
 function partsLesson() {
@@ -3549,7 +3798,7 @@ function partsLesson() {
  <div id="tokens" lang="en">${choices.map((_, i) => "<button></button>").join(" ")}.</div>
  <div id="meaning" aria-live="polite"></div>
  <div class="study"><section><h2 id="kind"></h2><p id="role"></p><div class="options" id="swap"></div><p id="why" aria-live="polite"></p></section>
- <section><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
+ <section class="selfCheck"><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
  <div class="options" id="trial"><button>Подлежащее</button><button>Сказуемое</button><button>Дополнение</button></div><p role="status" id="reply"></p></section></div>
  <footer><a href="#topics" class="link">Каталог грамматики</a><a href="#basicOrder">Базовый порядок слов →</a></footer>`;
   const tokens = [...page.querySelectorAll("#tokens button")];
@@ -3642,7 +3891,7 @@ function basicOrderLesson() {
         <p id="explain"></p>
         <p>У некоторых глаголов дополнение не требуется. Например, в <span lang="en">Mia <em>smiles</em>.</span> есть только подлежащее и сказуемое. Мия улыбается.</p>
       </section>
-      <section>
+      <section class="selfCheck">
         <h2>Соберите предложение</h2>
         <div id="orderTasks" class="options"></div>
         <p class="question" id="goal"></p>
@@ -3832,16 +4081,19 @@ function example() {
     (plural ? "They" : "She") + " <i>" + aux + "</i> <strong>not</strong> <em>work</em> here.",
     "<i>" + (plural ? "Do" : "Does") + "</i> " + who + " <em>work</em> here?",
   ];
+  const subject = plural ? "Они" : "Она";
+  const action = plural ? "работают" : "работает";
+  const translation = `${subject} здесь ${form === 1 ? "не " : ""}${action}${form === 2 ? "?" : "."}`;
   return (
-    "<section><h2>Измени предложение</h2>" +
+    "<section><h2>Попробуйте сами</h2>" +
     options(["She", "They"], plural, "changeWho") +
     options(["Утверждение", "Отрицание", "Вопрос"], form, "changeForm") +
-    '<div class="line" aria-live="polite">' +
+    '<div class="phrase" aria-live="polite"><div class="line" lang="en">' +
     lines[form].replace(
       /<em>(.*?)<\/em>/,
       '<button onclick="showWord(&quot;work&quot;)"><em>$1</em></button>',
     ) +
-    "</div><p>" +
+    `</div><p class="translation">${translation}</p></div><p>` +
     (form
       ? (form === 2
           ? "В вопросе " + aux + " стоит перед подлежащим. "
@@ -3849,11 +4101,7 @@ function example() {
       : plural
         ? "После they используем work без окончания."
         : "В Present Simple после she добавляем к work окончание -s.") +
-    '</p><a class="link" href="#' +
-    (route === "home" ? "order" : "practice") +
-    '">' +
-    (route === "home" ? "Как устроен вопрос" : "Собрать вопрос") +
-    " →</a></section>"
+    "</p></section>"
   );
 }
 function changeWho(n) {
@@ -3876,15 +4124,33 @@ function paint() {
   if (route === "topics" || route === "words")
     page.innerHTML = list(route === "topics" ? topics : words);
   else if (route === "practice") exercise();
-  else if (route === "order")
-    page.innerHTML =
-      "<p>В общем вопросе в Present Simple с глаголом work порядок такой</p><h2><i>Do / Does</i> + кто + <em>work</em> + где?</h2>" +
-      example();
+  else if (route === "order") {
+    page.innerHTML = `<p class="lead">«Она здесь работает» и «Она здесь работает?» по-русски легко различить по интонации. В обычном английском вопросе меняются и первые слова фразы.</p>
+      <div class="study">
+        <section class="lessonRule">
+          <h2>Куда исчезает окончание -s?</h2>
+          <div class="phrase"><div class="line" lang="en">She <em>works</em> here. → <i>Does</i> she <em>work</em> here?</div>
+            <p class="translation">Она здесь работает. → Она здесь работает?</p></div>
+          <p>В утверждении окончание -s показывает, что мы говорим о ней в Present Simple. В вопросе эту работу берёт на себя does, поэтому у work окончание исчезает. С I, you, we и they вопрос начинается с do. С he, she и it выбираем does.</p>
+        </section>
+        ${example()}
+        ${lessonNote(["Когда можно обойтись без do и does?", "Если в предложении уже есть am, is, are или модальный глагол can, перед подлежащим ставим его. Первый вопрос ниже касается места, второй — возможности работать.", "Is she here? Can she work here?", "Она здесь? Она может здесь работать?"])}
+        <a class="link" href="#practice">Соберите вопрос →</a>
+      </div>
+      <footer><a class="link" href="#voice">Активный и пассивный залог →</a>${sourceLink(cambridgeGrammar+"questions-yes-no-questions")}</footer>`;
+    return;
+  }
   else if (route === "voice") {
     const e=voiceExamples[voiceIndex];
     const agent=e.subject.replace(/^The /,"the ");
     const object=e.object[0].toUpperCase()+e.object.slice(1);
-    page.innerHTML=`<p class="lead">Смените залог и проследите, что становится подлежащим. Время действия сохраняется.</p>
+    page.innerHTML=`<p class="lead">Представьте, что в классе открыли окно. Если важно, кто открыл окно, начните с его имени. Если обсуждаете сквозняк, естественнее начать с окна. Залог помогает выбрать, о ком или о чём пойдёт речь.</p>
+    <div class="study"><section class="lessonRule">
+      <h2>Что меняется при переходе в пассив</h2>
+      <div class="phrase"><div class="line" lang="en">Leo <em>opened</em> the window. → The window <i>was</i> <em>opened</em>.</div>
+      <p class="translation">Лео открыл окно. → Окно открыли.</p></div>
+      <p>В первой фразе подлежащее Leo называет того, кто открыл окно. Во второй подлежащим становится the window. С окном что-то сделали. Время теперь показывает глагол be, здесь это was. После него ставим третью форму глагола. У open она совпадает с прошедшим временем, а у write отличается — wrote и written.</p>
+    </section><section><h2>Попробуйте сами</h2>
     ${options(voiceExamples.map(x=>x.label),voiceIndex,"chooseVoiceExample")}
     <p>${e.translation}</p>
     ${options(["Активный","Пассивный"],passive,"changeVoice")}
@@ -3893,7 +4159,11 @@ function paint() {
       : `${e.subject} <em>${e.verb}</em> ${e.object}.`}</div>
     <p>${passive
       ? `Теперь подлежащее — ${object}. Форма be — ${e.passive}, третья форма глагола — ${e.participle}. После by указан исполнитель.`
-      : `Подлежащее ${e.subject} называет исполнителя. В пассиве на первое место перейдёт ${e.object}.`}</p></div>`;
+      : `Подлежащее ${e.subject} называет исполнителя. В пассиве на первое место перейдёт ${e.object}.`}</p></div></section>
+    ${lessonNote(["Всегда ли нужен by?", "Можно добавить by Leo, если важно назвать исполнителя. Если его имя неизвестно или очевидно из ситуации, фраза будет полной и без него. Так, в сообщении об отмене рейса пассажирам достаточно узнать, что произошло.", "The flight was cancelled.", "Рейс отменили.",cambridgeGrammar+"passive-uses"])}
+    </div>
+    <footer><a class="link" href="#getPassive">Пассив с get →</a>${sourceLink(cambridgeGrammar+"passive-forms")}</footer>`;
+    return;
   }
   else if (route === "phrase")
     page.innerHTML =
@@ -4173,6 +4443,7 @@ function renderTree() {
                       titles[id],
                       ...(grammarCards[id] || []),
                       lessons[id]?.intro || "",
+                      ...Object.values(lessons[id]?.rule || {}),
                       ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),
                       ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
                         [...Object.values(example), ...Object.values(contrast || {})]

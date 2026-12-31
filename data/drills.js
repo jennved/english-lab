@@ -89,3 +89,23 @@ drills.adverbPractice = {
       explanation:"Сравнительная форма наречия well — better."}
   ]
 };
+
+drills.expressionPractice = {
+  title:"Практика от would rather до wish",section:"Конструкции",
+  tasks:[
+    {lesson:"wouldRather",context:"Я бы предпочла забронировать билеты сегодня.",prompt:"I’d rather ___ the tickets today.",choices:["book","to book","booking"],answer:"book",
+      explanation:"Выбор и действие принадлежат одному человеку. После rather достаточно начальной формы book."},
+    {lesson:"hadBetter",context:"Дороги обледенели. Нам лучше не ехать на машине.",prompt:"We’d better ___ today.",choices:["don’t drive","not drive","not to drive"],answer:"not drive",
+      explanation:"Отрицание ставим перед глаголом без to. Получается had better not drive."},
+    {lesson:"supposedTo",context:"По вчерашней договорённости звонить должна была я.",prompt:"I ___ supposed to call yesterday.",choices:["am","were","was"],answer:"was",
+      explanation:"Договорённость относится к прошлому. С I в этом случае используем was."},
+    {lesson:"haveTo",context:"Секретный код запрещено передавать другим.",prompt:"You ___ share this code.",choices:["don’t have to","mustn’t"],answer:"mustn’t",
+      explanation:"Делиться кодом запрещено. Don’t have to оставило бы вам выбор."},
+    {lesson:"makeLet",context:"Нам разрешили пользоваться словарём.",prompt:"They allowed us ___ a dictionary.",choices:["use","using","to use"],answer:"to use",
+      explanation:"После allowed us нужен инфинитив с to. При замене allowed на let получилось бы let us use."},
+    {lesson:"soSuch",prompt:"The guide spoke ___ quickly that I missed the address.",choices:["so","such"],answer:"so",
+      explanation:"Quickly описывает, как говорил гид. Перед наречием нужен усилитель so."},
+    {lesson:"wishIfOnly",context:"Я не знаю её номера. Как жаль!",prompt:"I wish I ___ her number right now.",choices:["know","knew","had known"],answer:"knew",
+      explanation:"Вы хотели бы знать номер сейчас. После wish для такой воображаемой ситуации ставим Past Simple — knew."}
+  ]
+};

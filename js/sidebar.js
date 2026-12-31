@@ -100,6 +100,7 @@ function renderTree() {
                       titles[id],
                       ...(grammarCards[id] || []),
                       lessons[id]?.intro || "",
+                      ...Object.values(lessons[id]?.rule || {}),
                       ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),
                       ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
                         [...Object.values(example), ...Object.values(contrast || {})]

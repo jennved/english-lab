@@ -1,10 +1,13 @@
 function sampleText({line, translation, explanation}) {
-  return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
+  return `<div class="phrase"><div class="line" lang="en">${line}</div>
+    <p class="translation">${translation}</p></div><p>${explanation}</p>`;
 }
 
 function readingExamples(examples, headings) {
   return examples.map(example =>
-    `<div class="readingPair">${headings ? `<h3>${example.label}</h3>` : ""}${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+    `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
+      ${example.before ? `<p>${example.before}</p>` : ""}
+      ${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
   ).join("");
 }
 
@@ -21,22 +24,27 @@ function lessonNote(note) {
   if (!note) return "";
   const [title, text, en, ru, reference] = note;
   return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
-    <div lang="en">${en}</div><p class="translation">${ru}</p>
+    <div class="phrase"><div lang="en">${en}</div><p class="translation">${ru}</p></div>
     ${reference ? sourceLink(reference) : ""}</div>`;
 }
 
 function lesson(n = 0) {
-  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings} = lessons[route];
-  const drillId = Object.keys(drills).find(id => drills[id].section === section);
-  const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
+  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings, rule} = lessons[route];
+  const drillId = Object.keys(drills).find(id =>
+    drills[id].section === section && drills[id].tasks.some(task => task.lesson === route)
+  );
+  const interactive = () => `<h2>Попробуйте сами</h2>${options(examples.map(example => example.label), n, "selectVariant")}
     ${contexts ? options(contexts, 0, "selectContext") : ""}
     <div aria-live="polite" id="sample"></div>`;
 
   page.innerHTML = `<p class="lead">${intro}</p>
-    <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
+    <div class="study"><section>
+      ${rule ? `<div class="lessonRule"><h2>${rule.title}</h2><p>${rule.text}</p></div>` : ""}
+      ${reading && !headings ? "<h2>Сравните примеры</h2>" : ""}
       ${reading ? readingExamples(examples, headings) : interactive()}
+      ${lessonNote(note || guideNotes[route])}
     </section>
-    <section>${lessonNote(note || guideNotes[route])}
+    <section class="selfCheck">
       <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
       ${options(quiz.choices, -1, "grade")}
       <p role="status" id="feedback">Выберите подходящий вариант.</p>
@@ -47,7 +55,7 @@ function lesson(n = 0) {
   if (!reading) selectVariant(n);
 }
 function selectVariant(n) {
-  const buttons = page.querySelectorAll(".study section:first-child .options:first-of-type button");
+  const buttons = page.querySelectorAll(".study section:first-child h2 + .options button");
   buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === n));
   const sample = $("#sample");
   sample.dataset.example = n;
@@ -69,7 +77,7 @@ function grade(n) {
   page
     .querySelectorAll(".study section:last-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $(".question").textContent = completePrompt(prompt, choices[n]);
+  $(".question").textContent = choices[n] === answer ? completePrompt(prompt, answer) : prompt;
   $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
 }
 function partsLesson() {
@@ -80,7 +88,7 @@ function partsLesson() {
  <div id="tokens" lang="en">${choices.map((_, i) => "<button></button>").join(" ")}.</div>
  <div id="meaning" aria-live="polite"></div>
  <div class="study"><section><h2 id="kind"></h2><p id="role"></p><div class="options" id="swap"></div><p id="why" aria-live="polite"></p></section>
- <section><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
+ <section class="selfCheck"><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
  <div class="options" id="trial"><button>Подлежащее</button><button>Сказуемое</button><button>Дополнение</button></div><p role="status" id="reply"></p></section></div>
  <footer><a href="#topics" class="link">Каталог грамматики</a><a href="#basicOrder">Базовый порядок слов →</a></footer>`;
   const tokens = [...page.querySelectorAll("#tokens button")];
@@ -173,7 +181,7 @@ function basicOrderLesson() {
         <p id="explain"></p>
         <p>У некоторых глаголов дополнение не требуется. Например, в <span lang="en">Mia <em>smiles</em>.</span> есть только подлежащее и сказуемое. Мия улыбается.</p>
       </section>
-      <section>
+      <section class="selfCheck">
         <h2>Соберите предложение</h2>
         <div id="orderTasks" class="options"></div>
         <p class="question" id="goal"></p>
