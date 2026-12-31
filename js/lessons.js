@@ -1,14 +1,41 @@
+function guideVisual(id) {
+  const table = guideTables[id];
+  if (table) {
+    const { title, columns, rows, compact } = table;
+    return `<table class="guideTable${compact ? " compact" : ""}">
+      <caption>${title}</caption>
+      <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([label, ...cells]) =>
+        `<tr><th scope="row">${label}</th>${cells.map((cell, i) =>
+          `<td><span class="cellLabel" aria-hidden="true">${columns[i + 1]}</span><span>${cell}</span></td>`
+        ).join("")}</tr>`
+      ).join("")}</tbody>
+    </table>`;
+  }
+  const pattern = guidePatterns[id];
+  if (!pattern) return "";
+  return `<figure class="guidePattern"><figcaption>${pattern.title}</figcaption>
+    ${pattern.rows.map(([label, ...parts]) =>
+      `<div class="patternRow"><span>${label}</span>
+        <div lang="en">${parts.map(part => `<span>${part}</span>`).join(" ")}</div>
+      </div>`
+    ).join("")}
+  </figure>`;
+}
+
 function sampleText({line, translation, explanation}) {
-  return `<div class="phrase"><div class="line" lang="en">${line}</div>
-    <p class="translation">${translation}</p></div><p>${explanation}</p>`;
+  return `<div class="sample"><div class="phrase"><div class="line" lang="en">${line}</div>
+    <p class="translation">${translation}</p></div><p>${explanation}</p></div>`;
 }
 
 function readingExamples(examples, headings) {
-  return examples.map(example =>
-    `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
+  return examples.map(example => {
+    const sample = sampleText(example);
+    return `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
       ${example.before ? `<p>${example.before}</p>` : ""}
-      ${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
-  ).join("");
+      ${example.contrast ? `<div class="comparison">${sample}${sampleText(example.contrast)}</div>` : sample}
+    </div>`;
+  }).join("");
 }
 
 function sourceLink(url) {
@@ -40,6 +67,7 @@ function lesson(n = 0) {
   page.innerHTML = `<p class="lead">${intro}</p>
     <div class="study"><section>
       ${rule ? `<div class="lessonRule"><h2>${rule.title}</h2><p>${rule.text}</p></div>` : ""}
+      ${guideVisual(route)}
       ${reading && !headings ? "<h2>Сравните примеры</h2>" : ""}
       ${reading ? readingExamples(examples, headings) : interactive()}
       ${lessonNote(note || guideNotes[route])}

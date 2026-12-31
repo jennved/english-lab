@@ -703,71 +703,6 @@ h3 {
   font-size: clamp(17px, 1.7cqw, 20px);
   max-width: 65ch;
 }
-/* One reading column keeps the self-check after the entire explanation. */
-article:has(.study) {
-  max-width: 740px;
-}
-article:has(.study) h1 {
-  font-size: clamp(29px, 4cqw, 40px);
-  margin-bottom: 20px;
-}
-.study {
-  margin: 36px 0;
-  line-height: 1.62;
-  letter-spacing: -.012em;
-}
-.study h2 {
-  margin: 0 0 12px;
-  font-size: clamp(20px, 2.2cqw, 23px);
-  letter-spacing: -.03em;
-}
-.study p {
-  margin: 10px 0;
-  color: var(--text);
-}
-.study .phrase {
-  padding-left: 16px;
-  border-left: 2px solid var(--line);
-  margin: 16px 0;
-}
-.study .line {
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-.study .translation {
-  margin: 3px 0 0;
-  font-size: 15px;
-  color: var(--grey);
-}
-.study .question {
-  font-size: 20px;
-}
-.study .options {
-  border-bottom: 1px solid var(--line);
-}
-.study .options button {
-  padding: 10px 8px;
-}
-.lessonRule, .readingPair:not(:last-child) {
-  margin-bottom: 32px;
-}
-.readingPair + .readingPair:not(:has(h2)) {
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.lessonNote {
-  margin-top: 34px;
-}
-.lessonNote [lang=en] {font-size:19px}
-.lessonNote a {color:var(--accent);font-size:15px}
-.lessonNote a:hover {text-decoration:underline}
-.selfCheck {
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.selfCheck [role=status] {color:var(--grey)}
 footer {
   display: flex;
   align-items: baseline;
@@ -1014,6 +949,194 @@ input:autofill {
 .drill #result .link {margin:0;font-size:15px}
 .drill .cta[hidden] {display:none}
 .drill button:disabled {cursor:default;opacity:1}
+
+</style>
+  <style>
+/* Статья шире обычного абзаца. Для сравнения используем всю ширину. */
+article:has(.study) {
+  max-width: 1040px;
+  --section-space: clamp(32px, 4.8cqw, 52px);
+  --study-gap: clamp(22px, 4cqw, 48px);
+}
+article:has(.study) h1 {
+  font-size: clamp(29px, 4cqw, 40px);
+  margin-bottom: 22px;
+}
+article:has(.study) .lead {
+  max-width: 76ch;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.study {
+  margin: var(--section-space) 0;
+  line-height: 1.62;
+  letter-spacing: -.012em;
+}
+.study h2, .guideTable caption, .guidePattern figcaption {
+  margin: 0 0 18px;
+  font-size: clamp(20px, 2.2cqw, 24px);
+  letter-spacing: -.03em;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: balance;
+}
+.study p {
+  margin: 12px 0;
+  max-width: 78ch;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.study .phrase {
+  padding-left: 16px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 58%, var(--line));
+  margin: 20px 0;
+}
+.study .line {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.study .translation {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+.study .question {font-size: 20px}
+.study .options {border-bottom: 1px solid var(--line)}
+.study .options button {padding: 10px 8px}
+.lessonRule, .guideTable, .guidePattern {
+  margin: 0 0 var(--section-space);
+}
+.readingPair + .readingPair, .selfCheck {
+  margin-top: var(--section-space);
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--section-space) * .8);
+}
+.sample {
+  display: grid;
+  align-items: start;
+  gap: 18px;
+  margin-top: 20px;
+}
+.sample > .phrase, .sample > p {margin: 0}
+.comparison {
+  display: grid;
+  gap: var(--study-gap);
+  margin-top: 22px;
+}
+.comparison .sample {margin-top: 0}
+@container (min-width: 720px) {
+  .readingPair > .sample, #sample .sample {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: var(--study-gap);
+  }
+  .comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .comparison .sample {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: inherit;
+  }
+}
+.lessonNote {
+  margin-top: var(--section-space);
+  padding: clamp(18px, 3cqw, 32px);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--raised) 52%, transparent);
+}
+.lessonNote .phrase {margin-bottom: 0}
+.lessonNote [lang=en] {font-size: 19px}
+.lessonNote a {display:inline-block; margin-top: 14px; color:var(--accent); font-size:15px}
+.lessonNote a:hover {text-decoration:underline}
+.selfCheck [role=status] {color:var(--grey)}
+article:has(.study) footer {padding-top: 18px}
+article:has(.study) footer .link {margin-top: 0}
+
+/* Таблица и схема берут цвета из той же темы, что и примеры. */
+.guideTable, .guidePattern {
+  line-height: 1.45;
+  font-size: clamp(16px, 1.65cqw, 18px);
+}
+.guideTable th, .guideTable td {
+  padding: 14px 16px 14px 0;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.guideTable tr > :last-child {padding-right: 0}
+.guideTable thead th, .guideTable .cellLabel, .patternRow > span {
+  font-size: 15px;
+  color: var(--grey);
+}
+.guideTable thead th {padding-top: 0}
+.guideTable th[scope=row] {color: var(--text)}
+.guideTable .cellLabel {display: none}
+.patternRow {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: baseline;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.patternRow [lang=en] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: clamp(18px, 2cqw, 22px);
+}
+.patternRow [lang=en] > span + span::before {
+  content: "+";
+  color: var(--grey);
+  margin-right: 12px;
+  font-size: .85em;
+}
+@container (max-width: 580px) {
+  article:has(.study) h1 {font-size: clamp(21px, 9.3cqw, 29px)}
+  .guideTable.compact {font-size: 15px; overflow-wrap: normal}
+  .guideTable.compact :is(th, td) {padding-right: 8px}
+  .guideTable.compact thead th {font-size: 14px}
+  .guideTable.compact tr > :last-child {padding-right: 0}
+  .guideTable:not(.compact) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .guideTable:not(.compact) :is(tbody, tr) {display:block}
+  .guideTable:not(.compact) tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .guideTable:not(.compact) th[scope=row] {
+    display:block;
+    border:0;
+    padding: 0 0 6px;
+    font-size: 18px;
+  }
+  .guideTable:not(.compact) td {
+    display: grid;
+    grid-template-columns: minmax(78px, 32%) 1fr;
+    gap: 12px;
+    border: 0;
+    padding: 4px 0;
+  }
+  .guideTable:not(.compact) .cellLabel {display: block; font-size: 14px}
+  .patternRow {
+    grid-template-columns: 100%;
+    gap: 6px;
+  }
+  .patternRow [lang=en] {column-gap: 7px}
+  .patternRow [lang=en] > span + span::before {margin-right: 7px}
+  .guideTable:not(.compact) caption {margin-bottom: 4px}
+}
+@container (max-width: 270px) {
+  .patternRow [lang=en] {font-size: 16px; column-gap: 5px}
+  .patternRow [lang=en] > span + span::before {margin-right: 5px}
+}
 
 </style>
   <style>
@@ -2122,6 +2245,157 @@ function pairedExample(label, first, second) {
   const sample = ([line, translation, explanation]) => ({line, translation, explanation});
   return {label, ...sample(first), contrast: sample(second)};
 }
+
+</script>
+    <script>
+// Краткие опоры для уже разобранных в уроках правил. Ключ совпадает с id урока.
+// У таблицы первый столбец обозначает строку. В схеме одна строка — один порядок слов.
+const guideTables = {
+  be: {
+    title: "Какую форму be выбрать", compact: true,
+    columns: ["Кто", "Форма", "Сокращение"],
+    rows: [
+      ["I", "<i>am</i>", "I’m"],
+      ["he, she, it", "<i>is</i>", "he’s, she’s, it’s"],
+      ["you, we, they", "<i>are</i>", "you’re, we’re, they’re"]
+    ]
+  },
+  timeprep: {
+    title: "От месяца к точному времени",
+    columns: ["Предлог", "Когда", "Пример"],
+    rows: [
+      ["<i>in</i>", "Месяц, год, сезон", "in May"],
+      ["<i>on</i>", "День, дата", "on Monday"],
+      ["<i>at</i>", "Точное время", "at nine"]
+    ]
+  },
+  personal: {
+    title: "Две формы личных местоимений", compact: true,
+    columns: ["Кто?", "Кого?", "С кем?"],
+    rows: [
+      ["I", "me", "with me"], ["you", "you", "with you"], ["he", "him", "with him"],
+      ["she", "her", "with her"], ["it", "it", "with it"], ["we", "us", "with us"], ["they", "them", "with them"]
+    ]
+  },
+  possessives: {
+    title: "С названием предмета и без него", compact: true,
+    columns: ["Кто", "Перед словом", "Отдельно"],
+    rows: [
+      ["I", "my book", "mine"], ["you", "your book", "yours"], ["he", "his book", "his"],
+      ["she", "her book", "hers"], ["we", "our book", "ours"], ["they", "their book", "theirs"]
+    ]
+  },
+  demonstratives: {
+    title: "Число и расстояние", compact: true,
+    columns: ["Сколько", "Рядом", "Далеко"],
+    rows: [
+      ["Один предмет", "this", "that"],
+      ["Несколько", "these", "those"]
+    ]
+  },
+  quantity: {
+    title: "Как спросить и ответить о количестве",
+    columns: ["О чём речь", "Вопрос", "Ответ"],
+    rows: [
+      ["Объём воды", "How <i>much</i> water?", "A lot of water."],
+      ["Число бутылок", "How <i>many</i> bottles?", "A lot of bottles."]
+    ]
+  },
+  adjCompare: {
+    title: "Три степени сравнения",
+    columns: ["Начальная форма", "Сравнительная", "Превосходная"],
+    rows: [
+      ["cheap", "cheap<em>er</em>", "the cheap<em>est</em>"],
+      ["expensive", "<em>more</em> expensive", "the <em>most</em> expensive"],
+      ["good", "<em>better</em>", "the <em>best</em>"],
+      ["bad", "<em>worse</em>", "the <em>worst</em>"]
+    ]
+  },
+  usedTo: {
+    title: "Как различить три конструкции",
+    columns: ["Смысл", "Форма с глаголом", "Пример"],
+    rows: [
+      ["Привыкаю", "<i>get used to</i> + <em>doing</em>", "I’m getting used to working from home."],
+      ["Уже привычно", "<i>be used to</i> + <em>doing</em>", "I’m used to working from home."],
+      ["Раньше делала", "<i>used to</i> + <em>do</em>", "I used to work from home."]
+    ]
+  },
+  haveTo: {
+    title: "Есть ли у вас выбор?",
+    columns: ["Смысл", "Форма", "Что делать"],
+    rows: [
+      ["Обязательно", "<i>have to</i> / <i>must</i>", "Показать билет"],
+      ["Необязательно", "<i>do</i><strong>n’t</strong> <i>have to</i>", "Можно не печатать билет"],
+      ["Запрещено", "<i>must</i><strong>n’t</strong>", "Вспышку использовать нельзя"]
+    ]
+  },
+  wishIfOnly: {
+    title: "Что хочется изменить?",
+    columns: ["Ситуация", "После wish или if only", "Пример"],
+    rows: [
+      ["Желание о настоящем", "Past Simple", "I wish I <em>had</em> an umbrella."],
+      ["Сожаление о прошлом", "Past Perfect", "If only I <i>had</i> <em>taken</em> it!"],
+      ["Ожидание перемен", "<i>would</i> + глагол", "I wish it <i>would</i> <em>stop</em> raining."]
+    ]
+  }
+};
+
+const guidePatterns = {
+  ability: {
+    title: "Где стоит can",
+    rows: [
+      ["Утверждение", "He", "<i>can</i>", "<em>read</em>."],
+      ["Вопрос", "<i>Can</i>", "he", "<em>read</em>?"],
+      ["Отрицание", "He", "<i>can</i><strong>not</strong>", "<em>read</em>."]
+    ]
+  },
+  order: {
+    title: "Как собрать вопрос",
+    rows: [
+      ["О ней", "<i>Does</i>", "she", "<em>work</em>", "here?"],
+      ["О них", "<i>Do</i>", "they", "<em>work</em>", "here?"]
+    ]
+  },
+  makeLet: {
+    title: "После какого слова нужно to",
+    rows: [
+      ["Заставить", "<em>make</em>", "me", "<em>stay</em>"],
+      ["Разрешить", "<em>let</em>", "me", "<em>stay</em>"],
+      ["Разрешить", "<em>allow</em>", "me", "<i>to</i> <em>stay</em>"]
+    ]
+  },
+  wouldRather: {
+    title: "Кто выполнит действие?",
+    rows: [
+      ["Я сама", "I<i>’d rather</i>", "<em>go</em>."],
+      ["Другой человек", "I<i>’d rather</i>", "you", "<em>went</em>."]
+    ]
+  },
+  getDone: {
+    title: "Кто выполнил ремонт?",
+    rows: [
+      ["Я сама", "I", "<em>fixed</em>", "my bike."],
+      ["По моей просьбе", "I", "<i>had</i>", "my bike", "<em>fixed</em>."],
+      ["Разговорный вариант", "I", "<i>got</i>", "my bike", "<em>fixed</em>."]
+    ]
+  },
+  tooEnough: {
+    title: "Где поставить too и enough",
+    rows: [
+      ["Слишком горячий", "<i>too</i>", "<em>hot</em>"],
+      ["Достаточно прохладный", "<em>cool</em>", "<i>enough</i>"],
+      ["Достаточно чая", "<i>enough</i>", "<em>tea</em>"]
+    ]
+  },
+  frequency: {
+    title: "Где поставить usually",
+    rows: [
+      ["Перед действием", "I", "<em>usually</em>", "walk."],
+      ["После связки", "I", "<i>am</i>", "<em>usually</em>", "early."],
+      ["После can", "I", "<i>can</i>", "<em>usually</em>", "help."]
+    ]
+  }
+};
 
 </script>
     <script>
@@ -3708,17 +3982,44 @@ page.addEventListener("click", (e) => {
 
 </script>
     <script>
+function guideVisual(id) {
+  const table = guideTables[id];
+  if (table) {
+    const { title, columns, rows, compact } = table;
+    return `<table class="guideTable${compact ? " compact" : ""}">
+      <caption>${title}</caption>
+      <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([label, ...cells]) =>
+        `<tr><th scope="row">${label}</th>${cells.map((cell, i) =>
+          `<td><span class="cellLabel" aria-hidden="true">${columns[i + 1]}</span><span>${cell}</span></td>`
+        ).join("")}</tr>`
+      ).join("")}</tbody>
+    </table>`;
+  }
+  const pattern = guidePatterns[id];
+  if (!pattern) return "";
+  return `<figure class="guidePattern"><figcaption>${pattern.title}</figcaption>
+    ${pattern.rows.map(([label, ...parts]) =>
+      `<div class="patternRow"><span>${label}</span>
+        <div lang="en">${parts.map(part => `<span>${part}</span>`).join(" ")}</div>
+      </div>`
+    ).join("")}
+  </figure>`;
+}
+
 function sampleText({line, translation, explanation}) {
-  return `<div class="phrase"><div class="line" lang="en">${line}</div>
-    <p class="translation">${translation}</p></div><p>${explanation}</p>`;
+  return `<div class="sample"><div class="phrase"><div class="line" lang="en">${line}</div>
+    <p class="translation">${translation}</p></div><p>${explanation}</p></div>`;
 }
 
 function readingExamples(examples, headings) {
-  return examples.map(example =>
-    `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
+  return examples.map(example => {
+    const sample = sampleText(example);
+    return `<div class="readingPair">${headings ? `<h2>${example.label}</h2>` : ""}
       ${example.before ? `<p>${example.before}</p>` : ""}
-      ${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
-  ).join("");
+      ${example.contrast ? `<div class="comparison">${sample}${sampleText(example.contrast)}</div>` : sample}
+    </div>`;
+  }).join("");
 }
 
 function sourceLink(url) {
@@ -3750,6 +4051,7 @@ function lesson(n = 0) {
   page.innerHTML = `<p class="lead">${intro}</p>
     <div class="study"><section>
       ${rule ? `<div class="lessonRule"><h2>${rule.title}</h2><p>${rule.text}</p></div>` : ""}
+      ${guideVisual(route)}
       ${reading && !headings ? "<h2>Сравните примеры</h2>" : ""}
       ${reading ? readingExamples(examples, headings) : interactive()}
       ${lessonNote(note || guideNotes[route])}
@@ -4133,6 +4435,7 @@ function paint() {
             <p class="translation">Она здесь работает. → Она здесь работает?</p></div>
           <p>В утверждении окончание -s показывает, что мы говорим о ней в Present Simple. В вопросе эту работу берёт на себя does, поэтому у work окончание исчезает. С I, you, we и they вопрос начинается с do. С he, she и it выбираем does.</p>
         </section>
+        ${guideVisual("order")}
         ${example()}
         ${lessonNote(["Когда можно обойтись без do и does?", "Если в предложении уже есть am, is, are или модальный глагол can, перед подлежащим ставим его. Первый вопрос ниже касается места, второй — возможности работать.", "Is she here? Can she work here?", "Она здесь? Она может здесь работать?"])}
         <a class="link" href="#practice">Соберите вопрос →</a>
@@ -4442,6 +4745,8 @@ function renderTree() {
                       label,
                       titles[id],
                       ...(grammarCards[id] || []),
+                      ...[guideTables[id], guidePatterns[id]].filter(Boolean).flatMap(visual =>
+                        [visual.title, ...(visual.columns || []), ...visual.rows.flat().map(cell => cell.replace(/<[^>]+>/g, ""))]),
                       lessons[id]?.intro || "",
                       ...Object.values(lessons[id]?.rule || {}),
                       ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),

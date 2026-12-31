@@ -99,6 +99,8 @@ function renderTree() {
                       label,
                       titles[id],
                       ...(grammarCards[id] || []),
+                      ...[guideTables[id], guidePatterns[id]].filter(Boolean).flatMap(visual =>
+                        [visual.title, ...(visual.columns || []), ...visual.rows.flat().map(cell => cell.replace(/<[^>]+>/g, ""))]),
                       lessons[id]?.intro || "",
                       ...Object.values(lessons[id]?.rule || {}),
                       ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),
