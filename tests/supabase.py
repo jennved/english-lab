@@ -17,8 +17,17 @@ with sync_playwright() as pw:
         page.route("**/data/supabase.js", lambda route: route.fulfill(
             content_type="application/javascript",
             body='const labDatabase={url:"https://demo.supabase.co",publishableKey:"sb_publishable_test"}'))
+        page.add_init_script("""const realFetch = window.fetch;
+        window.fetch = (...args) => new Promise(resolve => {
+          window.releaseCatalog = () => resolve(realFetch(...args));
+        });""")
         page.reload()
         page.fill("#lookup", "jumped")
+        assert page.locator(".loader").count() == 0
+        assert "прыгать" not in page.inner_text("#hits")
+        page.evaluate("releaseCatalog()")
+        if status == 200:
+            page.wait_for_selector("#hits .forms")
         assert ("прыгать" in page.inner_text("#hits")) == (status == 200)
         assert page.evaluate('!Object.hasOwn(entries,"bad")')
         page.fill("#lookup", "written")

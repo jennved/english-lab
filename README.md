@@ -26,7 +26,7 @@
 
 ## GitHub Pages
 
-Ветка `gh-pages` содержит только файлы из `frontend/`. Для публикации выберите в [настройках Pages](https://github.com/jennved/english-lab/settings/pages) пункт Deploy from a branch, ветку gh-pages и папку / (root). После включения Pages ожидаемый адрес — https://jennved.github.io/english-lab/. Изменения в main нужно переносить в ветку публикации отдельно.
+Для публикации соберите `python scripts/build.py dist/index.html` и перенесите полученный index.html в корень gh-pages. Исходные модули остаются в frontend/. Для публикации выберите в [настройках Pages](https://github.com/jennved/english-lab/settings/pages) пункт Deploy from a branch, ветку gh-pages и папку / (root). После включения Pages ожидаемый адрес — https://jennved.github.io/english-lab/. Изменения в main нужно переносить в ветку публикации отдельно.
 
 ## Состояние проекта
 
