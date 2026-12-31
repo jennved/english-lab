@@ -45,6 +45,7 @@ const groups = [
       Наречия: guidesIn("Наречия"),
       Конструкции: guidesIn("Конструкции"),
       Предложение: ["order", ...guidesIn("Предложение"), "voice"],
+      "Условные предложения": guidesIn("Условные предложения"),
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
     },
   ],

@@ -146,3 +146,33 @@ const guidePatterns = {
     ]
   }
 };
+
+guideTables.conditionals = {
+  title: "Как связаны условие и результат",
+  afterExamples: true,
+  columns: ["Тип", "Когда употреблять", "Обычная схема"],
+  links: ["zeroConditional", "firstConditional", "secondConditional", "thirdConditional", "mixedConditionals", "mixedConditionals"],
+  rows: [
+    ["Zero Conditional", "Так бывает обычно", "If + Present Simple, Present Simple"],
+    ["First Conditional", "Реальный вариант на будущее", "If + Present Simple, <i>will</i> + глагол"],
+    ["Second Conditional", "Воображаемая ситуация сейчас или в будущем", "If + Past Simple, <i>would</i> + глагол"],
+    ["Third Conditional", "Другой исход в прошлом", "If + Past Perfect, <i>would have</i> + третья форма"],
+    ["Mixed Conditionals", "Условие в прошлом, результат сейчас", "If + Past Perfect, <i>would</i> + глагол"],
+    ["Mixed Conditionals", "Постоянное свойство, результат в прошлом", "If + Past Simple, <i>would have</i> + третья форма"]
+  ]
+};
+guideTables.mixedConditionals = {
+  title: "Два направления во времени",
+  columns: ["Связь", "Условие после if", "Результат"],
+  rows: [
+    ["Тогда → сейчас", "<i>had</i> + третья форма", "<i>would</i> + глагол"],
+    ["Общее свойство → тогда", "Past Simple", "<i>would have</i> + третья форма"]
+  ]
+};
+guidePatterns.thirdConditional = {
+  title: "Две части предложения",
+  rows: [
+    ["Условие", "If I", "<i>had</i>", "<em>left</em> earlier,"],
+    ["Результат", "I", "<i>would have</i>", "<em>caught</em> the train."]
+  ]
+};

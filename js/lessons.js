@@ -1,12 +1,14 @@
 function guideVisual(id) {
   const table = guideTables[id];
   if (table) {
-    const { title, columns, rows, compact } = table;
+    const { title, columns, rows, compact, links } = table;
+    const rowLabel = (label, index) => links?.[index]
+      ? `<a href="#${links[index]}">${label}</a>` : label;
     return `<table class="guideTable${compact ? " compact" : ""}">
       <caption>${title}</caption>
       <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(([label, ...cells]) =>
-        `<tr><th scope="row">${label}</th>${cells.map((cell, i) =>
+      <tbody>${rows.map(([label, ...cells], index) =>
+        `<tr><th scope="row">${rowLabel(label, index)}</th>${cells.map((cell, i) =>
           `<td><span class="cellLabel" aria-hidden="true">${columns[i + 1]}</span><span>${cell}</span></td>`
         ).join("")}</tr>`
       ).join("")}</tbody>
@@ -57,6 +59,7 @@ function lessonNote(note) {
 
 function lesson(n = 0) {
   const {intro, examples, next, source, quiz, reading, contexts, section, note, headings, rule} = lessons[route];
+  const visualAfter = guideTables[route]?.afterExamples;
   const drillId = Object.keys(drills).find(id =>
     drills[id].section === section && drills[id].tasks.some(task => task.lesson === route)
   );
@@ -67,9 +70,10 @@ function lesson(n = 0) {
   page.innerHTML = `<p class="lead">${intro}</p>
     <div class="study"><section>
       ${rule ? `<div class="lessonRule"><h2>${rule.title}</h2><p>${rule.text}</p></div>` : ""}
-      ${guideVisual(route)}
+      ${visualAfter ? "" : guideVisual(route)}
       ${reading && !headings ? "<h2>Сравните примеры</h2>" : ""}
       ${reading ? readingExamples(examples, headings) : interactive()}
+      ${visualAfter ? guideVisual(route) : ""}
       ${lessonNote(note || guideNotes[route])}
     </section>
     <section class="selfCheck">
@@ -88,6 +92,11 @@ function selectVariant(n) {
   const sample = $("#sample");
   sample.dataset.example = n;
   const example = lessons[route].examples[n];
+  if (guideTables[route]?.links) {
+    page.querySelectorAll(".guideTable tbody tr").forEach((row, index) => {
+      row.classList.toggle("selectedForm", guideTables[route].links[index] === example.topic);
+    });
+  }
   sample.innerHTML = sampleText(sample.dataset.context === "1" ? example.contrast : example);
 }
 function selectContext(index) {

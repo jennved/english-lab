@@ -178,6 +178,6 @@ guideRecords.push(
       "I wish I knew the answer. If only I knew the answer!", "Жаль, что я не знаю ответа. Если бы я только знала ответ!",cambridgeGrammar+"if-only"],
     quiz:{prompt:"Вчера я пропустила поезд. I wish I ___ home earlier yesterday.",choices:["leave","would leave","had left"],answer:"had left",
       explanation:"Выйти раньше нужно было вчера. Мы мысленно меняем прошлое и используем Past Perfect — had left."},
-    next:"usedTo",source:britishCouncil+"b1-b2-grammar/wish-if-only",status:"published",review:"rule-checked"
+    next:"conditionals",source:britishCouncil+"b1-b2-grammar/wish-if-only",status:"published",review:"rule-checked"
   }
 );
