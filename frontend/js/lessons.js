@@ -1,35 +1,66 @@
-function lesson(n = 0) {
-  const {intro, examples, next, source, quiz} = lessons[route];
+function sampleText({line, translation, explanation}) {
+  return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
+}
 
-  const {prompt,choices} = quiz;
+function readingExamples(examples) {
+  return examples.map(example =>
+    `<div class="readingPair">${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+  ).join("");
+}
+
+function lessonNote(note) {
+  if (!note) return "";
+  const [title, text, en, ru, reference] = note;
+  return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
+    <div lang="en">${en}</div><p class="translation">${ru}</p>
+    ${reference ? `<a href="${reference}" target="_blank" rel="noopener noreferrer">Подробнее в Cambridge Grammar</a>` : ""}</div>`;
+}
+
+function lesson(n = 0) {
+  const {intro, examples, next, source, quiz, reading, contexts, section} = lessons[route];
+  const drillId = Object.keys(drills).find(id => drills[id].section === section);
+  const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
+    ${contexts ? options(contexts, 0, "selectContext") : ""}
+    <div aria-live="polite" id="sample"></div>`;
+
   page.innerHTML = `<p class="lead">${intro}</p>
- <div class="study"><section><h2>Попробуйте сами</h2>
- ${options(
-   examples.map(example => example.label),
-   n,
-   "selectVariant",
- )}
- <div aria-live="polite" id="sample"></div></section>
- <section><h2>Проверьте себя</h2><p class="question">${prompt}</p>
- ${options(choices, -1, "grade")}<p role="status" id="feedback">Выберите подходящий вариант.</p></section></div>
- <footer><a class="link" href="#${next}">${titles[next]} →</a>
- ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
-  selectVariant(n);
+    <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
+      ${reading ? readingExamples(examples) : interactive()}
+    </section>
+    <section>${lessonNote(guideNotes[route])}
+      <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
+      ${options(quiz.choices, -1, "grade")}
+      <p role="status" id="feedback">Выберите подходящий вариант.</p>
+      ${drillId ? `<a class="link" href="#${drillId}">Практика · ${drills[drillId].tasks.length} заданий →</a>` : ""}
+    </section></div>
+    <footer><a class="link" href="#${next}">${titles[next]} →</a>
+    ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+  if (!reading) selectVariant(n);
 }
 function selectVariant(n) {
-  const {line, explanation: reason, translation} = lessons[route].examples[n];
-  page
-    .querySelectorAll(".study section:first-child button")
-    .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $("#sample").innerHTML =
-    `<div class="line">${line}</div><p class="translation">${translation}</p><p>${reason}</p>`;
+  const buttons = page.querySelectorAll(".study section:first-child .options:first-of-type button");
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === n));
+  const sample = $("#sample");
+  sample.dataset.example = n;
+  const example = lessons[route].examples[n];
+  sample.innerHTML = sampleText(sample.dataset.context === "1" ? example.contrast : example);
+}
+function selectContext(index) {
+  page.querySelectorAll(".study section:first-child .options + .options button")
+    .forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+  $("#sample").dataset.context = index;
+  selectVariant(Number($("#sample").dataset.example));
+}
+
+function completePrompt(prompt, choice) {
+  return prompt.replace("___", choice === "Без артикля" ? "" : choice).replace(/ +/g, " ");
 }
 function grade(n) {
   const {prompt, choices, answer, explanation: reason} = lessons[route].quiz;
   page
     .querySelectorAll(".study section:last-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $(".question").textContent = prompt.replace("___", choices[n]);
+  $(".question").textContent = completePrompt(prompt, choices[n]);
   $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
 }
 function partsLesson() {

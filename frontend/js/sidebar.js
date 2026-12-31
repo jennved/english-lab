@@ -99,7 +99,11 @@ function renderTree() {
                       label,
                       titles[id],
                       ...(grammarCards[id] || []),
-                      ...(lessons[id]?.examples.flatMap(example => Object.values(example)) || []).map((x) => x.replace(/<[^>]+>/g, "")),
+                      lessons[id]?.intro || "",
+                      ...(guideNotes[id] || []).slice(0, 4),
+                      ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
+                        [...Object.values(example), ...Object.values(contrast || {})]
+                          .map(text => text.replace(/<[^>]+>/g, ""))),
                       ...(words[id] || topics[id] || []),
                     ]
                       .join(" ")

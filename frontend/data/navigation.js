@@ -29,6 +29,7 @@ for (const guide of publishedGuides) {
 for (const id of keys) titles[id] = entries[id].base;
 titles.parts = "Части речи и члены предложения";
 titles.basicOrder = "Базовый порядок слов";
+for (const [id, drill] of Object.entries(drills)) titles[id] = drill.title;
 const groups = [
   ["Главная", "M2 6l10-4 10 4-10 4zM2 12l10 4 10-4M2 18l10 4 10-4", { Платформа: ["home"] }],
   [
@@ -37,6 +38,8 @@ const groups = [
     {
       Обзор: ["topics"],
       Основы: ["parts", "basicOrder", ...guidesIn("Основы")],
+      Существительные: guidesIn("Существительные"),
+      "Артикли и количество": guidesIn("Артикли и количество"),
       Местоимения: guidesIn("Местоимения"),
       Предложение: ["order", ...guidesIn("Предложение"), "voice"],
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
@@ -47,7 +50,7 @@ const groups = [
     "M5 20V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6M9 10h4",
     { "Поиск по слову": ["words", ...keys] },
   ],
-  ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"] }],
+  ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"], "По темам": Object.keys(drills) }],
   ["Избранное", bookmark, { "Мои материалы": ["saved"] }],
 ];
 

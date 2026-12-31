@@ -59,3 +59,9 @@
 В Linux с Python, установленным пакетом playwright и Chromium по пути /usr/bin/chromium выполните `python tests/contrast.py`. Тест сравнивает вычисленные цвета текста и ближайшего непрозрачного фона в Chromium при ширине 375 и 1440 пикселей. Порог составляет 4,5 к 1. Проверка не покрывает все состояния и браузеры.
 
 [Возвратные местоимения](docs/screenshots/reflexive.png) · [Залог на телефоне](docs/screenshots/voice-mobile.png)
+
+## Существительные и артикли
+
+[Множественное число](docs/screenshots/noun-number.png) · [Примеры с переводом](docs/screenshots/countability.png) · [Артикли на телефоне](docs/screenshots/article-mobile.png) · [Практика](docs/screenshots/noun-practice.png)
+
+Для проверки переключения контекста, результатов заданий и повторения ошибок выполните `python tests/noun_lessons.py`.

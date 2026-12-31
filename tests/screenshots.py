@@ -8,6 +8,10 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
+        ('noun-number', 'nounNumber', 1440, 900, False),
+        ('countability', 'countability', 1440, 900, False),
+        ('article-mobile', 'definiteArticle', 390, 844, True),
+        ('noun-practice', 'nounPractice', 390, 844, False),
         ('reflexive', 'reflexive', 1440, 900, False),
         ('voice-mobile', 'voice', 390, 844, True),
         ('pronouns', 'personal', 1440, 900, False),
@@ -26,6 +30,13 @@ with sync_playwright() as pw:
         page.wait_for_function('id => current === id', arg=route)
         if light:
             page.click('#theme')
+        if route == 'nounNumber':
+            page.get_by_role('button', name='child', exact=True).click()
+            page.get_by_role('button', name='Два', exact=True).click()
+        if route == 'definiteArticle':
+            page.get_by_role('button', name='Тот самый', exact=True).click()
+        if route == 'nounPractice':
+            page.get_by_role('button', name='cafés', exact=True).click()
         if route == 'voice':
             page.get_by_text('Письма', exact=True).click()
             page.get_by_text('Пассивный', exact=True).click()

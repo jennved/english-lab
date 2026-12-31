@@ -19,6 +19,7 @@ function openPage() {
   } else if (group === dictionaryGroup) dictionary(route === "words" ? null : route);
   else if (route === "parts") partsLesson();
   else if (route === "basicOrder") basicOrderLesson();
+  else if (drills[route]) startDrill(drills[route]);
   else if (lessons[route]) lesson();
   else if (route === "saved")
     page.innerHTML =

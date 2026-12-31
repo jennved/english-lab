@@ -34,8 +34,19 @@ with sync_playwright() as pw:
             route=g.id;lesson();
             for(const [i,e] of g.examples.entries()){
               check(e.label && e.line && e.translation && e.explanation,'example');
-              selectVariant(i);
-              check($('#sample').textContent.includes(e.translation),'translation');
+              if(g.reading){
+                const pair = document.querySelectorAll(".readingPair")[i];
+                check(pair.textContent.includes(e.translation),"reading");
+                if(e.contrast) check(pair.textContent.includes(e.contrast.translation),"pair");
+              }else{
+                selectVariant(i);
+                check($('#sample').textContent.includes(e.translation),'translation');
+                if(g.contexts){
+                  selectContext(1);
+                  check($("#sample").textContent.includes(e.contrast.translation),"contrast");
+                  selectContext(0);
+                }
+              }
               check(document.documentElement.scrollWidth<=innerWidth,'overflow');
             }
             q.choices.forEach((v,i)=>{
