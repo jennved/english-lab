@@ -29,11 +29,22 @@ function timeFigure(aspect, period) {
       ${shape}
       <text x="4" y="51">прошлое</text><text x="150" y="51" text-anchor="middle">сейчас</text><text x="296" y="51" text-anchor="end">будущее</text>
     </svg>
-    <figcaption>${timeScenes[aspect][period]}</figcaption>
+    <figcaption>${w==="work" ? timeScenes[aspect][period] : timeTranslation(aspect,period,p)}</figcaption>
   ${route === "tenses" ? "" : `<div class="sceneExample">${timeExample(aspect,period)}</div>`}</figure>`;
 }
 
 function timeExample(aspect, period) {
+  if (w !== "work") {
+    const [third,past,part,ing] = entries[w].forms;
+    const simple = aspect===0 && period!==2;
+    const helper = simple ? "" : aux(p,aspect,period);
+    const verb = simple ? (period===0 ? past : ["he","she","it"].includes(p) ? third : w)
+      : [w,ing,part,ing][aspect];
+    const end = aspect===2 ? ["by noon yesterday","","by Friday"][period] :
+      aspect===3 ? ["for two hours by noon yesterday","for two hours","for two hours by noon tomorrow"][period] : D[aspect][period][2];
+    return [cap(p),helper && `<span class="helper">${helper}</span>`,
+      `<span class="action">${verb}</span>`,verbTail(aspect),end].filter(Boolean).join(" ")+".";
+  }
   const simple = aspect === 0 && period !== 2;
   const helper = simple ? "" : aux(p, aspect, period);
   const verb = simple ? (period === 0 ? "worked" : ["he","she","it"].includes(p) ? "works" : "work")
@@ -48,6 +59,7 @@ function timeExample(aspect, period) {
 }
 
 function timeTranslation(aspect, period, subject) {
+  if (w !== "work") return translateVerb(aspect,period,subject);
   const [who, present, past, future, suffix] = {
     I: ["Я", "работаю", "работал(а)", "буду", "(а)"],
     you: ["Вы", "работаете", "работали", "будете", "и"],
@@ -72,7 +84,7 @@ function tenseOverview() {
     ${["I","you","he","she","it","we","they"].map(s =>
       `<button data-p="${s}" aria-pressed="${s===p}">${s}</button>`).join("")}
     </div>
-    <p class="timeKey">Точка — завершённое действие. Кружок — повторение или план. Волна — процесс. Цветная черта — момент, с которым сравниваем действие.</p>
+    ${verbPicker()}<p class="timeKey">Точка — завершённое действие. Кружок — повторение или план. Волна — процесс. Цветная черта — момент, с которым сравниваем действие.</p>
     <div class="timeGrid">${aspects.map((name,i) => times.map((period,j) =>
       `<a class="timeTile" href="#tense${j}${i}"><strong>${period} ${name}</strong>
       <div lang="en">${timeExample(i,j)}</div>

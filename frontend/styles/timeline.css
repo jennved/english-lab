@@ -50,3 +50,12 @@
 @media(max-width:1160px) {.timeGrid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px) {.timeGrid {grid-template-columns:1fr}}
 .sceneExample {font-size:16px;color:var(--text);margin-top:6px}
+.verbPicker {position:relative;margin:12px 0;max-width:360px}
+.verbToggle,#verbMenu input,#verbHits button {width:100%;text-align:left;padding:10px 12px;font-size:16px;color:var(--text)}
+.verbToggle,#verbMenu {border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.verbToggle b,#verbHits button[aria-pressed=true] {color:var(--verb)}
+#verbMenu {position:absolute;inset:100% 0 auto;z-index:10;box-shadow:0 10px 22px #0003}
+#verbMenu input {background:transparent;border-bottom:1px solid var(--line)}
+#verbHits {max-height:min(245px,38vh);overflow:auto}
+#verbHits button:hover,#verbHits button:focus {background:var(--raised)}
+#verbHits span,#verbHits p {color:var(--grey);margin-left:12px}
