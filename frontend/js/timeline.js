@@ -45,7 +45,7 @@ function exampleEnding(aspect, period, verbKey = w) {
 }
 
 function timeExample(aspect, period, word = w, subject = p) {
-  const [third,past,part,ing] = entries[word].forms;
+  const [third,past,part,ing] = tenseEntry(word).forms;
   const simple = aspect===0 && period!==2;
   const helper = simple ? "" : aux(subject,aspect,period);
   const verb = simple ? (period===0 ? past : ["he","she","it"].includes(subject) ? third : word)

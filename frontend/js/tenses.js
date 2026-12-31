@@ -82,8 +82,9 @@ function updateTenseExamples() {
     .map(([l, s]) => `<tr><td>${l}</td>${[0, 1, 2].map((t) => `<td>${say(s, t)}</td>`).join("")}</tr>`)
     .join("")}</table></div></section>
 <section class="card"><h3>Попробуйте сами</h3>
-<div class="tenseControls">${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study"], w)}</div>
-${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p><small>${lessonTranslation(t)}</small>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section>`;
+<div class="tenseControls">${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study", "read", "play", "eat", "drive"], w)}
+<div class="verbForms" aria-live="polite">${w} · ${tenseEntry(w).forms[1]} · ${tenseEntry(w).forms[2]} — ${tenseEntry(w).ru}</div></div>
+${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p><small class="practiceRu">${lessonTranslation(t)}</small>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section>`;
 }
 page.addEventListener("click", (e) => {
   const b = e.target.closest("[data-p],[data-w]");

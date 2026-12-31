@@ -37,7 +37,7 @@ function aux(s, aspect = a, period = c) {
   return ["had been", have + " been", "will have been"][c];
 }
 function say(s, t) {
-  const [vs, v2, v3, ing] = verbs[w],
+  const [vs, v2, v3, ing] = tenseEntry(w).forms,
     [first, ...rest] = aux(s).split(" "),
     r = rest.join(" "),
     end = exampleEnding(a,c);

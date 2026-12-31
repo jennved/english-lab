@@ -8,7 +8,7 @@ with sync_playwright() as pw:
         p.set_default_timeout(3500)
         load(p,'frontend/index.html#tenses')
         p.click('#verbInput')
-        assert p.locator('#verbHits button').count()==22
+        assert p.locator('#verbHits button').count()==23
         p.keyboard.type('zzz')
         assert p.is_visible('#verbMenu p')
         p.keyboard.press('Escape')
@@ -24,8 +24,12 @@ with sync_playwright() as pw:
         p.click('#verbInput')
         p.fill('#verbInput','плавать')
         p.click('[data-choice="swim"]')
+        assert p.input_value("#verbInput")==""
+        assert "swim · swam · swum" in p.inner_text(".verbForms")
         assert "swum in the lake" in p.inner_text('.cols')
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        p.click('[data-w="drive"]')
+        assert "driven" in p.inner_text(".box .ex")
         print(width,'OK')
         for period in range(3):
             for aspect in range(4):
