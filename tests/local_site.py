@@ -13,4 +13,5 @@ def load(page, path='frontend/index.html'):
             route.abort()
     page.on('pageerror', lambda error: print(str(error)))
     page.route('http://localhost/**', serve)
+    page.route("**/data/supabase.js", lambda route: route.fulfill(content_type="application/javascript", body='const labDatabase={url:""}'))
     page.goto('http://localhost/' + path)

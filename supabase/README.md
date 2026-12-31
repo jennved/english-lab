@@ -1,7 +1,7 @@
 # Словарь English Lab
 
 Первый этап использует одну таблицу с одной учебной статьёй на глагол.
-В SQL Editor нового проекта один раз выполните migrations/001_verbs.sql.
+Для нового проекта один раз выполните в SQL Editor migrations/001_verbs.sql.
 Проверьте 22 строки в Table Editor. Для чтения нужен включённый Data API.
 В frontend/data/supabase.js задайте url проекта без завершающей косой черты
 и publishableKey (sb_publishable_…). Оба значения будут публичными.
