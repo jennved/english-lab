@@ -1001,6 +1001,15 @@ input:autofill {
 .drill #result .link {margin:0;font-size:15px}
 .drill .cta[hidden] {display:none}
 .drill button:disabled {cursor:default;opacity:1}
+.readingPair h3 {
+  color:var(--grey);
+  font-size:16px;
+  line-height:1.4;
+  letter-spacing:-.02em;
+  margin:0 0 8px;
+}
+.readingPair .line + .translation {margin:0 0 10px}
+.readingPair .line {line-height:1.35}
 
 </style>
   <style>
@@ -1388,7 +1397,7 @@ const guideRecords = [
       "question": "Как сказать, кто я и где я?",
       "example": "I am at home."
     },
-    "intro": "Выберите, кто сейчас дома.",
+    "intro": "В русском можно сказать «Я дома» или «Она врач». В английском между подлежащим и местом, профессией или признаком нужна связка. В настоящем времени у be три формы — am, is и are.",
     "examples": [
       {
         "label": "I",
@@ -1420,9 +1429,15 @@ const guideRecords = [
       "explanation": "С we, you и they используем are."
     },
     "next": "order",
-    "source": null,
+    "source": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple-be",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Как задать вопрос и ответить коротко?",
+      "Перенесите am, is или are в начало. Для отрицания поставьте not после связки. В утвердительном кратком ответе сохраните полную форму глагола.",
+      "Is Mia at home? — Yes, she is. / No, she isn’t.",
+      "Мия дома? — Да. / Нет."
+    ]
   },
   {
     "id": "articles",
@@ -1483,7 +1498,7 @@ const guideRecords = [
       "question": "Как указать день или время?",
       "example": "on Monday · at nine"
     },
-    "intro": "Выберите, когда начинается занятие.",
+    "intro": "Русское «в» перед временем переводится по-разному. Для точного часа нужен at, для дня или даты — on, для месяца, года или сезона — in. Сравните, как меняется одна и та же фраза.",
     "examples": [
       {
         "label": "Время",
@@ -1517,7 +1532,14 @@ const guideRecords = [
     "next": "articles",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Почему in the morning, но on Friday morning?",
+      "Часть дня сама по себе обычно требует in. Если указываем ещё и день недели, используем on. Перед next Friday, last week и every morning предлог не ставим.",
+      "We meet on Friday morning. We meet again next Friday.",
+      "Мы встречаемся в пятницу утром. Следующая встреча — в следующую пятницу."
+    ],
+    "reading": true
   },
   {
     "id": "ability",
@@ -1528,7 +1550,7 @@ const guideRecords = [
       "question": "Как сказать, что я умею делать?",
       "example": "I can swim."
     },
-    "intro": "Измените тип предложения. Обратите внимание на место can.",
+    "intro": "Can показывает умение или возможность. Для всех лиц форма одна. После can ставьте начальную форму глагола без to. Сравните утверждение, вопрос и отрицание.",
     "examples": [
       {
         "label": "Утверждение",
@@ -1562,7 +1584,13 @@ const guideRecords = [
     "next": "order",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/can",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Как понять, это вопрос об умении или просьба?",
+      "Вопрос Can you swim? обычно касается умения. Когда собеседник стоит рядом с окном, вопрос о том, может ли он его закрыть, скорее всего означает просьбу.",
+      "Can you close the window, please?",
+      "Закрой, пожалуйста, окно."
+    ]
   },
   {
     "id": "lookverbs",
@@ -1614,7 +1642,7 @@ const guideRecords = [
       "question": "Как сказать, что где-то что-то есть?",
       "example": "There are two books."
     },
-    "intro": "Расскажите, что лежит на столе. Измените количество предметов.",
+    "intro": "There is и there are вводят новый предмет в разговор. В русском переводе обычно сначала называют место. В английской фразе начните с there, затем выберите is или are по числу предметов.",
     "examples": [
       {
         "label": "Одна книга",
@@ -1647,7 +1675,13 @@ const guideRecords = [
     "next": "be",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-s-and-there-are",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Что меняется, если книгу уже назвали?",
+      "В первой фразе мы сообщаем, что книга есть. Во второй собеседник уже знает о книге, и мы уточняем, где она.",
+      "There’s a book on the desk. The book is next to the lamp.",
+      "На столе лежит книга. Она рядом с лампой."
+    ]
   },
   {
     "id": "collocations",
@@ -1830,7 +1864,7 @@ const guideRecords = [
       "question": "Чем herself отличается от her?",
       "example": "She sees herself."
     },
-    "intro": "Мия и Анна стоят у зеркала. Мия смотрит в него. Кого она видит?",
+    "intro": "В зеркале Мия может увидеть себя или стоящую рядом Анну. Сравните, когда нужна возвратная форма, а когда достаточно обычного местоимения.",
     "examples": [
       {
         "label": "herself",
@@ -1864,7 +1898,14 @@ const guideRecords = [
     "next": "reciprocal",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-reflexive-myself-themselves-etc",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "«Себя» или «сама»?",
+      "В Mia saw herself слово herself отвечает на вопрос «кого?». В Mia herself called us оно подчёркивает, кто позвонил. Если убрать усиление, останется законченное сообщение.",
+      "Mia herself called us. → Mia called us.",
+      "Мия сама нам позвонила. → Мия нам позвонила."
+    ],
+    "reading": true
   },
   {
     "id": "reciprocal",
@@ -1875,7 +1916,7 @@ const guideRecords = [
       "question": "Друг друга или самих себя?",
       "example": "They draw each other."
     },
-    "intro": "Два художника рисуют портреты. Измените последнюю часть предложения и проследите, кто попал на холст.",
+    "intro": "Each other и one another обозначают взаимное действие. В паре оно направлено от одного человека к другому и обратно. Если каждый действует по отношению к себе, меняется и местоимение.",
     "examples": [
       {
         "label": "each other",
@@ -1909,7 +1950,14 @@ const guideRecords = [
     "next": "demonstratives",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/each-other-one-another",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Обязательно ли различать двоих и группу?",
+      "Нет. Обе формы подходят для двух и более участников. Each other встречается чаще. Важно, чтобы действие было взаимным.",
+      "The three neighbours help each other.",
+      "Три соседа помогают друг другу."
+    ],
+    "reading": true
   },
   {
     "id": "demonstratives",
@@ -1920,7 +1968,7 @@ const guideRecords = [
       "question": "Как выбрать this, that, these или those?",
       "example": "This is my book."
     },
-    "intro": "Представьте книги рядом с вами и на дальней полке. Выберите расстояние и количество.",
+    "intro": "Выбор зависит от расстояния и числа. На близкий предмет указываем this, на далёкий — that. Если предметов несколько, используем соответственно these и those.",
     "examples": [
       {
         "label": "Рядом · 1",
@@ -1961,7 +2009,13 @@ const guideRecords = [
     "next": "indefinite",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Можно ли обойтись без существительного?",
+      "Если вы показываете на предмет и собеседник понимает, о чём речь, слово books можно опустить. Число по-прежнему видно по этим двум словам — these и are.",
+      "These are mine. Those are yours.",
+      "Эти мои. Те твои."
+    ]
   },
   {
     "id": "indefinite",
@@ -1972,7 +2026,7 @@ const guideRecords = [
       "question": "Как сказать «кто-то», «кто-нибудь» или «никто»?",
       "example": "Someone is here."
     },
-    "intro": "Сравните четыре сообщения об одной комнате. Обратите внимание на форму глагола be.",
+    "intro": "Someone, anyone, no one и everyone говорят о людях, не называя имён. Все четыре слова согласуются с глаголом в единственном числе, даже когда перевод начинается со слова «все».",
     "examples": [
       {
         "label": "someone",
@@ -2012,18 +2066,30 @@ const guideRecords = [
     "next": "personal",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-indefinite-body-one-thing-where",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Где поставить прилагательное?",
+      "После неопределённого местоимения признак ставим вслед за ним. Сравните a new colleague и someone new. Так же строится something interesting.",
+      "I met someone new today.",
+      "Сегодня я познакомился с новым человеком."
+    ],
+    "reading": true
   }
 ];
 
 </script>
     <script>
+const cambridgeGrammar = "https://dictionary.cambridge.org/grammar/british-grammar/";
+const britishCouncil = "https://learnenglish.britishcouncil.org/grammar/";
+
 // Пара примеров для сравнения. В режиме reading обе фразы видны сразу.
 function pairedExample(label, first, second) {
   const sample = ([line, translation, explanation]) => ({line, translation, explanation});
   return {label, ...sample(first), contrast: sample(second)};
 }
 
+</script>
+    <script>
 const articleSource = "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the";
 guideRecords.push(
   {
@@ -2208,6 +2274,359 @@ const guideNotes = {
 
 </script>
     <script>
+// В текстовых уроках label служит подзаголовком. В интерактивных — подписью кнопки.
+const comparisonSource = cambridgeGrammar + "comparison-adjectives-bigger-biggest-more-interesting";
+
+guideRecords.push(
+  {
+    id: "adjectivePlace", title: "Где ставить прилагательное", section: "Прилагательные", order: 10,
+    card: {question: "Как описать предмет или человека?", example: "a quiet room · The room is quiet."},
+    intro: "Прилагательное отвечает на вопрос «какой?». В английском можно включить признак в название предмета или сообщить о нём отдельной фразой.",
+    reading: true, headings: true,
+    examples: [
+      {label: "Перед существительным", line: "We need a <em>quiet</em> room.", translation: "Нам нужна тихая комната.",
+        explanation: "Слово quiet уточняет, какая комната нужна. Артикль a относится ко всей группе a quiet room."},
+      {label: "После глагола-связки", line: "The room <i>is</i> <em>quiet</em>.", translation: "В комнате тихо.",
+        explanation: "Теперь мы сообщаем, какая комната. В русском переводе глагол можно опустить, а в английской фразе нужна связка is."},
+      {label: "Как выглядит или кажется", line: "These rooms <i>look</i> <em>quiet</em>.", translation: "Эти комнаты кажутся тихими.",
+        explanation: "Look здесь означает «выглядеть». Quiet описывает комнаты. Похожим образом работают seem («казаться») и become («становиться»)."}
+    ],
+    note: ["Что меняется во множественном числе?", "Окончание множественного числа получает существительное. У прилагательного одна форма для одного и нескольких предметов.",
+      "One quiet room. Two quiet rooms.", "Одна тихая комната. Две тихие комнаты.", cambridgeGrammar+"adjectives-forms"],
+    quiz: {prompt:"The kitchen smells ___.", choices:["nice","nicely"], answer:"nice",
+      explanation:"Smells здесь передаёт впечатление от запаха. Прилагательное nice описывает его качество."},
+    next:"adjectiveOrder", source:cambridgeGrammar+"adjective-phrases-position", status:"published", review:"rule-checked"
+  },
+  {
+    id:"adjectiveOrder", title:"Порядок прилагательных", section:"Прилагательные", order:20,
+    card:{question:"Почему a small red bag звучит естественно?", example:"a small red bag"},
+    intro:"Когда у предмета несколько признаков, обычно сначала даём оценку, затем описываем размер, форму, возраст, цвет, происхождение и материал. Для начала достаточно сравнить по два признака.",
+    reading:true, headings:true,
+    examples:[
+      {label:"Оценка перед размером",line:"They live in a <em>lovely little</em> house.",translation:"Они живут в чудесном маленьком доме.",
+        explanation:"Lovely передаёт отношение говорящего к дому. Little описывает размер."},
+      {label:"Размер перед цветом",line:"She picked up a <em>small red</em> bag.",translation:"Она подняла маленькую красную сумку.",
+        explanation:"Small указывает на размер, red — на цвет. Между этими признаками обычно не ставят and."},
+      {label:"Материал ближе к предмету",line:"I found an <em>old wooden</em> box.",translation:"Я нашёл старую деревянную коробку.",
+        explanation:"Wooden box говорит, из чего сделана коробка. Old добавляет информацию о возрасте."}
+    ],
+    note:["Обязательно ли запоминать весь ряд?", "Считайте его подсказкой для нейтральной речи. Если признаков много, часть удобнее вынести в отдельное предложение.",
+      "It’s a small red bag. It’s made of leather.", "Это маленькая красная сумка. Она сделана из кожи."],
+    quiz:{prompt:"I bought a ___ table.",choices:["wooden round","round wooden"],answer:"round wooden",explanation:"В нейтральном описании форма round стоит перед материалом wooden."},
+    next:"edIng", source:cambridgeGrammar+"adjectives-order", status:"published", review:"rule-checked"
+  },
+  {
+    id:"edIng", title:"Прилагательные на -ed и -ing", section:"Прилагательные", order:30,
+    card:{question:"Как сказать «мне скучно» и не назвать себя скучным?",example:"I’m bored. · I’m boring."},
+    intro:"У пар вроде bored и boring окончания помогают понять, кто испытывает чувство и что его вызывает. Представьте, что вы сидите на длинной лекции.",
+    reading:true, headings:true,
+    examples:[
+      {label:"Что я чувствую?",line:"I’m <em>bored</em>.",translation:"Мне скучно.",
+        explanation:"Bored описывает ваше состояние. По той же модели I’m interested означает «мне интересно»."},
+      {label:"Какое впечатление я произвожу?",line:"I’m <em>boring</em>.",translation:"Со мной скучно.",
+        explanation:"Теперь вы говорите о том, как на вас реагируют другие. Обе фразы грамматически верны, но для жалобы на лекцию подходит первая."},
+      {label:"Причина и реакция вместе",line:"The ending was <em>surprising</em>. We were <em>surprised</em>.",translation:"Концовка была неожиданной. Мы удивились.",
+        explanation:"Концовка вызвала удивление, зрители его испытали. Сначала определите роль каждого участника."}
+    ],
+    note:["Может ли человек быть interesting?", "Да. Когда рассказчик увлекает слушателей, он вызывает у них интерес. Поэтому человек тоже может быть источником эмоции.",
+      "The woman we met was interesting. We were interested in her stories.", "С нашей собеседницей было интересно. Нас увлекли её истории."],
+    quiz:{prompt:"I need a rest. I’m ___.", choices:["tiring","tired"],answer:"tired",explanation:"Говорящий чувствует усталость. Tiring описывает то, что утомляет, например a tiring trip."},
+    next:"adjCompare", source:britishCouncil+"a1-a2-grammar/adjectives-ending-ed-ing", status:"published",review:"rule-checked"
+  },
+  {
+    id:"adjCompare", title:"Степени сравнения", section:"Прилагательные", order:40,
+    card:{question:"Как сказать «дешевле» и «самый дешёвый»?",example:"cheap · cheaper · the cheapest"},
+    intro:"Сравнительная степень сопоставляет два варианта. Превосходная выделяет один из группы. Представьте, что вы выбираете поезд, и сравните два билета или все доступные варианты.",
+    contexts:["Два варианта","Вся группа"],
+    examples:[
+      pairedExample("cheap",
+        ["This ticket is <em>cheaper</em> than that one.", "Этот билет дешевле того.", "К короткому cheap добавляем -er. После than называем второй предмет сравнения."],
+        ["This is <i>the</i> <em>cheapest</em> ticket.", "Это самый дешёвый билет.", "К cheap добавляем -est. Перед превосходной степенью с существительным здесь ставим the."]),
+      pairedExample("expensive",
+        ["This ticket is <em>more expensive</em> than that one.", "Этот билет дороже того.", "С длинным expensive используем more. Само прилагательное остаётся прежним."],
+        ["This is <i>the</i> <em>most expensive</em> ticket.", "Это самый дорогой билет.", "Для наивысшей степени используем most. Окончание -est уже не нужно."]),
+      pairedExample("good",
+        ["This route is <em>better</em> than the other one.", "Этот маршрут лучше другого.", "У good особая форма better. Выражение more better дублирует сравнение."],
+        ["This is <i>the</i> <em>best</em> route.", "Это лучший маршрут.", "Запомните всю тройку good → better → best. У bad похожее исключение — bad → worse → worst."])
+    ],
+    note:["Что происходит с написанием?", "На конце nice уже есть e, поэтому получается nicer. В big удваиваем g, а у easy меняем y после согласной на i. Для двухсложных слов полезно проверять форму в словаре.",
+      "nice → nicer → nicest · big → bigger → biggest · easy → easier → easiest", "приятный · большой · лёгкий",britishCouncil+"a1-a2-grammar/comparative-adjectives"],
+    quiz:{prompt:"This way is ___ than the main road.", choices:["shorter","shortest","more shorter"], answer:"shorter",explanation:"Сравниваем две дороги. Для short достаточно окончания -er."},
+    next:"equalCompare", source:comparisonSource, status:"published", review:"rule-checked"
+  },
+  {
+    id:"equalCompare",title:"Сравнение с as … as",section:"Прилагательные",order:50,
+    card:{question:"Как сказать «такой же» или «не такой»?",example:"as fast as · not as fast as"},
+    intro:"В конструкции as … as между двумя as ставим обычную форму прилагательного или наречия. Представьте два маршрута до университета.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Одинаковое время в пути",line:"The bus is <i>as</i> <em>fast</em> <i>as</i> the train.",translation:"Автобус такой же быстрый, как поезд.",
+        explanation:"Оба маршрута занимают 20 минут. Слово fast остаётся в начальной форме."},
+      {label:"Автобус едет дольше",line:"The bus is <strong>not</strong> <i>as</i> <em>fast</em> <i>as</i> the train.",translation:"Автобус не такой быстрый, как поезд.",
+        explanation:"Теперь автобусу нужно 30 минут, а поезду 20. Первый предмет уступает второму по скорости."}
+    ],
+    note:["Как выразить ту же мысль через than?", "Начните с более быстрого транспорта и используйте faster than. Так вы опишете ту же разницу с другой стороны.",
+      "The train is faster than the bus.", "Поезд быстрее автобуса.", comparisonSource],
+    quiz:{prompt:"Both bags weigh five kilos. Mine is as ___ as yours.", choices:["heavier","heavy"],answer:"heavy",explanation:"Вес одинаковый. Между as и as нужна исходная форма heavy."},
+    next:"adjPrep",source:cambridgeGrammar+"comparison-comparisons-of-equality-as-tall-as-his-father",status:"published",review:"rule-checked"
+  },
+  {
+    id:"adjPrep",title:"Прилагательные с предлогами",section:"Прилагательные",order:60,
+    card:{question:"Когда выбирать at, in или of?",example:"good at · interested in · afraid of"},
+    intro:"Английский предлог трудно предсказать по русскому переводу. Запоминайте прилагательное вместе с предлогом и короткой фразой, которая вам пригодится.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Good at — что хорошо получается", line:"Mia is <em>good at</em> drawing.",translation:"Мия хорошо рисует.",
+        explanation:"После at можно назвать предмет или занятие. Сравните good at maths и good at drawing."},
+      {label:"Interested in — что интересно",line:"I’m <em>interested in</em> photography.",translation:"Я увлекаюсь фотографией.",
+        explanation:"In связывает интерес с его предметом. По той же модели можно сказать interested in taking photos."},
+      {label:"Afraid of — чего боятся",line:"He’s <em>afraid of</em> heights.",translation:"Он боится высоты.",
+        explanation:"В русском переводе нет предлога, но в английской фразе перед heights нужно of."}
+    ],
+    note:["Почему после предлога появляется -ing?", "Чтобы назвать действие после at, in или of, используйте форму на -ing. Она занимает то же место, что и существительное.",
+      "I’m afraid of making mistakes.", "Я боюсь ошибаться."],
+    quiz:{prompt:"Leo is good ___ remembering names.",choices:["in","at","of"],answer:"at",explanation:"Когда говорим об умении, выбираем good at. Дальше идёт remembering."},
+    next:"adverbForm",source:britishCouncil+"a1-a2-grammar/adjectives-prepositions",status:"published",review:"rule-checked"
+  }
+);
+
+</script>
+    <script>
+guideRecords.push(
+  {
+    id:"adverbForm",title:"Прилагательное или наречие",section:"Наречия",order:10,
+    card:{question:"Как отличить «осторожный» от «осторожно»?",example:"a careful driver · drives carefully"},
+    intro:"Найдите слово, которое вы описываете. Для признака человека или предмета обычно нужно прилагательное. Чтобы показать, как выполняется действие, используйте наречие.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Какой водитель?",line:"Mia is a <em>careful</em> driver.",translation:"Мия — осторожный водитель.",
+        explanation:"Careful описывает существительное driver. Эти два слова вместе отвечают на вопрос «какой она водитель?»"},
+      {label:"Как она водит?",line:"Mia drives <em>carefully</em>.",translation:"Мия водит осторожно.",
+        explanation:"Carefully относится к drives. Многие наречия образуются добавлением -ly к прилагательному."},
+      {label:"Когда форма не меняется",line:"It’s a <em>fast</em> train. It moves <em>fast</em>.",translation:"Это скорый поезд. Он быстро едет.",
+        explanation:"Fast описывает и предмет, и действие. Форма fastly здесь не употребляется."}
+    ],
+    note:["Good или well?", "Когда оцениваем результат действия, обычно используем well. В выражении a good cook оцениваем человека, а в cooks well — то, как он готовит.",
+      "Leo is a good cook. He cooks well.", "Лео — хороший повар. Он хорошо готовит.", "https://www.perfect-english-grammar.com/adjectives-and-adverbs.html"],
+    quiz:{prompt:"Please speak ___. The baby is asleep.",choices:["quiet","quietly"],answer:"quietly",explanation:"Уточняем, как говорить. К действию speak относится наречие quietly."},
+    next:"adverbPosition",source:cambridgeGrammar+"adverbs-forms",status:"published",review:"rule-checked"
+  },
+  {
+    id:"adverbPosition",title:"Как, где и когда",section:"Наречия",order:20,
+    card:{question:"Куда поставить подробности действия?",example:"read the note carefully"},
+    intro:"Сначала соберите основу предложения. Если нужно добавить сразу несколько подробностей, удобный нейтральный порядок в конце фразы — как, где, когда.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Действие и его объект",line:"Leo read <em>the note</em>.",translation:"Лео прочитал записку.",
+        explanation:"Глагол read и его дополнение the note обычно стоят рядом."},
+      {label:"Добавляем способ действия",line:"Leo read the note <em>carefully</em>.",translation:"Лео внимательно прочитал записку.",
+        explanation:"Наречие carefully ставим после дополнения. Можно также поставить его перед глаголом — Leo carefully read the note."},
+      {label:"Добавляем место и время",line:"Leo read the note <em>carefully</em> <i>at home</i> <b>last night</b>.",translation:"Вчера вечером дома Лео внимательно прочитал записку.",
+        explanation:"At home отвечает на вопрос «где?», last night — «когда?». Целая группа слов может выполнять ту же работу, что и одно наречие."}
+    ],
+    note:["Можно ли начать со времени?", "Да. Если вы хотите сразу задать время рассказа, вынесите обстоятельство времени в начало.",
+      "Last night, Leo read the note at home.", "Вчера вечером Лео прочитал записку дома."],
+    quiz:{prompt:"She opened ___.",choices:["carefully the door","the door carefully"],answer:"the door carefully",explanation:"В этом нейтральном варианте the door стоит сразу после opened."},
+    next:"frequency",source:cambridgeGrammar+"adverbs-and-adverb-phrases-position",status:"published",review:"rule-checked"
+  },
+  {
+    id:"frequency", title:"Как часто · always, often, never",section:"Наречия",order:30,
+    card:{question:"Где поставить usually и почему?",example:"I usually walk. · I’m usually early."},
+    intro:"Наречия частоты показывают, как часто что-то происходит. Для коротких слов usually, often и never удобнее сначала найти глагол.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Перед обычным глаголом",line:"I <em>usually</em> <i>walk</i> to work.",translation:"Обычно я хожу на работу пешком.",
+        explanation:"В предложении один смысловой глагол walk. Ставим usually между I и walk."},
+      {label:"После am, is или are",line:"I <i>am</i> <em>usually</em> early.",translation:"Обычно я прихожу заранее.",
+        explanation:"Когда be служит связкой, наречие обычно следует за ним. В сокращённой форме получится I’m usually early."},
+      {label:"После первого вспомогательного глагола",line:"I <i>have</i> <em>never</em> missed the bus.",translation:"Я ни разу не опоздал на автобус.",
+        explanation:"В группе have missed наречие ставим между have и missed. Never уже выражает отрицание, поэтому not не требуется."}
+    ],
+    note:["А если частота выражена целой фразой?", "Twice a week и every morning обычно ставят в конце. Их также можно поставить в начало, если важен распорядок.",
+      "I work from home twice a week.", "Я работаю из дома два раза в неделю.", "https://www.perfect-english-grammar.com/adverbs-of-frequency.html"],
+    quiz:{prompt:"Mia ___ on time.",choices:["is always","always does","does always"],answer:"is always",explanation:"Здесь нужна связка is. Наречие always ставим после неё."},
+    next:"adverbPairs",source:britishCouncil+"english-grammar-reference/how-often",status:"published",review:"rule-checked"
+  },
+  {
+    id:"adverbPairs",title:"Hard и hardly, late и lately",section:"Наречия",order:40,
+    card:{question:"Что меняет окончание -ly?",example:"work hard · hardly work"},
+    intro:"Hard и late сами по себе могут описывать действие. С добавлением -ly у каждого появляется другое значение. Сравните пары целиком.",
+    reading:true,headings:true,
+    examples:[
+      pairedExample("Усердно или почти никак",
+        ["I work <em>hard</em>.", "Я много и усердно работаю.", "Hard после work описывает усилие."],
+        ["I <em>hardly</em> work.", "Я почти не работаю.", "Hardly обычно стоит перед смысловым глаголом и означает «почти не»."]),
+      pairedExample("Поздно или в последнее время",
+        ["I got home <em>late</em>.", "Я поздно вернулся домой.", "Late указывает, что я вернулся позже обычного."],
+        ["I’ve been very busy <em>lately</em>.", "В последнее время я очень занят.", "Lately относится к недавнему периоду, который связан с настоящим."])
+    ],
+    note:["Что значит hardly ever?", "Вместе эти слова означают «почти никогда». В английской фразе дополнительное отрицание не требуется.",
+      "We hardly ever argue.", "Мы почти никогда не спорим.",cambridgeGrammar+"late-or-lately"],
+    quiz:{prompt:"Связь плохая. I can ___ hear you.",choices:["hard","hardly"],answer:"hardly",explanation:"Собеседника почти не слышно. После can выбираем hardly."},
+    next:"tooEnough",source:cambridgeGrammar+"hardly",status:"published",review:"rule-checked"
+  },
+  {
+    id:"tooEnough",title:"Too и enough",section:"Наречия",order:50,
+    card:{question:"Слишком много или уже достаточно?",example:"too hot · cool enough"},
+    intro:"Too указывает на превышение нужной меры. Enough говорит, что нужная мера достигнута. Представьте, что вы ждёте, пока остынет чай.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Слишком горячий",line:"The tea is <i>too</i> <em>hot</em> to drink.",translation:"Чай слишком горячий, чтобы его пить.",
+        explanation:"Ставим too перед прилагательным. Very hot означает «очень горячий», а too hot указывает, что температура мешает пить."},
+      {label:"Уже можно пить",line:"The tea is <em>cool</em> <i>enough</i> to drink.",translation:"Чай достаточно остыл, его можно пить.",
+        explanation:"Когда оцениваем признак, enough идёт после прилагательного. Так же строится slowly enough — «достаточно медленно»."},
+      {label:"Хватит ли на всех?",line:"We have <i>enough</i> <em>tea</em> for everyone.",translation:"Чая хватит на всех.",
+        explanation:"Теперь речь о количестве чая. Перед существительным ставим enough."}
+    ],
+    note:["Как сказать «недостаточно»?", "Добавьте отрицание к глаголу. Позиция enough сохранится — после прилагательного или перед существительным.",
+      "It isn’t warm enough. We don’t have enough time.", "Недостаточно тепло. У нас не хватает времени.",cambridgeGrammar+"too"],
+    quiz:{prompt:"The bag is ___ for my laptop.",choices:["enough big","big enough"],answer:"big enough",explanation:"Big — прилагательное. Enough ставим после него."},
+    next:"adverbCompare",source:cambridgeGrammar+"enough",status:"published",review:"rule-checked"
+  },
+  {
+    id:"adverbCompare",title:"Сравнение наречий",section:"Наречия",order:60,
+    card:{question:"Как сказать «быстрее» или «более внимательно»?",example:"faster · more carefully · better"},
+    intro:"Сравнивать можно и действия. Посмотрите, как меняется наречие, если кто-то стал выполнять действие быстрее, аккуратнее или лучше.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Короткая форма",line:"Leo runs <em>faster</em> than I do.",translation:"Лео бегает быстрее меня.",
+        explanation:"Fast превращается в faster. В конце do заменяет повторный глагол run."},
+      {label:"Наречие на -ly",line:"I read the instructions <em>more carefully</em> this time.",translation:"На этот раз я прочитал инструкцию внимательнее.",
+        explanation:"Для carefully добавляем more. Сравнение с прошлым разом понятно и без than."},
+      {label:"Особая форма",line:"She sings <em>better</em> now.",translation:"Теперь она поёт лучше.",
+        explanation:"Well меняется на better. Ещё одна особая пара — badly и worse."}
+    ],
+    note:["Как выделить лучший результат?", "Если сравниваем всю группу, у fast появляется окончание -est. После глагола здесь можно обойтись без the.",
+      "Who ran fastest?", "Кто пробежал быстрее всех?"],
+    quiz:{prompt:"Could you speak ___, please?",choices:["more slowly","more slower"],answer:"more slowly",explanation:"Для slowly используем more. Два показателя сравнения в more slower лишние."},
+    next:"adjCompare",source:cambridgeGrammar+"comparison-adverbs-worse-more-easily",status:"published",review:"rule-checked"
+  }
+);
+
+</script>
+    <script>
+// В каждой паре сохраняем контекст, чтобы можно было сравнить смысл форм.
+const usedToSource = cambridgeGrammar + "used-to";
+const getSource = cambridgeGrammar + "get";
+guideRecords.push(
+  {
+    id:"usedTo",title:"Used to, be used to и get used to",section:"Конструкции",order:10,
+    card:{question:"«Раньше делала», «привыкла» или «привыкаю»?",example:"used to work · used to working"},
+    intro:"Мия сменила офис на работу из дома. Через год она вернулась в офис. Вот как она описала бы работу из дома в три разных момента.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Первая неделя · привыкаю",line:"I’m <i>getting used to</i> <em>working</em> from home.",
+        translation:"Я привыкаю работать из дома.",explanation:"Меняется отношение к новому распорядку. Getting used to показывает, что привыкание ещё идёт."},
+      {label:"Через полгода · уже привычно",line:"I <i>am used to</i> <em>working</em> from home.",
+        translation:"Я привыкла работать из дома.",explanation:"Мии уже комфортно. Am used to описывает её состояние сейчас, хотя в русском переводе звучит «привыкла»."},
+      {label:"После возвращения в офис · раньше",line:"I <i>used to</i> <em>work</em> from home.",
+        translation:"Раньше я работала из дома.",explanation:"Мия больше не работает из дома. Здесь used to сообщает о прошлом, а после to стоит начальная форма work."}
+    ],
+    note:["Когда писать work, а когда working?", "В значении «раньше» после used to идёт начальная форма глагола. В be used to и get used to слово to — предлог. После него ставят существительное, местоимение или форму на -ing.",
+      "I’m used to the noise. I’m used to it.", "Я привыкла к шуму. Я к нему привыкла.", "https://www.perfect-english-grammar.com/used-to.html"],
+    quiz:{prompt:"Раньше мы жили здесь. We used to ___ here.",choices:["living","live"],answer:"live",
+      explanation:"Говорим о прежнем месте жительства. После used to без be или get нужна начальная форма live."},
+    next:"pastHabits",source:usedToSource,status:"published",review:"rule-checked"
+  },
+  {
+    id:"pastHabits",title:"Used to, would и Past Simple",section:"Конструкции",order:20,
+    card:{question:"Как рассказать о детстве или о разовом событии?",example:"We used to live here. · We would go fishing."},
+    intro:"Сначала определите, что именно вы вспоминаете. Для прежнего состояния, повторяющегося действия и отдельного события подходят разные формы.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Состояние или ситуация в прошлом",line:"We <i>used to</i> <em>live</em> by a lake.",translation:"Раньше мы жили у озера.",
+        explanation:"Жизнь у озера была обычной ситуацией. Сейчас мы там не живём. Для такого описания обычно не используют would."},
+      {label:"Повторяющееся действие",line:"Every Sunday, Dad <i>would</i> <em>take</em> us fishing.",translation:"Каждое воскресенье папа брал нас на рыбалку.",
+        explanation:"Мы уже задали время рассказа. Теперь would передаёт повторение. Здесь также можно сказать Dad used to take us fishing."},
+      {label:"Один конкретный случай",line:"One Sunday, I <em>caught</em> my first fish.",translation:"Однажды в воскресенье я поймал свою первую рыбу.",
+        explanation:"Первую рыбу поймали один раз. Нужен Past Simple. Он подходит и для привычек, если повторение понятно из контекста."}
+    ],
+    note:["Куда исчезает d в вопросе?", "В письменных заданиях после did и didn’t выбирайте use to. Прошедшее время уже выражено вспомогательным глаголом.",
+      "Did you use to swim there? — No, I didn’t.", "Ты раньше там плавал? — Нет.",usedToSource],
+    quiz:{prompt:"We didn’t ___ to have a car.",choices:["use","used"],answer:"use",
+      explanation:"Для нейтральной письменной формы выбираем didn’t use to have."},
+    next:"gettingUsed",source:britishCouncil+"b1-b2-grammar/past-habits-used-to-would-past-simple",status:"published",review:"rule-checked"
+  },
+  {
+    id:"gettingUsed",title:"Get used to и be used to",section:"Конструкции",order:30,
+    card:{question:"Как показать процесс привыкания и результат?",example:"I’m getting used to it. · I’m used to it."},
+    intro:"Get used to описывает переход к привычному состоянию. Be used to описывает само состояние. Сравните, что можно сказать про ранние подъёмы.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Пока трудно",line:"I’m <strong>not</strong> <i>used to</i> <em>getting up</em> early.",translation:"Мне непривычно рано вставать.",
+        explanation:"Отрицаем состояние. Not стоит после am. Говорящий может вставать рано каждый день и всё ещё испытывать трудности."},
+      {label:"Постепенно становится легче",line:"I’m <i>getting used to</i> <em>getting up</em> early.",translation:"Я привыкаю рано вставать.",
+        explanation:"Первое getting относится к процессу привыкания. Второе входит в get up — «вставать». После предлога to оно принимает форму getting up."},
+      {label:"Привыкание заняло месяц",line:"I <i>got used to</i> it in a month.",translation:"Я привыкла к этому за месяц.",
+        explanation:"Got указывает на завершившийся переход. It заменяет уже знакомое getting up early."}
+    ],
+    note:["Как поддержать человека?", "Привыкание можно отнести в будущее. После will ставьте get в начальной форме. В конце достаточно it, если понятно, о чём речь.",
+      "You’ll get used to it.", "Ты к этому привыкнешь."],
+    quiz:{prompt:"Are you used to ___ on the left?",choices:["drive","driving"],answer:"driving",
+      explanation:"Вопрос о том, привычно ли водить по левой стороне. После be used to нужно driving."},
+    next:"getMeaning",source:usedToSource,status:"published",review:"rule-checked"
+  },
+  {
+    id:"getMeaning",title:"Значения get",section:"Конструкции",order:40,
+    card:{question:"Получить, стать или добраться?",example:"get a message · get cold · get to work"},
+    intro:"Посмотрите, что следует за get. Предмет часто подсказывает значение «получить», признак — «стать», а место назначения — «добраться». Точный перевод зависит от ситуации.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Get + предмет",line:"I <i>got</i> <em>a message</em> from Leo.",translation:"Мне пришло сообщение от Лео.",
+        explanation:"В этой фразе got означает «получил». В просьбе Can you get me some water? тот же глагол можно перевести как «принести»."},
+      {label:"Get + прилагательное",line:"The soup is <i>getting</i> <em>cold</em>.",translation:"Суп остывает.",
+        explanation:"The soup is cold описывает уже холодный суп. Getting cold показывает, как меняется его температура."},
+      {label:"Get to + место",line:"We <i>got to</i> <em>the station</em> at six.",translation:"Мы добрались до станции в шесть.",
+        explanation:"Указан момент прибытия. We left at six означало бы, что в шесть мы отправились в путь."}
+    ],
+    note:["Почему get home без to?", "Home в значении «домой» само указывает направление. Так же ведут себя here и there. Перед названием места, например the airport, обычно ставим to.",
+      "When did you get home?", "Когда ты добрался домой?",cambridgeGrammar+"get-or-go"],
+    quiz:{prompt:"Становится темно. It’s getting ___.",choices:["darkly","dark"],answer:"dark",
+      explanation:"Для изменения состояния после get нужно прилагательное dark."},
+    next:"getPassive",source:getSource,status:"published",review:"rule-checked"
+  },
+  {
+    id:"getPassive",title:"Get + V3 и пассивный залог",section:"Конструкции",order:50,
+    card:{question:"Как сказать «мой рейс задержали»?",example:"was delayed · got delayed"},
+    intro:"Если действие произошло с предметом или человеком, в разговорной речи вместо be иногда используют get. V3 — третья форма глагола, например delayed, chosen или broken.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Нейтральное сообщение",line:"Our flight <i>was</i> <em>delayed</em>.",translation:"Наш рейс задержали.",
+        explanation:"Was delayed подойдёт для объявления или письма. Пассажиру важен факт задержки."},
+      {label:"Рассказ о том, что случилось",line:"Our flight <i>got</i> <em>delayed</em>.",translation:"У нас задержали рейс.",
+        explanation:"Got delayed звучит разговорнее. Такой вариант часто описывает неожиданное или неприятное событие."},
+      {label:"Хорошие новости тоже возможны",line:"Mia <i>got</i> <em>promoted</em>.",translation:"Мию повысили.",
+        explanation:"Повышение — приятное событие. Конструкция сама по себе не говорит, хорошо это или плохо."}
+    ],
+    note:["Как построить вопрос?", "С got в Past Simple используйте did и верните get в начальную форму. В варианте с was достаточно переставить was в начало.",
+      "Did the flight get delayed? · Was the flight delayed?", "Рейс задержали?"],
+    quiz:{prompt:"Two windows got ___ in the storm.",choices:["broke","broken","break"],answer:"broken",
+      explanation:"Окна подверглись действию. После got нужна третья форма break → broke → broken."},
+    next:"getDone",source:cambridgeGrammar+"get-passive",status:"published",review:"rule-checked"
+  },
+  {
+    id:"getDone",title:"Have и get something done",section:"Конструкции",order:60,
+    card:{question:"Починить самому или отдать в ремонт?",example:"I fixed it. · I got it fixed."},
+    intro:"Когда вы договариваетесь, чтобы кто-то сделал работу для вас, используйте have или get + предмет + V3. Сравните три способа рассказать о ремонте телефона.",
+    reading:true,headings:true,
+    examples:[
+      {label:"Сделала сама",line:"I <em>repaired</em> my phone.",translation:"Я сама починила телефон.",
+        explanation:"Подлежащее I называет того, кто выполнил ремонт."},
+      {label:"Организовала ремонт",line:"I <i>had</i> my phone <em>repaired</em>.",translation:"Мне починили телефон в мастерской.",
+        explanation:"Я заказала ремонт. Между had и repaired стоит предмет, с которым работал мастер."},
+      {label:"Разговорный вариант",line:"I <i>got</i> my phone <em>repaired</em>.",translation:"Я отдала телефон в ремонт, и его починили.",
+        explanation:"Здесь got заменяет had. Если назвать исполнителя, конструкция изменится — I got Leo to repair my phone означает «Я уговорила Лео починить телефон»."}
+    ],
+    note:["Почему это не Past Perfect?", "Посмотрите на порядок слов. В had repaired формы глагола идут подряд. В had my phone repaired между ними стоит предмет. В другом контексте have + предмет + V3 может описывать и неприятность, например кражу.",
+      "I had my phone stolen.", "У меня украли телефон.",getSource],
+    quiz:{prompt:"Мастер заменил мне экран. I got my screen ___.",choices:["replace","replacing","replaced"],answer:"replaced",
+      explanation:"После предмета my screen ставим третью форму replaced. Время уже показано словом got."},
+    next:"voice",source:cambridgeGrammar+"have-something-done",status:"published",review:"rule-checked"
+  }
+);
+
+</script>
+    <script>
 // Для самостоятельной практики используются другие фразы, чем в методичках.
 const drills = {
   nounPractice: {
@@ -2244,6 +2663,60 @@ const drills = {
         explanation:"В этом отрицании don’t have any tickets означает, что билетов совсем не осталось."}
     ]
   }
+};
+
+drills.constructionPractice = {
+  title:"Практика с used to и get", section:"Конструкции",
+  tasks:[
+    {lesson:"usedTo",context:"Раньше я жила одна, теперь живу с сестрой.",prompt:"I ___ live alone.",choices:["am used to","used to","get used to"],answer:"used to",
+      explanation:"Старая ситуация изменилась. Перед начальной формой live выбираем used to."},
+    {lesson:"gettingUsed",context:"Ночные смены стали привычным делом.",prompt:"I’m used to ___ at night.",choices:["working","work","worked"],answer:"working",
+      explanation:"Be used to показывает состояние. После предлога to ставим форму working."},
+    {lesson:"gettingUsed",context:"Я всё ещё привыкаю к новому расписанию.",prompt:"I’m still ___ used to my new schedule.",choices:["get","got","getting"],answer:"getting",
+      explanation:"Изменения продолжаются прямо сейчас. Поэтому используем am getting used to."},
+    {lesson:"pastHabits",prompt:"Did your town ___ to have a cinema?",choices:["used","use"],answer:"use",
+      explanation:"В вопросе о прошлом уже стоит did. В письменной речи выбираем use to."},
+    {lesson:"getMeaning",context:"Когда вы добрались до отеля?",prompt:"When did you get ___ the hotel?",choices:["to","at","in"],answer:"to",
+      explanation:"С названием пункта назначения нужно get to the hotel."},
+    {lesson:"getPassive",context:"Посылка потерялась в пути.",prompt:"The parcel got ___ on the way.",choices:["lose","losing","lost"],answer:"lost",
+      explanation:"С посылкой что-то произошло. Здесь нужна форма lost."},
+    {lesson:"getDone",context:"Я отдала велосипед в мастерскую.",prompt:"I had my bike ___ yesterday.",choices:["fix","fixed","to fix"],answer:"fixed",
+      explanation:"Велосипед починил мастер. После had и предмета my bike нужна форма fixed."}
+  ]
+};
+drills.adjectivePractice = {
+  title:"Практика с прилагательными",section:"Прилагательные",
+  tasks:[
+    {lesson:"adjectivePlace",context:"Речь о том, как выглядит комната.",prompt:"The room looks ___.",choices:["brightly","bright"],answer:"bright",
+      explanation:"Looks связывает подлежащее с его признаком. Bright описывает комнату."},
+    {lesson:"adjectiveOrder",prompt:"We saw a ___ house.",choices:["lovely blue","blue lovely"],answer:"lovely blue",
+      explanation:"В нейтральной фразе оценка lovely идёт перед цветом blue."},
+    {lesson:"edIng",context:"Новость вызвала у нас волнение.",prompt:"We were ___ about the news.",choices:["exciting","excited"],answer:"excited",
+      explanation:"Мы испытываем эмоцию, поэтому выбираем excited. Сама новость могла быть exciting."},
+    {lesson:"adjCompare",prompt:"This bag is ___ than mine.",choices:["heavy","heavier","more heavier"],answer:"heavier",
+      explanation:"В heavy меняем -y на -ier. Сравнение уже выражено окончанием."},
+    {lesson:"equalCompare",prompt:"The second puzzle is just as ___ as the first.",choices:["hard","harder"],answer:"hard",
+      explanation:"Обе задачи одинаково сложны. Между двумя as ставим hard."},
+    {lesson:"adjPrep",prompt:"Are you interested ___ joining the club?",choices:["at","of","in"],answer:"in",
+      explanation:"Сочетание interested in требует предлога in. Здесь после него стоит joining."}
+  ]
+};
+drills.adverbPractice = {
+  title:"Практика с наречиями",section:"Наречия",
+  tasks:[
+    {lesson:"adverbForm",prompt:"The children waited ___.",choices:["patiently","patient"],answer:"patiently",
+      explanation:"Наречие patiently описывает, как дети ждали."},
+    {lesson:"adverbPosition",prompt:"He packed ___ before the trip.",choices:["quickly his bag","his bag quickly"],answer:"his bag quickly",
+      explanation:"В нейтральном порядке прямое дополнение his bag ставим после packed, затем добавляем quickly."},
+    {lesson:"frequency",prompt:"We ___ walk to school.",choices:["usually","are usually"],answer:"usually",
+      explanation:"Walk уже выполняет роль глагола. Перед ним ставим usually, без are."},
+    {lesson:"adverbPairs",context:"Я почти не вижу дорогу.",prompt:"I can ___ see the road.",choices:["hard","hardly"],answer:"hardly",
+      explanation:"Hardly означает «почти не». Оно стоит между can и see."},
+    {lesson:"tooEnough",prompt:"Do we have ___ chairs for everyone?",choices:["enough","too"],answer:"enough",
+      explanation:"Спрашиваем, хватит ли стульев. Enough ставим перед chairs."},
+    {lesson:"adverbCompare",context:"Теперь он играет лучше, чем раньше.",prompt:"He plays ___ than before.",choices:["well","better","best"],answer:"better",
+      explanation:"Сравнительная форма наречия well — better."}
+  ]
 };
 
 </script>
@@ -2998,10 +3471,19 @@ function sampleText({line, translation, explanation}) {
   return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
 }
 
-function readingExamples(examples) {
+function readingExamples(examples, headings) {
   return examples.map(example =>
-    `<div class="readingPair">${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+    `<div class="readingPair">${headings ? `<h3>${example.label}</h3>` : ""}${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
   ).join("");
+}
+
+function sourceLink(url) {
+  const name = {
+    "dictionary.cambridge.org": "Cambridge Grammar",
+    "learnenglish.britishcouncil.org": "British Council",
+    "www.perfect-english-grammar.com": "Perfect English Grammar"
+  }[new URL(url).hostname];
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="Открыть источник в новой вкладке">${name || "Источник"}</a>`;
 }
 
 function lessonNote(note) {
@@ -3009,11 +3491,11 @@ function lessonNote(note) {
   const [title, text, en, ru, reference] = note;
   return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
     <div lang="en">${en}</div><p class="translation">${ru}</p>
-    ${reference ? `<a href="${reference}" target="_blank" rel="noopener noreferrer">Подробнее в Cambridge Grammar</a>` : ""}</div>`;
+    ${reference ? sourceLink(reference) : ""}</div>`;
 }
 
 function lesson(n = 0) {
-  const {intro, examples, next, source, quiz, reading, contexts, section} = lessons[route];
+  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings} = lessons[route];
   const drillId = Object.keys(drills).find(id => drills[id].section === section);
   const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
     ${contexts ? options(contexts, 0, "selectContext") : ""}
@@ -3021,16 +3503,16 @@ function lesson(n = 0) {
 
   page.innerHTML = `<p class="lead">${intro}</p>
     <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
-      ${reading ? readingExamples(examples) : interactive()}
+      ${reading ? readingExamples(examples, headings) : interactive()}
     </section>
-    <section>${lessonNote(guideNotes[route])}
+    <section>${lessonNote(note || guideNotes[route])}
       <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
       ${options(quiz.choices, -1, "grade")}
       <p role="status" id="feedback">Выберите подходящий вариант.</p>
       ${drillId ? `<a class="link" href="#${drillId}">Практика · ${drills[drillId].tasks.length} заданий →</a>` : ""}
     </section></div>
     <footer><a class="link" href="#${next}">${titles[next]} →</a>
-    ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+    ${source ? sourceLink(source) : ""}</footer>`;
   if (!reading) selectVariant(n);
 }
 function selectVariant(n) {
@@ -3561,6 +4043,9 @@ const groups = [
       Существительные: guidesIn("Существительные"),
       "Артикли и количество": guidesIn("Артикли и количество"),
       Местоимения: guidesIn("Местоимения"),
+      Прилагательные: guidesIn("Прилагательные"),
+      Наречия: guidesIn("Наречия"),
+      Конструкции: guidesIn("Конструкции"),
       Предложение: ["order", ...guidesIn("Предложение"), "voice"],
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
     },
@@ -3688,7 +4173,7 @@ function renderTree() {
                       titles[id],
                       ...(grammarCards[id] || []),
                       lessons[id]?.intro || "",
-                      ...(guideNotes[id] || []).slice(0, 4),
+                      ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),
                       ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
                         [...Object.values(example), ...Object.values(contrast || {})]
                           .map(text => text.replace(/<[^>]+>/g, ""))),

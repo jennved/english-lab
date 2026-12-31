@@ -35,3 +35,57 @@ const drills = {
     ]
   }
 };
+
+drills.constructionPractice = {
+  title:"Практика с used to и get", section:"Конструкции",
+  tasks:[
+    {lesson:"usedTo",context:"Раньше я жила одна, теперь живу с сестрой.",prompt:"I ___ live alone.",choices:["am used to","used to","get used to"],answer:"used to",
+      explanation:"Старая ситуация изменилась. Перед начальной формой live выбираем used to."},
+    {lesson:"gettingUsed",context:"Ночные смены стали привычным делом.",prompt:"I’m used to ___ at night.",choices:["working","work","worked"],answer:"working",
+      explanation:"Be used to показывает состояние. После предлога to ставим форму working."},
+    {lesson:"gettingUsed",context:"Я всё ещё привыкаю к новому расписанию.",prompt:"I’m still ___ used to my new schedule.",choices:["get","got","getting"],answer:"getting",
+      explanation:"Изменения продолжаются прямо сейчас. Поэтому используем am getting used to."},
+    {lesson:"pastHabits",prompt:"Did your town ___ to have a cinema?",choices:["used","use"],answer:"use",
+      explanation:"В вопросе о прошлом уже стоит did. В письменной речи выбираем use to."},
+    {lesson:"getMeaning",context:"Когда вы добрались до отеля?",prompt:"When did you get ___ the hotel?",choices:["to","at","in"],answer:"to",
+      explanation:"С названием пункта назначения нужно get to the hotel."},
+    {lesson:"getPassive",context:"Посылка потерялась в пути.",prompt:"The parcel got ___ on the way.",choices:["lose","losing","lost"],answer:"lost",
+      explanation:"С посылкой что-то произошло. Здесь нужна форма lost."},
+    {lesson:"getDone",context:"Я отдала велосипед в мастерскую.",prompt:"I had my bike ___ yesterday.",choices:["fix","fixed","to fix"],answer:"fixed",
+      explanation:"Велосипед починил мастер. После had и предмета my bike нужна форма fixed."}
+  ]
+};
+drills.adjectivePractice = {
+  title:"Практика с прилагательными",section:"Прилагательные",
+  tasks:[
+    {lesson:"adjectivePlace",context:"Речь о том, как выглядит комната.",prompt:"The room looks ___.",choices:["brightly","bright"],answer:"bright",
+      explanation:"Looks связывает подлежащее с его признаком. Bright описывает комнату."},
+    {lesson:"adjectiveOrder",prompt:"We saw a ___ house.",choices:["lovely blue","blue lovely"],answer:"lovely blue",
+      explanation:"В нейтральной фразе оценка lovely идёт перед цветом blue."},
+    {lesson:"edIng",context:"Новость вызвала у нас волнение.",prompt:"We were ___ about the news.",choices:["exciting","excited"],answer:"excited",
+      explanation:"Мы испытываем эмоцию, поэтому выбираем excited. Сама новость могла быть exciting."},
+    {lesson:"adjCompare",prompt:"This bag is ___ than mine.",choices:["heavy","heavier","more heavier"],answer:"heavier",
+      explanation:"В heavy меняем -y на -ier. Сравнение уже выражено окончанием."},
+    {lesson:"equalCompare",prompt:"The second puzzle is just as ___ as the first.",choices:["hard","harder"],answer:"hard",
+      explanation:"Обе задачи одинаково сложны. Между двумя as ставим hard."},
+    {lesson:"adjPrep",prompt:"Are you interested ___ joining the club?",choices:["at","of","in"],answer:"in",
+      explanation:"Сочетание interested in требует предлога in. Здесь после него стоит joining."}
+  ]
+};
+drills.adverbPractice = {
+  title:"Практика с наречиями",section:"Наречия",
+  tasks:[
+    {lesson:"adverbForm",prompt:"The children waited ___.",choices:["patiently","patient"],answer:"patiently",
+      explanation:"Наречие patiently описывает, как дети ждали."},
+    {lesson:"adverbPosition",prompt:"He packed ___ before the trip.",choices:["quickly his bag","his bag quickly"],answer:"his bag quickly",
+      explanation:"В нейтральном порядке прямое дополнение his bag ставим после packed, затем добавляем quickly."},
+    {lesson:"frequency",prompt:"We ___ walk to school.",choices:["usually","are usually"],answer:"usually",
+      explanation:"Walk уже выполняет роль глагола. Перед ним ставим usually, без are."},
+    {lesson:"adverbPairs",context:"Я почти не вижу дорогу.",prompt:"I can ___ see the road.",choices:["hard","hardly"],answer:"hardly",
+      explanation:"Hardly означает «почти не». Оно стоит между can и see."},
+    {lesson:"tooEnough",prompt:"Do we have ___ chairs for everyone?",choices:["enough","too"],answer:"enough",
+      explanation:"Спрашиваем, хватит ли стульев. Enough ставим перед chairs."},
+    {lesson:"adverbCompare",context:"Теперь он играет лучше, чем раньше.",prompt:"He plays ___ than before.",choices:["well","better","best"],answer:"better",
+      explanation:"Сравнительная форма наречия well — better."}
+  ]
+};

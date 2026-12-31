@@ -100,7 +100,7 @@ function renderTree() {
                       titles[id],
                       ...(grammarCards[id] || []),
                       lessons[id]?.intro || "",
-                      ...(guideNotes[id] || []).slice(0, 4),
+                      ...(lessons[id]?.note || guideNotes[id] || []).slice(0, 4),
                       ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
                         [...Object.values(example), ...Object.values(contrast || {})]
                           .map(text => text.replace(/<[^>]+>/g, ""))),
