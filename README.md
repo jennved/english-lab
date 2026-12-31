@@ -10,7 +10,7 @@
 
 Правило, примеры и пояснения можно прочитать по порядку. В конце каждого урока есть короткий вопрос. В [общей практике](https://jennved.github.io/english-lab/#expressionPractice) все семь конструкций встречаются в новых ситуациях.
 
-[Статья на компьютере](docs/screenshots/wish.png) · [Статья на телефоне](docs/screenshots/would-rather-mobile.png) · [Вопрос с do и does](docs/screenshots/do-does.png)
+[Таблица на компьютере](docs/screenshots/wish.png) · [Та же таблица на телефоне](docs/screenshots/wish-mobile.png) · [Схема на телефоне](docs/screenshots/would-rather-mobile.png) · [Вопрос с do и does](docs/screenshots/do-does.png)
 
 ## Конструкции, прилагательные и наречия
 
@@ -57,6 +57,8 @@
 | Цвета тем и оформление | styles/theme.css и styles/layout.css |
 | Базовые методички и общие функции | data/guides.js, data/guide-format.js |
 | Уроки по разделам | data/nouns.js, data/constructions.js, data/expressions.js, data/adjectives.js, data/adverbs.js |
+| Сравнительные таблицы и схемы | data/guide-visuals.js |
+| Оформление статей | styles/study.css |
 | Наборы заданий | data/drills.js |
 | Содержание 12 времён и формы глаголов | data/tenses.js |
 | Группы и адреса страниц | data/navigation.js |

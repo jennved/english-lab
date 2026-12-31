@@ -10,6 +10,7 @@ with sync_playwright() as pw:
         ('grammar', 'topics', 1440, 980, False),
         ('used-to', 'usedTo', 1440, 960, False),
         ('wish', 'wishIfOnly', 1440, 960, False),
+        ('wish-mobile', 'wishIfOnly', 375, 812, True),
         ('would-rather-mobile', 'wouldRather', 390, 844, True),
         ('get-done-mobile', 'getDone', 390, 844, True),
         ('adjective-comparison', 'adjCompare', 1440, 920, False),
