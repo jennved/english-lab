@@ -61,7 +61,7 @@ function draw() {
   ]
     .map(([l, s]) => `<tr><td>${l}</td>${[0, 1, 2].map((t) => `<td>${say(s, t)}</td>`).join("")}</tr>`)
     .join("")}</table></div></section>
-<section class="card"><h3>Попробуйте сами</h3>${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${btn("w", ["work", "write", "go", "study"], w)}
+<section class="card"><h3>Попробуйте сами</h3>${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study"], w)}
 ${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section></div>
 `;
   animateTimes();

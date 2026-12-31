@@ -40,7 +40,7 @@ function say(s, t) {
   const [vs, v2, v3, ing] = verbs[w],
     [first, ...rest] = aux(s).split(" "),
     r = rest.join(" "),
-    end = D[a][c][2];
+    end = [verbTail(a),D[a][c][2]].filter(Boolean).join(" ");
   let verb = [w, ing, v3, ing][a],
     x;
   if (a == 0 && c < 2 && t == 0) {
