@@ -21,3 +21,15 @@ with sync_playwright() as pw:
         assert "swum in the lake" in p.inner_text('.cols')
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         print(width,'OK')
+        for period in range(3):
+            for aspect in range(4):
+                route=f'tense{period}{aspect}'
+                p.evaluate('id => location.hash=id',route)
+                p.wait_for_function('id => current===id',arg=route)
+                p.click('[data-w="write"]')
+                assert p.locator('.scheme .eg .v').all_text_contents()==p.locator('.box .ex .v').evaluate_all('els=>[els[0],els[2],els[1]].map(x=>x.textContent)')
+                assert 'письмо' in p.inner_text('.scheme')
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                p.click('[data-w="work"]')
+                assert 'письмо' not in p.inner_text('.scheme')
+        p.close()
