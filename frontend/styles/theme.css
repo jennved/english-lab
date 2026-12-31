@@ -2,6 +2,7 @@ body {
   --text: #f1f1f3;
   --panel: #080808;
   --raised: #222226;
+  --note: #161619;
   --aux: #a5b4fc;
   --verb: #7dd3fc;
   --negative: #fda4af;
@@ -22,6 +23,7 @@ body {
   --text: #202126;
   --panel: #fff;
   --raised: #ebebf1;
+  --note: #f2f2f5;
   --aux: #5148b3;
   --verb: #006998;
   --negative: #b62648;

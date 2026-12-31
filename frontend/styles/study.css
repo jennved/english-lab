@@ -91,7 +91,7 @@ article:has(.study) .lead {
   margin-top: var(--section-space);
   padding: clamp(18px, 3cqw, 32px);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--raised) 52%, transparent);
+  background: var(--note);
 }
 .lessonNote .phrase {margin-bottom: 0}
 .lessonNote [lang=en] {font-size: 19px}
