@@ -1,9 +1,15 @@
+// Дополнительный пример только для тренажёра времён.
+const drivingExample = {forms:["drives","drove","driven","driving"],ru:"водить машину"};
+function tenseEntry(key) {
+  return entries[key] ?? (key === "drive" ? drivingExample : undefined);
+}
+
 function verbPicker() {
   return `<div class="verbPicker">
-    <label for="verbInput">Введите или выберите глагол</label>
+    ${route === "tenses" ? '<label for="verbInput">Введите или выберите глагол</label>' : ""}
     <input id="verbInput" type="search" role="combobox" aria-autocomplete="list"
       aria-expanded="false" aria-controls="verbHits" autocomplete="off" spellcheck="false"
-      placeholder="Введите глагол или перевод" value="${w}">
+      aria-label="Найти глагол" placeholder="Найти глагол: take или брать" value="${route === "tenses" ? w : ""}">
     <div id="verbMenu" hidden><div id="verbHits" role="listbox" aria-label="Глаголы"></div>
       <p role="status" hidden>Глагол не найден</p></div>
   </div>`;
@@ -22,10 +28,10 @@ function highlightVerb(field, index) {
 function showVerbs(field, query) {
   const normalize = s => s.toLowerCase().replaceAll("ё","е").trim();
   const q = normalize(query);
-  const found = keys.filter(k => entries[k].forms &&
-    [k,...entries[k].forms,...entries[k].ru.split(",")].some(x => normalize(x).startsWith(q)));
+  const found = [...new Set([...keys,"drive"])].filter(k => tenseEntry(k).forms &&
+    [k,...tenseEntry(k).forms,...tenseEntry(k).ru.split(",")].some(x => normalize(x).startsWith(q)));
   $("#verbHits").innerHTML = found.map(k =>
-    `<button type="button" role="option" tabindex="-1" id="choice-${k}" data-choice="${k}">${k}<span>${entries[k].ru}</span></button>`
+    `<button type="button" role="option" tabindex="-1" id="choice-${k}" data-choice="${k}">${k}<span>${tenseEntry(k).ru}</span></button>`
   ).join("");
   $("#verbMenu p").hidden = found.length !== 0;
   $("#verbMenu").hidden = false;
@@ -34,7 +40,7 @@ function showVerbs(field, query) {
 }
 
 function closeVerbs(field) {
-  field.value = w;
+  field.value = route === "tenses" ? w : "";
   field.setAttribute("aria-expanded","false");
   field.removeAttribute("aria-activedescendant");
   $("#verbMenu").hidden = true;
@@ -42,7 +48,6 @@ function closeVerbs(field) {
 
 function chooseVerb(key) {
   w = key;
-  verbs[w] = entries[w].forms;
   route === "tenses" ? tenseOverview() : updateTenseExamples();
 }
 
@@ -92,10 +97,10 @@ page.addEventListener("keydown", e => {
 function verbTail(aspect, word = w) {
   if (word === "work") return "";
   if (aspect === 3 && w === "say") return "the same line over and over";
-  return verbPhrases[word]?.split("|")[0] ?? entries[word].tail;
+  return verbPhrases[word]?.split("|")[0] ?? tenseEntry(word).tail;
 }
 function translateVerb(aspect, period, subject) {
-  if (!verbPhrases[w]) return w + " — " + entries[w].ru;
+  if (!verbPhrases[w]) return w + " — " + tenseEntry(w).ru;
   const [,object,forms] = verbPhrases[w].split("|");
   const f = forms.split(" ");
   const [who,i,end,will] = {
