@@ -109,3 +109,33 @@ drills.expressionPractice = {
       explanation:"Вы хотели бы знать номер сейчас. После wish для такой воображаемой ситуации ставим Past Simple — knew."}
   ]
 };
+
+drills.conditionalPractice = {
+  title:"Практика с условными предложениями",section:"Условные предложения",
+  tasks:[
+    {lesson:"conditionals",context:"Выберите вариант с обычной пунктуацией. Условие идёт первым.",prompt:"___ we’ll go inside.",choices:["If it gets cold","If it gets cold,","If, it gets cold"],answer:"If it gets cold,",
+      explanation:"Условие заканчивается словом cold. Перед основной частью после начального условия ставим запятую."},
+    {lesson:"zeroConditional",context:"Так происходит каждый раз, когда я забываю пароль.",prompt:"If I forget my password, the app ___ me a code.",choices:["send","sends","sending"],answer:"sends",
+      explanation:"Это обычная работа приложения. В Present Simple подлежащее the app требует формы sends."},
+    {lesson:"firstConditional",context:"Завтра мы поедем на велосипеде, если погода позволит.",prompt:"If the weather ___ nice tomorrow, we’ll cycle there.",choices:["will be","is","would be"],answer:"is",
+      explanation:"В обычном условии о будущем после if ставим Present Simple. Will уже есть в результате — we’ll cycle."},
+    {lesson:"firstConditional",context:"Сестра точно прилетит. Вы обещаете позвонить в момент её прилёта.",prompt:"I’ll call you ___ she lands.",choices:["when","unless","in case"],answer:"when",
+      explanation:"Речь о времени ожидаемого события. When she lands — «когда она приземлится»."},
+    {lesson:"secondConditional",context:"У нашей квартиры нет сада. Представьте, что он есть.",prompt:"If we ___ a garden, we’d grow roses.",choices:["would have","have","had"],answer:"had",
+      explanation:"Мы мысленно меняем настоящее. Had — форма Past Simple глагола have, а we’d grow значит «мы бы выращивали»."},
+    {lesson:"secondConditional",context:"Дайте совет от своего лица.",prompt:"If I were you, I ___ a second opinion.",choices:["would get","will get","get"],answer:"would get",
+      explanation:"If I were you означает «на вашем месте». Дальше говорим, как поступили бы сами — I would get a second opinion."},
+    {lesson:"thirdConditional",context:"Мы вчера не увидели объявление и пропустили концерт.",prompt:"If we had seen the notice, we ___ to the concert.",choices:["will go","would have gone","would go"],answer:"would have gone",
+      explanation:"Мысленно меняем итог вчерашнего вечера. После would have нужна третья форма go — gone."},
+    {lesson:"mixedConditionals",context:"Вчера я забыла взять карту. Сейчас мы заблудились.",prompt:"If I had packed the map, we ___ lost now.",choices:["wouldn’t be","wouldn’t have been","won’t be"],answer:"wouldn’t be",
+      explanation:"Карту можно было взять вчера. Результат нужен сейчас, поэтому используем wouldn’t be."},
+    {lesson:"mixedConditionals",context:"Я не умею плавать. Именно поэтому вчера я осталась на берегу.",prompt:"If I knew how to swim, I ___ you in the lake yesterday.",choices:["would join","will join","would have joined"],answer:"would have joined",
+      explanation:"Умение относится к человеку в целом, а упущенная возможность — ко вчерашнему дню. Результат в прошлом требует would have joined."},
+    {lesson:"unlessProvided",context:"Магазин закрывается в шесть. Если мы не поторопимся, то опоздаем.",prompt:"We’ll be too late ___ we hurry.",choices:["if","unless","provided that"],answer:"unless",
+      explanation:"Unless we hurry означает то же, что if we don’t hurry. Если поторопиться, ещё можно успеть."},
+    {lesson:"unlessProvided",context:"В правилах написано, что камеру можно взять при условии возврата в пятницу.",prompt:"You may borrow the camera ___ you return it on Friday.",choices:["provided that","unless","in case of"],answer:"provided that",
+      explanation:"После provided that названо обязательное условие разрешения — вернуть камеру в пятницу."},
+    {lesson:"inCaseIf",context:"Беру запасную ручку заранее, вдруг первая перестанет писать.",prompt:"I’ll take a spare pen ___ this one stops working.",choices:["if","in case of","in case"],answer:"in case",
+      explanation:"Запасную ручку берут до того, как она понадобится. In case вводит целое предложение о возможной неприятности."}
+  ]
+};

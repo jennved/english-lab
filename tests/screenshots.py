@@ -8,6 +8,9 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
+        ('conditionals', 'conditionals', 1440, 960, False),
+        ('conditional-mobile', 'conditionals', 390, 844, True),
+        ('conditional-comparison', 'inCaseIf', 1440, 900, False),
         ('used-to', 'usedTo', 1440, 960, False),
         ('wish', 'wishIfOnly', 1440, 960, False),
         ('wish-mobile', 'wishIfOnly', 375, 812, True),
@@ -38,6 +41,8 @@ with sync_playwright() as pw:
         page.wait_for_function('id => current === id', arg=route)
         if light:
             page.click('#theme')
+        if route == 'conditionals':
+            page.get_by_role('button', name='План на сегодня', exact=True).click()
         if route == 'adjCompare':
             page.get_by_role('button', name='expensive', exact=True).click()
             page.get_by_role('button', name='Вся группа', exact=True).click()

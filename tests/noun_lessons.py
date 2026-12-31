@@ -26,6 +26,7 @@ with sync_playwright() as pw:
             ("wishIfOnly", "expressionPractice"),
             ("adjCompare", "adjectivePractice"),
             ("frequency", "adverbPractice"),
+            ("conditionals", "conditionalPractice"),
         ]:
             page.evaluate('id => location.hash = id',lesson)
             page.click(f'.study a[href="#{drill}"]')

@@ -4,6 +4,12 @@
 
 Начните с разбора предложения в каталоге грамматики. Нажмите She и замените на They. Сравните reads и read, затем ответьте на вопрос о дополнении.
 
+## Условные предложения
+
+В [обзоре](https://jennved.github.io/english-lab/#conditionals) выберите «План на сегодня» и «Вчера». Сравните глаголы в обеих частях фразы. Переключите порядок частей и обратите внимание на запятую. В таблице подсвечивается подходящая строка. Название типа ведёт к статье.
+
+[Сравнение на компьютере](docs/screenshots/conditionals.png) · [Обзор на телефоне](docs/screenshots/conditional-mobile.png) · [In case и if](docs/screenshots/conditional-comparison.png) · [12 заданий](https://jennved.github.io/english-lab/#conditionalPractice)
+
 ## Статьи с самопроверкой
 
 [Would rather](https://jennved.github.io/english-lab/#wouldRather) · [Had better](https://jennved.github.io/english-lab/#hadBetter) · [Be supposed to](https://jennved.github.io/english-lab/#supposedTo) · [Have to и must](https://jennved.github.io/english-lab/#haveTo) · [Make, let, allow](https://jennved.github.io/english-lab/#makeLet) · [So и such](https://jennved.github.io/english-lab/#soSuch) · [I wish и if only](https://jennved.github.io/english-lab/#wishIfOnly)
@@ -56,7 +62,7 @@
 | --- | --- |
 | Цвета тем и оформление | styles/theme.css и styles/layout.css |
 | Базовые методички и общие функции | data/guides.js, data/guide-format.js |
-| Уроки по разделам | data/nouns.js, data/constructions.js, data/expressions.js, data/adjectives.js, data/adverbs.js |
+| Уроки по разделам | data/nouns.js, data/constructions.js, data/expressions.js, data/conditionals.js, data/adjectives.js, data/adverbs.js |
 | Сравнительные таблицы и схемы | data/guide-visuals.js |
 | Оформление статей | styles/study.css |
 | Наборы заданий | data/drills.js |

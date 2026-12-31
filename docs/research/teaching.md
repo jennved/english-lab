@@ -30,3 +30,16 @@
 Это анализ учебных материалов. Эффект для учеников ещё предстоит измерить. Дайте ученику три новые ситуации про переезд и попросите выбрать used to, be used to или get used to, затем объяснить форму следующего глагола. Запишите первый ответ, причину выбора и понадобилось ли вернуться к правилу. Отдельно проверьте на телефоне, удаётся ли найти пояснение после последнего примера.
 
 Источники правил указаны и в самих уроках. Английские примеры и переводы составлены для проекта. Для них нужна отдельная редакторская проверка.
+
+## Условные предложения
+
+Для сравнения в [обзоре](https://jennved.github.io/english-lab/#conditionals) сохраняем лексику одной поездки на автобусе. Ученик меняет отношение говорящего к ситуации. При смене порядка частей изменяется пунктуация, а тип условия сохраняется. Указанные в таблице модели описывают частые случаи. Например, в результате первого условия допустимы и другие модальные глаголы.
+
+| Что проверяли | Источники |
+| --- | --- |
+| Повторяющиеся ситуации, возможное будущее и гипотезы | British Council · [Zero, first and second](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/conditionals-zero-first-second), Cambridge · [Conditionals: if](https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if) |
+| Сожаления о прошлом и два направления смешанных условий | British Council · [Third and mixed](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/conditionals-third-mixed) |
+| Разница между if и when, косвенный вопрос с if | Cambridge · [If or when?](https://dictionary.cambridge.org/grammar/british-grammar/if-or-when), [If](https://dictionary.cambridge.org/grammar/british-grammar/if) |
+| Исключения и требования, подготовка к возможному событию | Cambridge · [Unless](https://dictionary.cambridge.org/grammar/british-grammar/unless), [Other expressions](https://dictionary.cambridge.org/grammar/british-grammar/conditionals-other-expressions-unless-should-as-long-as), [In case (of)](https://dictionary.cambridge.org/grammar/british-grammar/in-case-of) |
+
+Для проверки с учениками предложите два новых контекста. В первом знакомый обычно едет домой на такси, если пропускает поезд. Во втором он вчера успел на поезд и представляет другой исход. Попросите ученика самостоятельно составить обе фразы и объяснить, почему поменялись глаголы. Затем предложите начать с результата и проверьте постановку запятой.

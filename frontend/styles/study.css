@@ -183,3 +183,15 @@ article:has(.study) footer .link {margin-top: 0}
   .patternRow [lang=en] {font-size: 16px; column-gap: 5px}
   .patternRow [lang=en] > span + span::before {margin-right: 5px}
 }
+#sample + .guideTable {margin-top: var(--section-space)}
+.guideTable a {color: var(--accent); text-decoration: underline; text-underline-offset: 4px}
+.guideTable a:hover {color: var(--text)}
+.guideTable:has(a) :is(th, td):first-child {padding-left: 12px}
+.guideTable .selectedForm {
+  background: var(--note);
+  box-shadow: inset 2px 0 var(--accent);
+}
+@container (max-width: 580px) {
+  .guideTable:has(a) tr {padding-inline: 12px}
+  .guideTable:has(a) th[scope=row] {padding-left: 0}
+}
