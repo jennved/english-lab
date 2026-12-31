@@ -1,3 +1,15 @@
+function lessonTranslation(type) {
+  const phrase = timeTranslation(a,c,p);
+  if (!type || (w !== "work" && !verbPhrases[w])) return phrase;
+  if (type === 2) return phrase.replace(/\.$/, "?");
+  // В отрицательных примерах «уже» меняется на «ещё» для результата.
+  if (a === 2) return phrase.replace(/уже /,"").replace(
+    /(^| )(я|вы|он|она|оно|мы|они) /iu, "$1$2 ещё не ");
+  if (a === 0 && c === 1) return phrase.replace(" каждый день.", " не каждый день.");
+  if (a === 3 && c === 1) return phrase.replace(" уже два часа.", ".").replace(" ", " уже два часа не ");
+  return phrase.replace(/(^| )(я|вы|он|она|оно|мы|они) (сейчас )?/iu, "$1$2 $3не ");
+}
+
 function scheme() {
   const A = [
     [["did"], ["do", "does"], ["will"]],
@@ -33,8 +45,9 @@ function scheme() {
   ];
   return `<div class="scheme">${rows
     .map(([l, f], i) => {
-      const [en, ru] = D[a][c][3][[0, 2, 1][i]].split("|");
-      return `<div><small>${l}</small><p>${f}</p><div class="eg">${en}<span>${ru}</span></div></div>`;
+      const type = [0, 2, 1][i];
+      const en = say(p, type), ru = lessonTranslation(type);
+      return `<div><small>${l}</small><p>${f}</p><div class="eg">${en}<span class="ruExample">${ru}</span></div></div>`;
     })
     .join("")}</div>`;
 }
@@ -53,7 +66,9 @@ function draw() {
 <h2 class="lessonTitle">${times[c]} ${aspects[a]}</h2><p class="use">${use.replace(/\*(.+?)\*/g, "<mark>$1</mark>")}</p><p class="m">Слова-подсказки: ${marks
     .split(", ")
     .map((m) => tip(RU[m] || m, m))
-    .join(" ")}</p>${timeFigure(a,c)}${scheme()}
+    .join(" ")}</p>${timeFigure(a,c)}
+<div class="tenseControls">${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study"], w)}</div>
+<div aria-live="polite">${scheme()}</div>
 <div class="cols"><section class="card"><h3>С какими местоимениями какая форма</h3><div class="scroll"><table><tr><th>Кто</th>${names.map((n) => `<th>${n}</th>`).join("")}</tr>${[
     ["I", "I"],
     ["he, she, it", "he"],
@@ -61,7 +76,7 @@ function draw() {
   ]
     .map(([l, s]) => `<tr><td>${l}</td>${[0, 1, 2].map((t) => `<td>${say(s, t)}</td>`).join("")}</tr>`)
     .join("")}</table></div></section>
-<section class="card"><h3>Попробуйте сами</h3>${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study"], w)}
+<section class="card"><h3>Попробуйте сами</h3>
 ${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section></div>
 `;
   animateTimes();

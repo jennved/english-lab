@@ -59,3 +59,8 @@
 #verbHits {max-height:min(245px,38vh);overflow:auto}
 #verbHits button:hover,#verbHits button:focus {background:var(--raised)}
 #verbHits span,#verbHits p {color:var(--grey);margin-left:12px}
+.tenseControls {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.tenseControls .verbPicker {flex:1 1 255px;margin:0}
+.tenseControls .row {gap:3px}
+.tenseControls .row button {padding:8px}
+.eg .ruExample {margin-top:6px}

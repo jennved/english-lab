@@ -207,7 +207,7 @@ mark {
 }
 .m,
 small,
-.eg span,
+.eg .ruExample,
 th,
 section p,
 dialog p {
@@ -269,13 +269,13 @@ dialog p {
   margin: 15px 0;
 }
 .stack span,
-.eg span {
+.eg .ruExample {
   display: block;
 }
 .eg {
   font-size: clamp(17px, 1.8cqw, 22px);
 }
-.eg span {
+.eg .ruExample {
   font-size: 0.8em;
 }
 .a,
