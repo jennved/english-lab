@@ -1,56 +1,91 @@
 function verbPicker() {
   return `<div class="verbPicker">
-    <button class="verbToggle" aria-expanded="false" aria-controls="verbMenu">Глагол · <b>${w}</b> — ${entries[w].ru} ⌄</button>
-    <div id="verbMenu" hidden>
-      <input type="search" autocomplete="off" aria-label="Поиск глагола" placeholder="Глагол, форма или перевод">
-      <div id="verbHits"></div>
-    </div></div>`;
+    <label for="verbInput">Введите или выберите глагол</label>
+    <input id="verbInput" type="search" role="combobox" aria-autocomplete="list"
+      aria-expanded="false" aria-controls="verbHits" autocomplete="off" spellcheck="false"
+      placeholder="Введите глагол или перевод" value="${w}">
+    <div id="verbMenu" hidden><div id="verbHits" role="listbox" aria-label="Глаголы"></div>
+      <p role="status" hidden>Глагол не найден</p></div>
+  </div>`;
 }
 
-function showVerbs() {
+function highlightVerb(field, index) {
+  const options = [...$("#verbHits").children];
+  field.removeAttribute("aria-activedescendant");
+  options.forEach((option,i) => option.setAttribute("aria-selected", i === index));
+  if (options[index]) {
+    field.setAttribute("aria-activedescendant", options[index].id);
+    options[index].scrollIntoView({block:"nearest"});
+  }
+}
+
+function showVerbs(field, query) {
   const normalize = s => s.toLowerCase().replaceAll("ё","е").trim();
-  const q = normalize($("#verbMenu input").value);
+  const q = normalize(query);
   const found = keys.filter(k => entries[k].forms &&
     [k,...entries[k].forms,...entries[k].ru.split(",")].some(x => normalize(x).startsWith(q)));
   $("#verbHits").innerHTML = found.map(k =>
-    `<button data-choice="${k}" aria-pressed="${k===w}">${k}<span>${entries[k].ru}</span></button>`
-  ).join("") || "<p>Глагол не найден</p>";
+    `<button type="button" role="option" tabindex="-1" id="choice-${k}" data-choice="${k}">${k}<span>${entries[k].ru}</span></button>`
+  ).join("");
+  $("#verbMenu p").hidden = found.length !== 0;
+  $("#verbMenu").hidden = false;
+  field.setAttribute("aria-expanded","true");
+  highlightVerb(field, q ? 0 : found.indexOf(w));
 }
-function closeVerbs() {
+
+function closeVerbs(field) {
+  field.value = w;
+  field.setAttribute("aria-expanded","false");
+  field.removeAttribute("aria-activedescendant");
   $("#verbMenu").hidden = true;
-  $(".verbToggle").setAttribute("aria-expanded","false");
 }
-document.addEventListener("click", e => {
-  if (!$("#verbMenu")) return;
-  const choice = e.target.closest("[data-choice]");
-  if (choice) {
-    w = choice.dataset.choice;
-    verbs[w] = entries[w].forms;
-    route === "tenses" ? tenseOverview() : draw();
-    $(".verbToggle").focus({preventScroll:true});
-  } else if (e.target.closest(".verbToggle") && $("#verbMenu").hidden) {
-    $("#verbMenu").hidden = false;
-    $(".verbToggle").setAttribute("aria-expanded","true");
-    const field = $("#verbMenu input");
-    field.value = "";
-    field.oninput = showVerbs;
-    showVerbs();
-    field.focus();
-  } else if (!e.target.closest("#verbMenu")) closeVerbs();
+
+function chooseVerb(key) {
+  w = key;
+  verbs[w] = entries[w].forms;
+  route === "tenses" ? tenseOverview() : draw();
+}
+
+page.addEventListener("focusin", ({target}) => {
+  if (target.id !== "verbInput") return;
+  target.select();
+  showVerbs(target, "");
+});
+page.addEventListener("input", ({target}) => {
+  if (target.id === "verbInput") showVerbs(target, target.value);
+});
+page.addEventListener("mousedown", e => {
+  if (e.target.closest("[data-choice]")) e.preventDefault();
+});
+page.addEventListener("focusout", e => {
+  if (e.target.id === "verbInput" && e.target.isConnected && !e.relatedTarget?.closest("[data-choice]"))
+    closeVerbs(e.target);
+});
+page.addEventListener("click", e => {
+  const option = e.target.closest("[data-choice]");
+  if (option) chooseVerb(option.dataset.choice);
+  if (e.target.id === "verbInput" && e.target.value === w) {
+    e.target.select();
+    showVerbs(e.target, "");
+  }
 });
 page.addEventListener("keydown", e => {
-  if (!e.target.closest("#verbMenu")) return;
-  const field = $("#verbMenu input");
+  const field = e.target;
+  if (field.id !== "verbInput" || e.isComposing) return;
+  const active = document.getElementById(field.getAttribute("aria-activedescendant"));
   if (e.key === "Escape") {
-    e.stopPropagation();
-    closeVerbs();
-    $(".verbToggle").focus();
-  } else if (e.key === "Enter" && e.target === field) {
-    $("#verbHits button")?.click();
-  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
-    const list = [field,...document.querySelectorAll("#verbHits button")];
-    list[list.indexOf(e.target)+(e.key==="ArrowDown"?1:-1)]?.focus();
+    e.stopPropagation();
+    closeVerbs(field);
+    field.select();
+  } else if (e.key === "Enter" && active) {
+    e.preventDefault();
+    chooseVerb(active.dataset.choice);
+  } else if (["ArrowDown","ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    if ($("#verbMenu").hidden) return showVerbs(field,"");
+    const list = [...$("#verbHits").children];
+    if (list.length) highlightVerb(field,(list.indexOf(active)+(e.key==="ArrowDown"?1:-1)+list.length)%list.length);
   }
 });
 
