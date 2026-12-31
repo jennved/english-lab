@@ -5,15 +5,15 @@ guideRecords.push(
   {
     id:"usedTo",title:"Used to, be used to и get used to",section:"Конструкции",order:10,
     card:{question:"«Раньше делала», «привыкла» или «привыкаю»?",example:"used to work · used to working"},
-    intro:"Мия сменила офис на работу из дома. Через год она вернулась в офис. Вот как она описала бы работу из дома в три разных момента.",
+    intro:"Мия год работала из дома, а потом вернулась в офис. На вопрос «Как тебе работается дома?» в первую неделю и через полгода она ответила бы по-разному. А что она скажет, когда работа из дома останется в прошлом?",
     reading:true,headings:true,
     examples:[
       {label:"Первая неделя · привыкаю",line:"I’m <i>getting used to</i> <em>working</em> from home.",
-        translation:"Я привыкаю работать из дома.",explanation:"Меняется отношение к новому распорядку. Getting used to показывает, что привыкание ещё идёт."},
+        translation:"Я привыкаю работать из дома.",explanation:"Раньше дорога до офиса помогала Мии настроиться на работу. Теперь между завтраком и первым звонком всего пять минут, и Мия ещё осваивается. В I’m getting used to слышно, что привыкание идёт прямо сейчас."},
       {label:"Через полгода · уже привычно",line:"I <i>am used to</i> <em>working</em> from home.",
-        translation:"Я привыкла работать из дома.",explanation:"Мии уже комфортно. Am used to описывает её состояние сейчас, хотя в русском переводе звучит «привыкла»."},
+        translation:"Я привыкла работать из дома.",explanation:"Новый распорядок стал для Мии обычным. По-русски мы говорим «привыкла», и это звучит как прошедшее время. По-английски Мия описывает своё состояние сейчас, поэтому выбирает am. Если убрать am и заменить working на work, смысл изменится."},
       {label:"После возвращения в офис · раньше",line:"I <i>used to</i> <em>work</em> from home.",
-        translation:"Раньше я работала из дома.",explanation:"Мия больше не работает из дома. Здесь used to сообщает о прошлом, а после to стоит начальная форма work."}
+        translation:"Раньше я работала из дома.",explanation:"Теперь собеседник понимает, что прежде Мия работала из дома, а сейчас всё изменилось. О том, легко ли ей тогда было привыкнуть к такому режиму, эта фраза ничего не говорит."}
     ],
     note:["Когда писать work, а когда working?", "В значении «раньше» после used to идёт начальная форма глагола. В be used to и get used to слово to — предлог. После него ставят существительное, местоимение или форму на -ing.",
       "I’m used to the noise. I’m used to it.", "Я привыкла к шуму. Я к нему привыкла.", "https://www.perfect-english-grammar.com/used-to.html"],
@@ -114,6 +114,6 @@ guideRecords.push(
       "I had my phone stolen.", "У меня украли телефон.",getSource],
     quiz:{prompt:"Мастер заменил мне экран. I got my screen ___.",choices:["replace","replacing","replaced"],answer:"replaced",
       explanation:"После предмета my screen ставим третью форму replaced. Время уже показано словом got."},
-    next:"voice",source:cambridgeGrammar+"have-something-done",status:"published",review:"rule-checked"
+    next:"wouldRather",source:cambridgeGrammar+"have-something-done",status:"published",review:"rule-checked"
   }
 );

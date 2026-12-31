@@ -32,6 +32,9 @@ with sync_playwright() as pw:
             check(q.prompt.includes('___') && q.explanation && q.choices.length>=2 &&
               q.choices.includes(q.answer) && new Set(q.choices).size===q.choices.length,'quiz');
             route=g.id;lesson();
+            const body = $('.study section:first-child'), quiz = $('.selfCheck');
+            check(quiz === body.nextElementSibling && quiz.getBoundingClientRect().top >= body.getBoundingClientRect().bottom, 'quiz position');
+            if(g.rule) check(body.textContent.includes(g.rule.text),'rule');
             if(g.source) check(document.querySelector('footer a[target="_blank"]')?.href===g.source,'source link');
             if(g.note) check($('.lessonNote').textContent.includes(g.note[3]),'note');
             if(g.note?.[4]) check($('.lessonNote a').href===g.note[4],'note link');
@@ -40,7 +43,8 @@ with sync_playwright() as pw:
               if(g.reading){
                 const pair = document.querySelectorAll(".readingPair")[i];
                 check(pair.textContent.includes(e.translation),"reading");
-                if(g.headings) check(pair.querySelector('h3')?.textContent===e.label,'heading');
+                if(e.before) check(pair.textContent.includes(e.before),"story");
+                if(g.headings) check(pair.querySelector('h2')?.textContent===e.label,'heading');
                 if(e.contrast) check(pair.textContent.includes(e.contrast.translation),"pair");
               }else{
                 selectVariant(i);
@@ -55,6 +59,7 @@ with sync_playwright() as pw:
             }
             q.choices.forEach((v,i)=>{
               grade(i);
+              if(v!==q.answer) check($('.question').textContent===q.prompt,'incorrect example');
               check($('#feedback').textContent.startsWith('Верно.')===(v===q.answer),'feedback');
             });
           }

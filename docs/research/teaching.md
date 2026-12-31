@@ -12,6 +12,19 @@
 
 Если различие зависит от смысла целой ситуации, оставляем все варианты на странице. У каждого примера есть короткий заголовок, перевод и объяснение выбора. Когда можно поменять одну деталь и сразу увидеть следствие, даём выбор. Например, при сравнении двух цен появляется cheaper than, а при выборе минимальной цены во всей группе — the cheapest.
 
+## Почему проверка в конце статьи
+
+В двух колонках на компьютере вопрос о выборе формы мог появиться рядом с первым примером, хотя объяснение нужного случая находилось ниже. В новой версии порядок чтения одинаков на телефоне и компьютере. Короткая проверка следует за пояснениями. В отдельной практике нужно применить правило к незнакомой ситуации.
+
+Так, в уроке о музее ученик узнаёт, чем необязательная печать билета отличается от запрета фотографировать со вспышкой. В практике нужно выразить запрет сообщать другим код. Признак, по которому выбирают форму, остаётся тем же — разрешено ли действие.
+
+### Источники новых разборов
+
+- Предпочтение и совет · [Would rather](https://dictionary.cambridge.org/grammar/british-grammar/would-rather-would-sooner) и [Had better](https://dictionary.cambridge.org/grammar/british-grammar/had-better).
+- Правила и ожидания · [Be supposed to](https://dictionary.cambridge.org/grammar/british-grammar/be-supposed-to) и [Permission and obligation](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/modals-permission-and-obligation).
+- Разрешение и принуждение · [Allow, permit or let](https://dictionary.cambridge.org/grammar/british-grammar/allow-permit-or-let) и [Make](https://dictionary.cambridge.org/grammar/british-grammar/make).
+- Усиление и пожелания · [So and such](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/so-and-such) и [Wish and if only](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/wish-if-only).
+
 ## Что ещё проверить
 
 Это анализ учебных материалов. Эффект для учеников ещё предстоит измерить. Дайте ученику три новые ситуации про переезд и попросите выбрать used to, be used to или get used to, затем объяснить форму следующего глагола. Запишите первый ответ, причину выбора и понадобилось ли вернуться к правилу. Отдельно проверьте на телефоне, удаётся ли найти пояснение после последнего примера.

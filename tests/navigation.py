@@ -14,7 +14,14 @@ with sync_playwright() as pw:
     page.get_by_text("Пассивный", exact=True).click()
     for option, form in [('Обед','is prepared'),('Письма','are written'),('Окно','was opened')]:
         page.get_by_text(option,exact=True).click()
-        assert form in page.inner_text('.line')
+        assert form in page.inner_text('.study [aria-live] .line')
+    page.evaluate("location.hash='order'")
+    page.get_by_role("button", name="They", exact=True).click()
+    page.get_by_role("button", name="Вопрос", exact=True).click()
+    assert 'Do they work here?' in page.inner_text('.study [aria-live] .line')
+    assert 'Они здесь работают?' in page.inner_text('.study [aria-live] .translation')
+    page.click('a[href="#practice"].link')
+    page.wait_for_selector('#answer')
     for old,new in [('builder','order'),('transform','voice'),('saytell','say')]:
         page.evaluate('id=>location.hash=id',old)
         page.wait_for_function('id=>current===id',arg=new)

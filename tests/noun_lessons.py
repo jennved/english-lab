@@ -23,6 +23,7 @@ with sync_playwright() as pw:
             ("countability", "nounPractice"),
             ("zeroArticle", "articlePractice"),
             ("usedTo", "constructionPractice"),
+            ("wishIfOnly", "expressionPractice"),
             ("adjCompare", "adjectivePractice"),
             ("frequency", "adverbPractice"),
         ]:

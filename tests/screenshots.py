@@ -9,6 +9,8 @@ with sync_playwright() as pw:
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
         ('used-to', 'usedTo', 1440, 960, False),
+        ('wish', 'wishIfOnly', 1440, 960, False),
+        ('would-rather-mobile', 'wouldRather', 390, 844, True),
         ('get-done-mobile', 'getDone', 390, 844, True),
         ('adjective-comparison', 'adjCompare', 1440, 920, False),
         ('adverbs', 'adverbPairs', 1440, 920, False),
@@ -17,6 +19,7 @@ with sync_playwright() as pw:
         ('article-mobile', 'definiteArticle', 390, 844, True),
         ('noun-practice', 'nounPractice', 390, 844, False),
         ('reflexive', 'reflexive', 1440, 900, False),
+        ('do-does', 'order', 1440, 900, False),
         ('voice-mobile', 'voice', 390, 844, True),
         ('pronouns', 'personal', 1440, 900, False),
         ('pronouns-mobile', 'possessives', 390, 844, True),

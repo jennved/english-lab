@@ -4,6 +4,14 @@
 
 Начните с разбора предложения в каталоге грамматики. Нажмите She и замените на They. Сравните reads и read, затем ответьте на вопрос о дополнении.
 
+## Статьи с самопроверкой
+
+[Would rather](https://jennved.github.io/english-lab/#wouldRather) · [Had better](https://jennved.github.io/english-lab/#hadBetter) · [Be supposed to](https://jennved.github.io/english-lab/#supposedTo) · [Have to и must](https://jennved.github.io/english-lab/#haveTo) · [Make, let, allow](https://jennved.github.io/english-lab/#makeLet) · [So и such](https://jennved.github.io/english-lab/#soSuch) · [I wish и if only](https://jennved.github.io/english-lab/#wishIfOnly)
+
+Правило, примеры и пояснения можно прочитать по порядку. В конце каждого урока есть короткий вопрос. В [общей практике](https://jennved.github.io/english-lab/#expressionPractice) все семь конструкций встречаются в новых ситуациях.
+
+[Статья на компьютере](docs/screenshots/wish.png) · [Статья на телефоне](docs/screenshots/would-rather-mobile.png) · [Вопрос с do и does](docs/screenshots/do-does.png)
+
 ## Конструкции, прилагательные и наречия
 
 [Как различать used to, be used to и get used to](https://jennved.github.io/english-lab/#usedTo) · [Практика с used to и get](https://jennved.github.io/english-lab/#constructionPractice) · [Сравнение трёх учебных сайтов](docs/research/teaching.md)
@@ -48,7 +56,7 @@
 | --- | --- |
 | Цвета тем и оформление | styles/theme.css и styles/layout.css |
 | Базовые методички и общие функции | data/guides.js, data/guide-format.js |
-| Уроки по разделам | data/nouns.js, data/constructions.js, data/adjectives.js, data/adverbs.js |
+| Уроки по разделам | data/nouns.js, data/constructions.js, data/expressions.js, data/adjectives.js, data/adverbs.js |
 | Наборы заданий | data/drills.js |
 | Содержание 12 времён и формы глаголов | data/tenses.js |
 | Группы и адреса страниц | data/navigation.js |

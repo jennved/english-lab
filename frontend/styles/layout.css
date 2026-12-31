@@ -660,36 +660,71 @@ h3 {
   font-size: clamp(17px, 1.7cqw, 20px);
   max-width: 65ch;
 }
-.study {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7cqw;
-  margin: 48px 0 40px;
+/* One reading column keeps the self-check after the entire explanation. */
+article:has(.study) {
+  max-width: 740px;
 }
-.study section {
-  min-width: 0;
+article:has(.study) h1 {
+  font-size: clamp(29px, 4cqw, 40px);
+  margin-bottom: 20px;
+}
+.study {
+  margin: 36px 0;
+  line-height: 1.62;
+  letter-spacing: -.012em;
+}
+.study h2 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.2cqw, 23px);
+  letter-spacing: -.03em;
+}
+.study p {
+  margin: 10px 0;
+  color: var(--text);
+}
+.study .phrase {
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+  margin: 16px 0;
 }
 .study .line {
-  margin-top: 10px;
   border: 0;
+  padding: 0;
+  margin: 0;
 }
 .study .translation {
-  margin: 0;
+  margin: 3px 0 0;
   font-size: 15px;
+  color: var(--grey);
 }
 .study .question {
   font-size: 20px;
-  color: inherit;
-}
-.study p {
-  max-width: 52ch;
 }
 .study .options {
   border-bottom: 1px solid var(--line);
 }
-.study button {
+.study .options button {
   padding: 10px 8px;
 }
+.lessonRule, .readingPair:not(:last-child) {
+  margin-bottom: 32px;
+}
+.readingPair + .readingPair:not(:has(h2)) {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.lessonNote {
+  margin-top: 34px;
+}
+.lessonNote [lang=en] {font-size:19px}
+.lessonNote a {color:var(--accent);font-size:15px}
+.lessonNote a:hover {text-decoration:underline}
+.selfCheck {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.selfCheck [role=status] {color:var(--grey)}
 footer {
   display: flex;
   align-items: baseline;
@@ -702,16 +737,6 @@ footer {
 }
 footer a:hover {
   text-decoration: underline;
-}
-@container (max-width:800px) {
-  .study {
-    grid-template-columns: 1fr;
-    margin: 32px 0;
-    gap: 26px;
-  }
-  .study h2 {
-    margin-bottom: 12px;
-  }
 }
 .dictionary {
   max-width: 720px;
@@ -940,30 +965,9 @@ input:autofill {
 .order-words button[aria-pressed=true] {outline:2px solid var(--accent);color:var(--accent)}
 #reverse {margin-top:0}
 
-.readingPair, .lessonNote {
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-}
-.readingPair .line {margin:0;padding:0 0 4px}
-.readingPair p {margin:8px 0 0}
-.readingPair p + .line {margin-top:20px}
-.lessonNote {border-top:0; border-bottom:1px solid var(--line);padding:0 0 24px;margin-bottom:26px}
-.lessonNote [lang=en] {font-size:19px}
-.lessonNote a {color:var(--accent);font-size:15px}
-.lessonNote a:hover {text-decoration:underline}
-.study .translation {color:var(--grey)}
 .drill {max-width:650px;margin:40px 0}
 .drill h2 {margin:16px 0 22px}
 .drill .options {border-bottom:1px solid var(--line);margin-bottom:18px}
 .drill #result .link {margin:0;font-size:15px}
 .drill .cta[hidden] {display:none}
 .drill button:disabled {cursor:default;opacity:1}
-.readingPair h3 {
-  color:var(--grey);
-  font-size:16px;
-  line-height:1.4;
-  letter-spacing:-.02em;
-  margin:0 0 8px;
-}
-.readingPair .line + .translation {margin:0 0 10px}
-.readingPair .line {line-height:1.35}
