@@ -122,13 +122,13 @@ const guideRecords = [
   {
     "id": "articles",
     "title": "Артикли a и an",
-    "section": "Основы",
+    "section": "Артикли и количество",
     "order": 30,
     "card": {
       "question": "Как выбрать a или an?",
       "example": "an hour · a university"
     },
-    "intro": "Какой звук слышен в начале следующего слова?",
+    "intro": "A и an ставим перед исчисляемым существительным в единственном числе, когда говорим об одном из многих. Выберите слово и обратите внимание на первый звук.",
     "examples": [
       {
         "label": "book",
@@ -164,10 +164,10 @@ const guideRecords = [
       "answer": "an",
       "explanation": "В hour буква h не произносится, поэтому an."
     },
-    "next": "be",
-    "source": null,
+    "next": "definiteArticle",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked"
   },
   {
     "id": "timeprep",

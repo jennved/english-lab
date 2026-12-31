@@ -822,12 +822,12 @@ footer a:hover {
   color: var(--accent);
 }
 .catalog {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 6cqw;
+  columns: 2;
+  column-gap: 6cqw;
 }
-.catalog section:first-child {
-  grid-row: span 2;
+.catalog section {
+  break-inside: avoid;
+  padding-bottom: 24px;
 }
 .catalog h2 {
   margin-bottom: 10px;
@@ -857,7 +857,7 @@ footer a:hover {
 }
 @container (max-width:710px) {
   .catalog {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 }
 .loader {
@@ -982,6 +982,25 @@ input:autofill {
 .order-words button {background:var(--raised); padding:9px 12px; border-radius:8px}
 .order-words button[aria-pressed=true] {outline:2px solid var(--accent);color:var(--accent)}
 #reverse {margin-top:0}
+
+.readingPair, .lessonNote {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.readingPair .line {margin:0;padding:0 0 4px}
+.readingPair p {margin:8px 0 0}
+.readingPair p + .line {margin-top:20px}
+.lessonNote {border-top:0; border-bottom:1px solid var(--line);padding:0 0 24px;margin-bottom:26px}
+.lessonNote [lang=en] {font-size:19px}
+.lessonNote a {color:var(--accent);font-size:15px}
+.lessonNote a:hover {text-decoration:underline}
+.study .translation {color:var(--grey)}
+.drill {max-width:650px;margin:40px 0}
+.drill h2 {margin:16px 0 22px}
+.drill .options {border-bottom:1px solid var(--line);margin-bottom:18px}
+.drill #result .link {margin:0;font-size:15px}
+.drill .cta[hidden] {display:none}
+.drill button:disabled {cursor:default;opacity:1}
 
 </style>
   <style>
@@ -1408,13 +1427,13 @@ const guideRecords = [
   {
     "id": "articles",
     "title": "Артикли a и an",
-    "section": "Основы",
+    "section": "Артикли и количество",
     "order": 30,
     "card": {
       "question": "Как выбрать a или an?",
       "example": "an hour · a university"
     },
-    "intro": "Какой звук слышен в начале следующего слова?",
+    "intro": "A и an ставим перед исчисляемым существительным в единственном числе, когда говорим об одном из многих. Выберите слово и обратите внимание на первый звук.",
     "examples": [
       {
         "label": "book",
@@ -1450,10 +1469,10 @@ const guideRecords = [
       "answer": "an",
       "explanation": "В hour буква h не произносится, поэтому an."
     },
-    "next": "be",
-    "source": null,
+    "next": "definiteArticle",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked"
   },
   {
     "id": "timeprep",
@@ -1996,6 +2015,236 @@ const guideRecords = [
     "review": "rule-checked"
   }
 ];
+
+</script>
+    <script>
+// Пара примеров для сравнения. В режиме reading обе фразы видны сразу.
+function pairedExample(label, first, second) {
+  const sample = ([line, translation, explanation]) => ({line, translation, explanation});
+  return {label, ...sample(first), contrast: sample(second)};
+}
+
+const articleSource = "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the";
+guideRecords.push(
+  {
+    id: "nounNumber", title: "Множественное число", section: "Существительные", order: 10,
+    card: {question: "Когда добавлять -s, а когда меняется всё слово?", example: "a box · two boxes"},
+    intro: "Большинство существительных получают окончание -s. Выберите слово и измените количество. Обратите внимание, как is меняется на are.",
+    contexts: ["Один", "Два"],
+    examples: [
+      pairedExample("book",
+        ["<em>One book</em> <i>is</i> missing.", "Не хватает одной книги.", "После one ставим существительное в единственном числе. С ним согласуется is."],
+        ["<em>Two books</em> <i>are</i> missing.", "Не хватает двух книг.", "У большинства существительных добавляем -s. С books используем are."]),
+      pairedExample("box",
+        ["<em>One box</em> <i>is</i> missing.", "Не хватает одной коробки.", "Box оканчивается на -x. Сравните с формой после two."],
+        ["<em>Two boxes</em> <i>are</i> missing.", "Не хватает двух коробок.", "После -x добавляем -es. В boxes слышен дополнительный слог /ɪz/."]),
+      pairedExample("city",
+        ["<em>One city</em> <i>is</i> on the map.", "На карте отмечен один город.", "Перед последней буквой y стоит согласная t."],
+        ["<em>Two cities</em> <i>are</i> on the map.", "На карте отмечены два города.", "После согласной меняем -y на -ies. После гласной сохраняем y, как в day → days."]),
+      pairedExample("child",
+        ["<em>One child</em> <i>is</i> asleep.", "Один ребёнок спит.", "Child обозначает одного ребёнка."],
+        ["<em>Two children</em> <i>are</i> asleep.", "Двое детей спят.", "Children уже означает «дети». Дополнительное -s не требуется."])
+    ],
+    quiz: {prompt: "Two ___ are open.", choices: ["box", "boxes", "boxs"], answer: "boxes",
+      explanation: "Two требует множественного числа. После -x добавляем -es."},
+    next: "countability", source: "https://dictionary.cambridge.org/grammar/british-grammar/nouns-form",
+    status: "published", review: "rule-checked"
+  },
+  {
+    id: "countability", reading: true, title: "Исчисляемые и неисчисляемые", section: "Существительные", order: 20,
+    card: {question: "Почему можно заказать two coffees?", example: "some coffee · two coffees"},
+    intro: "Предметы можно считать по одному. Когда речь о веществе или продукте, для подсчёта часто нужна мера или упаковка. Сравните три примера.",
+    examples: [
+      pairedExample("coffee",
+        ["We ordered <em>some coffee</em>.", "Мы заказали кофе.", "Говорим о напитке без указания числа чашек."],
+        ["We ordered <em>two coffees</em>.", "Мы заказали две чашки кофе.", "В кафе a coffee означает одну порцию. Поэтому можно сказать two coffees."]),
+      pairedExample("bread",
+        ["We bought <em>some bread</em>.", "Мы купили хлеб.", "В значении продукта bread обычно неисчисляемое."],
+        ["We bought <em>two loaves</em> of bread.", "Мы купили две буханки хлеба.", "Считаем буханки. Во множественном числе loaf превращается в loaves."]),
+      pairedExample("water",
+        ["We brought <em>some water</em>.", "Мы принесли воду.", "Water обозначает вещество. Объём не уточняем."],
+        ["We brought <em>two bottles</em> of water.", "Мы принесли две бутылки воды.", "Число относится к bottles. Форма water остаётся прежней."])
+    ],
+    quiz: {prompt: "I need two ___ of bread for a sandwich.", choices: ["slice", "slices"], answer: "slices",
+      explanation: "Считаем ломтики. После two нужна форма slices, а bread остаётся без окончания."},
+    next: "nounOwner", source: "https://dictionary.cambridge.org/grammar/british-grammar/nouns-countable-and-uncountable",
+    status: "published", review: "rule-checked"
+  },
+  {
+    id: "nounOwner", reading: true, title: "Притяжательная форма ’s и ’", section: "Существительные", order: 30,
+    card: {question: "Как показать, кому принадлежит вещь?", example: "the girl’s room · the girls’ room"},
+    intro: "Комната одна, а владельцев может быть несколько. Апостроф ставим у слова, которое называет владельца.",
+    examples: [
+      pairedExample("girl",
+        ["This is the <em>girl’s</em> room.", "Это комната девочки.", "К girl в единственном числе добавляем ’s."],
+        ["This is the <em>girls’</em> room.", "Это комната девочек.", "Множественное число girls уже оканчивается на -s. После него добавляем только апостроф."]),
+      pairedExample("child",
+        ["This is the <em>child’s</em> room.", "Это комната ребёнка.", "Один владелец. К child добавляем ’s."],
+        ["This is the <em>children’s</em> room.", "Это комната детей.", "Во множественном числе children нет конечного -s, поэтому добавляем ’s."])
+    ],
+    quiz: {prompt: "У двух братьев одна комната. This is the ___ room.", choices: ["brother’s", "brothers’"], answer: "brothers’",
+      explanation: "Сначала образуем множественное число brothers, затем ставим апостроф после s."},
+    next: "articles", source: "https://dictionary.cambridge.org/grammar/british-grammar/possessive-s",
+    status: "published", review: "rule-checked"
+  },
+  {
+    id: "definiteArticle", title: "Когда нужен the", section: "Артикли и количество", order: 40,
+    card: {question: "Любой предмет или тот самый?", example: "a key · the key"},
+    intro: "Скажите одну и ту же просьбу в двух ситуациях. Если собеседник понимает, какой именно предмет нужен, используйте the.",
+    contexts: ["Любой", "Тот самый"],
+    examples: [
+      pairedExample("pen",
+        ["Can I borrow <i>a</i> pen?", "Можно взять ручку?", "Вам нужно записать номер. Подойдёт любая ручка."],
+        ["Can I borrow <i>the</i> pen?", "Можно взять ту самую ручку?", "Вы оба смотрите на одну ручку на столе. Она уже понятна из ситуации, даже если вы о ней ещё не говорили."]),
+      pairedExample("key",
+        ["Can you bring me <i>a</i> key?", "Можешь принести мне один из ключей?", "Есть несколько одинаковых ключей. Подойдёт любой."],
+        ["Can you bring me <i>the</i> key?", "Можешь принести мне тот ключ?", "Вы только что обсудили ключ от гаража, и собеседник знает, о каком ключе речь."]),
+      pairedExample("umbrella",
+        ["Can you bring me <i>an</i> umbrella?", "Можешь принести мне какой-нибудь зонт?", "Подойдёт любой зонт. Перед гласным звуком в umbrella выбираем an."],
+        ["Can you bring me <i>the</i> umbrella?", "Можешь принести мне тот зонт?", "Вы оба знаете, какой зонт имеется в виду. Начальный звук здесь уже не влияет на выбор артикля."])
+    ],
+    quiz: {prompt: "I saw a cat. ___ cat was asleep.", choices: ["A", "The"], answer: "The",
+      explanation: "Во второй фразе речь о том же коте. Собеседник уже может его определить."},
+    next: "zeroArticle", source: articleSource, status: "published", review: "rule-checked"
+  },
+  {
+    id: "zeroArticle", reading: true, title: "Нулевой артикль", section: "Артикли и количество", order: 50,
+    card: {question: "Когда можно обойтись без артикля?", example: "I like music. · I like the music."},
+    intro: "Когда говорим о чём-то в целом, перед неисчисляемым существительным или существительным во множественном числе артикль обычно не нужен.",
+    examples: [
+      pairedExample("music",
+        ["I like <em>music</em>.", "Я люблю музыку.", "Music здесь неисчисляемое. Вы рассказываете об интересах."],
+        ["I like <i>the</i> <em>music</em>.", "Мне нравится эта музыка.", "Вы в кафе. Вы говорите о музыке, которая играет сейчас."]),
+      pairedExample("dogs",
+        ["I like <em>dogs</em>.", "Я люблю собак.", "Речь о собаках в целом. Используем множественное число без артикля."],
+        ["I like <i>the</i> <em>dogs</em>.", "Мне нравятся эти собаки.", "Вы обсуждаете собак, которых только что увидели в приюте."]),
+      pairedExample("coffee",
+        ["I like <em>coffee</em>.", "Я люблю кофе.", "Вы говорите о своих вкусах. Вид или порция кофе не важны."],
+        ["I like <i>the</i> <em>coffee</em>.", "Мне нравится этот кофе.", "Вы пробуете кофе, который вам только что подали."])
+    ],
+    quiz: {prompt: "Речь обо всех слонах. I know that ___ elephants need water.", choices: ["the", "Без артикля", "an"], answer: "Без артикля",
+      explanation: "Множественное число elephants обозначает здесь весь вид."},
+    next: "quantity", source: articleSource, status: "published", review: "rule-checked"
+  },
+  {
+    id: "quantity", reading: true, title: "Much, many и a lot of", section: "Артикли и количество", order: 60,
+    card: {question: "Как спросить «сколько»?", example: "How much water? · How many bottles?"},
+    intro: "В вопросах о количестве перед неисчисляемым словом ставим how much, перед исчисляемым во множественном числе — how many. A lot of подходит для обоих вариантов.",
+    examples: [
+      pairedExample("water",
+        ["How <i>much</i> water do we need?", "Сколько воды нам нужно?", "Спрашиваем об объёме воды. С неисчисляемым water используем much."],
+        ["We need <i>a lot of</i> water.", "Нам нужно много воды.", "В обычной разговорной речи в таком утверждении естественно звучит a lot of."]),
+      pairedExample("bottles",
+        ["How <i>many</i> bottles do we need?", "Сколько бутылок нам нужно?", "Бутылки можно пересчитать. После many нужно множественное число."],
+        ["We need <i>a lot of</i> bottles.", "Нам нужно много бутылок.", "A lot of подходит и для исчисляемых слов во множественном числе."])
+    ],
+    quiz: {prompt: "How ___ time do we have?", choices: ["many", "much"], answer: "much",
+      explanation: "Здесь time означает продолжительность. Для вопроса «сколько времени» нужно how much time."},
+    next: "someAny", source: "https://dictionary.cambridge.org/grammar/british-grammar/much-many-a-lot-of-lots-of-quantifiers",
+    status: "published", review: "rule-checked"
+  },
+  {
+    id: "someAny", reading: true, title: "Some и any", section: "Артикли и количество", order: 70,
+    card: {question: "Почему в вопросе иногда встречается some?", example: "Is there any tea? · Would you like some tea?"},
+    intro: "В утверждениях чаще встречается some, в отрицаниях и нейтральных вопросах — any. Сравните цель двух вопросов про чай.",
+    examples: [
+      {label:"Есть", line:"We have <i>some</i> tea.", translation:"У нас есть немного чая.", explanation:"Сообщаем, что чай есть. Точное количество не важно."},
+      {label:"Нет", line:"We don’t have <i>any</i> tea.", translation:"У нас совсем нет чая.", explanation:"Отрицание don’t вместе с any означает, что чая не осталось."},
+      {label:"Уточнить", line:"Is there <i>any</i> tea?", translation:"Чай есть?", explanation:"Вы не знаете, есть ли чай. Это нейтральный вопрос."},
+      {label:"Предложить", line:"Would you like <i>some</i> tea?", translation:"Хотите чаю?", explanation:"Вы предлагаете чай. В таких вопросах часто используют some."}
+    ],
+    quiz: {prompt: "There isn’t ___ milk left at all.", choices: ["some", "any"], answer: "any",
+      explanation: "В этом отрицании isn’t any означает, что молока совсем не осталось."},
+    next: "there", source: "https://dictionary.cambridge.org/grammar/british-grammar/some-and-any",
+    status: "published", review: "rule-checked"
+  }
+);
+
+// Дополнительные пояснения остаются видимыми независимо от выбора ученика.
+const guideNotes = {
+  nounNumber: [
+    "Почему news is, а не news are?",
+    "Буква s на конце ещё не означает множественное число. В английском news согласуется с глаголом в единственном числе.",
+    "The news is good.", "Новости хорошие.",
+    "https://dictionary.cambridge.org/grammar/british-grammar/nouns-singular-and-plural"
+  ],
+  countability: [
+    "Как сказать «один совет»?",
+    "В русском можно посчитать советы, а английское advice обычно неисчисляемое. Для одного совета используйте a piece of advice, для нескольких — a few pieces of advice.",
+    "Can I give you a piece of advice?", "Можно дать тебе совет?"
+  ],
+  nounOwner: [
+    "Почему на слух трудно отличить girl’s от girls’?",
+    "Эти формы звучат одинаково. В разговоре число владельцев понятно из ситуации, а на письме его показывает положение апострофа.",
+    "The two girls share a room. This is the girls’ room.", "Две девочки живут в одной комнате. Это их комната."
+  ],
+  articles: [
+    "А если перед существительным есть прилагательное?",
+    "Ориентируйтесь на звук сразу после артикля. Перед bike звучит согласный /b/, а перед old — гласный. Поэтому a bike превращается в an old bike.",
+    "I found an old bike.", "Я нашёл старый велосипед."
+  ],
+  definiteArticle: [
+    "Всегда ли при первом упоминании нужно a или an?",
+    "Если вы находитесь в комнате с одной дверью, собеседник сразу поймёт, какую дверь вы имеете в виду. Обсуждать её заранее не нужно.",
+    "Could you close the door?", "Можешь закрыть дверь?"
+  ],
+  zeroArticle: [
+    "А если предмет один?",
+    "В обычном предложении исчисляемому существительному в единственном числе нужно определяющее слово. Сравните a dog, the dog и my dog. Перед my дополнительный артикль не нужен.",
+    "I like dogs. I have a dog.", "Я люблю собак. У меня есть собака."
+  ],
+  quantity: [
+    "Почему how much, если книг несколько?",
+    "В вопросе о цене how much относится к сумме денег. Число предметов не меняет это выражение.",
+    "How much are these books?", "Сколько стоят эти книги?"
+  ],
+  someAny: [
+    "Может ли any стоять в утверждении?",
+    "Да, если any значит «любой». Говорящий разрешает выбрать один из вариантов без ограничений.",
+    "You can take any seat.", "Можете занять любое место.",
+    "https://dictionary.cambridge.org/grammar/british-grammar/any"
+  ]
+};
+
+</script>
+    <script>
+// Для самостоятельной практики используются другие фразы, чем в методичках.
+const drills = {
+  nounPractice: {
+    title: "Практика с существительными", section: "Существительные",
+    tasks: [
+      {lesson:"nounNumber", prompt:"There are two ___ near the station.", choices:["cafés", "café", "café’s"], answer:"cafés",
+        explanation:"После two ставим существительное во множественном числе. Здесь достаточно добавить -s."},
+      {lesson:"nounNumber", prompt:"Three ___ are playing outside.", choices:["childs", "child", "children"], answer:"children",
+        explanation:"У child особая форма множественного числа — children."},
+      {lesson:"countability", prompt:"Could I have two ___ of water?", choices:["glass", "glasses"], answer:"glasses",
+        explanation:"Считаем стаканы. К glass добавляем -es, а слово water остаётся в единственном числе."},
+      {lesson:"countability", prompt:"She gave me a useful ___ of advice.", choices:["piece", "pieces"], answer:"piece",
+        explanation:"Advice не считаем поштучно. Здесь имеется в виду один совет, поэтому a useful piece of advice."},
+      {lesson:"nounOwner", context:"У двух сестёр один велосипед.", prompt:"This is my ___ bike.", choices:["sister’s", "sisters’"], answer:"sisters’",
+        explanation:"Сестёр две. У формы sisters уже есть -s, апостроф ставим после неё."},
+      {lesson:"nounOwner", context:"Игрушки принадлежат детям.", prompt:"These are the ___ toys.", choices:["childrens’", "children’s", "child’s"], answer:"children’s",
+        explanation:"Множественное число children не оканчивается на -s. Для принадлежности добавляем ’s."}
+    ]
+  },
+  articlePractice: {
+    title: "Практика с артиклями и количеством", section: "Артикли и количество",
+    tasks: [
+      {lesson:"articles", prompt:"We saw ___ old bridge.", choices:["a","an"], answer:"an",
+        explanation:"Первый звук в old гласный. Именно это слово стоит сразу после артикля."},
+      {lesson:"articles", prompt:"Sam wears ___ uniform at school.", choices:["an","a"], answer:"a",
+        explanation:"Uniform начинается с согласного звука /j/, как первое слово в you and me."},
+      {lesson:"definiteArticle", prompt:"We rented a boat. ___ boat was blue.", choices:["A","The"], answer:"The",
+        explanation:"Речь идёт именно о той лодке, которую мы взяли напрокат."},
+      {lesson:"zeroArticle", context:"Речь о музыке вообще.", prompt:"My sister loves ___ music.", choices:["a","the","Без артикля"], answer:"Без артикля",
+        explanation:"Music — неисчисляемое слово. Не выделяем конкретную музыку, поэтому артикль пропускаем."},
+      {lesson:"quantity", prompt:"How ___ bags do you have?", choices:["many","much"], answer:"many",
+        explanation:"Вопрос о числе сумок. Перед исчисляемым bags выбираем many."},
+      {lesson:"someAny", prompt:"We don’t have ___ tickets left at all.", choices:["some","any"], answer:"any",
+        explanation:"В этом отрицании don’t have any tickets означает, что билетов совсем не осталось."}
+    ]
+  }
+};
 
 </script>
     <script>
@@ -2745,38 +2994,69 @@ page.addEventListener("click", (e) => {
 
 </script>
     <script>
-function lesson(n = 0) {
-  const {intro, examples, next, source, quiz} = lessons[route];
+function sampleText({line, translation, explanation}) {
+  return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
+}
 
-  const {prompt,choices} = quiz;
+function readingExamples(examples) {
+  return examples.map(example =>
+    `<div class="readingPair">${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+  ).join("");
+}
+
+function lessonNote(note) {
+  if (!note) return "";
+  const [title, text, en, ru, reference] = note;
+  return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
+    <div lang="en">${en}</div><p class="translation">${ru}</p>
+    ${reference ? `<a href="${reference}" target="_blank" rel="noopener noreferrer">Подробнее в Cambridge Grammar</a>` : ""}</div>`;
+}
+
+function lesson(n = 0) {
+  const {intro, examples, next, source, quiz, reading, contexts, section} = lessons[route];
+  const drillId = Object.keys(drills).find(id => drills[id].section === section);
+  const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
+    ${contexts ? options(contexts, 0, "selectContext") : ""}
+    <div aria-live="polite" id="sample"></div>`;
+
   page.innerHTML = `<p class="lead">${intro}</p>
- <div class="study"><section><h2>Попробуйте сами</h2>
- ${options(
-   examples.map(example => example.label),
-   n,
-   "selectVariant",
- )}
- <div aria-live="polite" id="sample"></div></section>
- <section><h2>Проверьте себя</h2><p class="question">${prompt}</p>
- ${options(choices, -1, "grade")}<p role="status" id="feedback">Выберите подходящий вариант.</p></section></div>
- <footer><a class="link" href="#${next}">${titles[next]} →</a>
- ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
-  selectVariant(n);
+    <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
+      ${reading ? readingExamples(examples) : interactive()}
+    </section>
+    <section>${lessonNote(guideNotes[route])}
+      <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
+      ${options(quiz.choices, -1, "grade")}
+      <p role="status" id="feedback">Выберите подходящий вариант.</p>
+      ${drillId ? `<a class="link" href="#${drillId}">Практика · ${drills[drillId].tasks.length} заданий →</a>` : ""}
+    </section></div>
+    <footer><a class="link" href="#${next}">${titles[next]} →</a>
+    ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+  if (!reading) selectVariant(n);
 }
 function selectVariant(n) {
-  const {line, explanation: reason, translation} = lessons[route].examples[n];
-  page
-    .querySelectorAll(".study section:first-child button")
-    .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $("#sample").innerHTML =
-    `<div class="line">${line}</div><p class="translation">${translation}</p><p>${reason}</p>`;
+  const buttons = page.querySelectorAll(".study section:first-child .options:first-of-type button");
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === n));
+  const sample = $("#sample");
+  sample.dataset.example = n;
+  const example = lessons[route].examples[n];
+  sample.innerHTML = sampleText(sample.dataset.context === "1" ? example.contrast : example);
+}
+function selectContext(index) {
+  page.querySelectorAll(".study section:first-child .options + .options button")
+    .forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+  $("#sample").dataset.context = index;
+  selectVariant(Number($("#sample").dataset.example));
+}
+
+function completePrompt(prompt, choice) {
+  return prompt.replace("___", choice === "Без артикля" ? "" : choice).replace(/ +/g, " ");
 }
 function grade(n) {
   const {prompt, choices, answer, explanation: reason} = lessons[route].quiz;
   page
     .querySelectorAll(".study section:last-child button")
     .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
-  $(".question").textContent = prompt.replace("___", choices[n]);
+  $(".question").textContent = completePrompt(prompt, choices[n]);
   $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
 }
 function partsLesson() {
@@ -2994,6 +3274,58 @@ function check() {
           : answer[1] !== 1
             ? "После Does поставь местоимение she."
             : "Сначала действие work, затем место here.";
+}
+
+// Результат относится только к текущему прохождению.
+function startDrill(drill, tasks = drill.tasks) {
+  let index = 0;
+  const missed = [];
+  function showTask() {
+    const task = tasks[index];
+    page.innerHTML = `<section class="drill">
+      <p class="m">Задание ${index + 1} из ${tasks.length}</p>
+      ${task.context ? `<p>${task.context}</p>` : ""}
+      <h2 lang="en" tabindex="-1">${task.prompt}</h2>
+      <div class="options">${task.choices.map(choice => `<button>${choice}</button>`).join("")}</div>
+      <div role="status" id="result"></div>
+      <button class="cta" hidden>${index + 1 === tasks.length ? "Итог" : "Дальше →"}</button>
+    </section>`;
+    const heading = $(".drill h2");
+    if (index) heading.focus();
+    const buttons = page.querySelectorAll(".drill .options button");
+    const next = $(".drill .cta");
+    buttons.forEach(button => {
+      button.onclick = () => {
+        const correct = button.textContent === task.answer;
+        if (!correct) missed.push(task);
+        buttons.forEach(option => {
+          option.disabled = true;
+          option.setAttribute("aria-pressed", option === button);
+        });
+        heading.textContent = completePrompt(task.prompt, task.answer);
+        $("#result").innerHTML = `<p>${correct ? "Верно." : "Правильный вариант — " + task.answer + "."} ${task.explanation}</p>
+          <a class="link" href="#${task.lesson}" target="_blank" rel="noopener">Открыть правило в новой вкладке ↗</a>`;
+        next.hidden = false;
+        next.focus({preventScroll:true});
+      };
+    });
+    next.onclick = () => ++index < tasks.length ? showTask() : finish();
+  }
+  function finish() {
+    const review = [...new Set(missed.map(t => t.lesson))];
+    page.innerHTML = `<section class="drill">
+      <h2 tabindex="-1">Верно ${tasks.length - missed.length} из ${tasks.length}</h2>
+      ${review.length ? "<p>Темы для повторения</p>" +
+        review.map(id => row(id, titles[id], "К правилу")).join("") +
+        '<button class="cta" id="retry">Повторить ошибки</button>' : "<p>Все ответы верны.</p>"}
+      <button class="cta" id="restart">Пройти заново</button>
+      <a class="link" href="#topics">Каталог грамматики →</a>
+    </section>`;
+    $(".drill h2").focus();
+    if (missed.length) $("#retry").onclick = () => startDrill(drill, missed);
+    $("#restart").onclick = () => startDrill(drill);
+  }
+  showTask();
 }
 
 </script>
@@ -3217,6 +3549,7 @@ for (const guide of publishedGuides) {
 for (const id of keys) titles[id] = entries[id].base;
 titles.parts = "Части речи и члены предложения";
 titles.basicOrder = "Базовый порядок слов";
+for (const [id, drill] of Object.entries(drills)) titles[id] = drill.title;
 const groups = [
   ["Главная", "M2 6l10-4 10 4-10 4zM2 12l10 4 10-4M2 18l10 4 10-4", { Платформа: ["home"] }],
   [
@@ -3225,6 +3558,8 @@ const groups = [
     {
       Обзор: ["topics"],
       Основы: ["parts", "basicOrder", ...guidesIn("Основы")],
+      Существительные: guidesIn("Существительные"),
+      "Артикли и количество": guidesIn("Артикли и количество"),
       Местоимения: guidesIn("Местоимения"),
       Предложение: ["order", ...guidesIn("Предложение"), "voice"],
       Времена: ["tenses", ...Object.values(timesMenu).flat()],
@@ -3235,7 +3570,7 @@ const groups = [
     "M5 20V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6M9 10h4",
     { "Поиск по слову": ["words", ...keys] },
   ],
-  ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"] }],
+  ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"], "По темам": Object.keys(drills) }],
   ["Избранное", bookmark, { "Мои материалы": ["saved"] }],
 ];
 
@@ -3352,7 +3687,11 @@ function renderTree() {
                       label,
                       titles[id],
                       ...(grammarCards[id] || []),
-                      ...(lessons[id]?.examples.flatMap(example => Object.values(example)) || []).map((x) => x.replace(/<[^>]+>/g, "")),
+                      lessons[id]?.intro || "",
+                      ...(guideNotes[id] || []).slice(0, 4),
+                      ...(lessons[id]?.examples || []).flatMap(({contrast, ...example}) =>
+                        [...Object.values(example), ...Object.values(contrast || {})]
+                          .map(text => text.replace(/<[^>]+>/g, ""))),
                       ...(words[id] || topics[id] || []),
                     ]
                       .join(" ")
@@ -3481,6 +3820,7 @@ function openPage() {
   } else if (group === dictionaryGroup) dictionary(route === "words" ? null : route);
   else if (route === "parts") partsLesson();
   else if (route === "basicOrder") basicOrderLesson();
+  else if (drills[route]) startDrill(drills[route]);
   else if (lessons[route]) lesson();
   else if (route === "saved")
     page.innerHTML =
