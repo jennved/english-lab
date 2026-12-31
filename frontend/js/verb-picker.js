@@ -43,7 +43,7 @@ function closeVerbs(field) {
 function chooseVerb(key) {
   w = key;
   verbs[w] = entries[w].forms;
-  route === "tenses" ? tenseOverview() : draw();
+  route === "tenses" ? tenseOverview() : updateTenseExamples();
 }
 
 page.addEventListener("focusin", ({target}) => {
@@ -89,10 +89,10 @@ page.addEventListener("keydown", e => {
   }
 });
 
-function verbTail(aspect) {
-  if (w === "work") return "";
+function verbTail(aspect, word = w) {
+  if (word === "work") return "";
   if (aspect === 3 && w === "say") return "the same line over and over";
-  return verbPhrases[w]?.split("|")[0] ?? entries[w].tail;
+  return verbPhrases[word]?.split("|")[0] ?? entries[word].tail;
 }
 function translateVerb(aspect, period, subject) {
   if (!verbPhrases[w]) return w + " — " + entries[w].ru;

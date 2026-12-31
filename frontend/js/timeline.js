@@ -29,29 +29,29 @@ function timeFigure(aspect, period) {
       ${shape}
       <text x="4" y="51">прошлое</text><text x="150" y="51" text-anchor="middle">сейчас</text><text x="296" y="51" text-anchor="end">будущее</text>
     </svg>
-    <figcaption>${w==="work" ? timeScenes[aspect][period] : timeTranslation(aspect,period,p)}</figcaption>
-  ${route === "tenses" ? "" : `<div class="sceneExample">${timeExample(aspect,period)}</div>`}</figure>`;
+    <figcaption>${timeScenes[aspect][period]}</figcaption>
+  ${route === "tenses" ? "" : `<div class="sceneExample">${timeExample(aspect,period,"work","he")}</div>`}</figure>`;
 }
 
-function exampleEnding(aspect, period) {
+function exampleEnding(aspect, period, verbKey = w) {
   if (aspect === 2) {
-    if (w === "work") return ["through the list by noon yesterday","through the whole list","through the list by Friday"][period];
-    return [verbTail(aspect), ["by noon yesterday","","by Friday"][period]].filter(Boolean).join(" ");
+    if (verbKey === "work") return ["through the list by noon yesterday","through the whole list","through the list by Friday"][period];
+    return [verbTail(aspect,verbKey), ["by noon yesterday","","by Friday"][period]].filter(Boolean).join(" ");
   }
   const marker = aspect === 3
     ? ["for two hours by noon yesterday","for two hours","for two hours by noon tomorrow"][period]
     : D[aspect][period][2];
-  return [verbTail(aspect), marker].filter(Boolean).join(" ");
+  return [verbTail(aspect,verbKey), marker].filter(Boolean).join(" ");
 }
 
-function timeExample(aspect, period) {
-  const [third,past,part,ing] = entries[w].forms;
+function timeExample(aspect, period, word = w, subject = p) {
+  const [third,past,part,ing] = entries[word].forms;
   const simple = aspect===0 && period!==2;
-  const helper = simple ? "" : aux(p,aspect,period);
-  const verb = simple ? (period===0 ? past : ["he","she","it"].includes(p) ? third : w)
-    : [w,ing,part,ing][aspect];
-  return [cap(p),helper && `<span class="helper">${helper}</span>`,
-    `<span class="action">${verb}</span>`,exampleEnding(aspect,period)].filter(Boolean).join(" ")+".";
+  const helper = simple ? "" : aux(subject,aspect,period);
+  const verb = simple ? (period===0 ? past : ["he","she","it"].includes(subject) ? third : word)
+    : [word,ing,part,ing][aspect];
+  return [cap(subject),helper && `<span class="helper">${helper}</span>`,
+    `<span class="action">${verb}</span>`,exampleEnding(aspect,period,word)].filter(Boolean).join(" ")+".";
 }
 
 function timeTranslation(aspect, period, subject) {

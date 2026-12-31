@@ -32,10 +32,15 @@ with sync_playwright() as pw:
                 route=f'tense{period}{aspect}'
                 p.evaluate('id => location.hash=id',route)
                 p.wait_for_function('id => current===id',arg=route)
+                rules = p.locator('.scheme').element_handle()
+                original = rules.inner_html()
+                assert p.locator('section:has-text("Попробуйте сами") #verbInput').count()==1
+                p.click('[data-p="she"]')
                 p.click('[data-w="write"]')
-                assert p.locator('.scheme .eg .v').all_text_contents()==p.locator('.box .ex .v').evaluate_all('els=>[els[0],els[2],els[1]].map(x=>x.textContent)')
-                assert 'письмо' in p.inner_text('.scheme')
+                assert "a letter" in p.inner_text('.box .ex')
+                assert "письмо" in p.inner_text('.box small')
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 p.click('[data-w="work"]')
-                assert 'письмо' not in p.inner_text('.scheme')
+                assert "a letter" not in p.inner_text('.box .ex')
+                assert rules.evaluate('el => el.isConnected') and rules.inner_html()==original
         p.close()
