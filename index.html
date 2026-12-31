@@ -3,9 +3,1072 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
     English Lab
   </title>
-  <link rel="stylesheet" href="styles/theme.css" />
-  <link rel="stylesheet" href="styles/layout.css" />
-  <link rel="stylesheet" href="styles/timeline.css" />
+  <style>
+body {
+  --text: #f1f1f3;
+  --panel: #080808;
+  --raised: #222226;
+  --aux: #a5b4fc;
+  --verb: #7dd3fc;
+  --negative: #fda4af;
+  margin: 0;
+  background: #0a0a0a;
+  color: var(--text);
+  font:
+    17px/1.46 Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+  --side: 307px;
+  --line: #262626;
+  --grey: #b2b2ba;
+  --accent: #b4a4ff;
+  color-scheme: dark;
+}
+.light {
+  --text: #202126;
+  --panel: #fff;
+  --raised: #ebebf1;
+  --aux: #5148b3;
+  --verb: #006998;
+  --negative: #b62648;
+  background: #fafafa;
+  color: var(--text);
+  --line: #dcdde1;
+  --grey: #535460;
+  --accent: #6246b3;
+  color-scheme: light;
+}
+
+</style>
+  <style>
+* {
+  box-sizing: border-box;
+  scrollbar-color: #444 #101010;
+}
+::-webkit-scrollbar {
+  width: 13px;
+}
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 8px;
+}
+button,
+input,
+a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0;
+}
+button:hover,
+a:hover {
+  color: var(--text);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--accent);
+}
+aside,
+nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  z-index: 4;
+}
+nav {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 6px;
+  overflow: auto;
+  z-index: 5;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+nav a,
+nav button,
+#collapse {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 38px;
+  border-radius: 9px;
+  color: var(--grey);
+}
+nav a:first-child {
+  margin-bottom: 13px;
+  color: var(--text);
+}
+nav a:first-child svg {
+  width: 25px;
+  height: 25px;
+}
+nav button {
+  margin-top: auto;
+}
+nav .on,
+nav a:hover,
+nav button:hover,
+#collapse:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+aside {
+  left: 60px;
+  width: 247px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+label {
+  position: relative;
+  margin: 12px 0 5px;
+}
+label svg {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+}
+input {
+  border: 1px solid #303030;
+  border-radius: 8px;
+  width: 100%;
+  padding: 9px 8px 9px 33px;
+  font-size: 14px;
+  cursor: text;
+}
+#tree {
+  overflow: auto;
+  flex: 1;
+  padding: 0 3px 24px;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  margin: 23px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--grey);
+  letter-spacing: 0;
+}
+summary:after {
+  content: "";
+  float: right;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: rotate(-45deg);
+  margin: 4px 8px;
+}
+details[open] summary:after {
+  transform: rotate(45deg);
+}
+#tree a {
+  display: block;
+  padding: 6px 10px;
+  border-left: 1px solid #292929;
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.35;
+}
+#tree a:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+#tree a.active {
+  color: var(--accent);
+  border-left: 2px solid #9f87ff;
+  padding-left: 9px;
+}
+.closed aside {
+  display: none;
+}
+.closed {
+  --side: 60px;
+}
+main {
+  margin-left: var(--side);
+  padding: clamp(36px, 6vh, 76px) 5vw 100px;
+  container-type: inline-size;
+}
+article {
+  max-width: 1200px;
+  margin: auto;
+}
+h1,
+#page > .lessonTitle {
+  font-weight: 400;
+  font-size: clamp(32px, 4.3cqw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0 0 28px;
+  color: var(--text);
+}
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  font-size: clamp(21px, 2.1cqw, 25px);
+  margin: 0 0 20px;
+}
+.use {
+  font-size: clamp(17px, 1.7cqw, 20px);
+  margin: 0 0 25px;
+}
+mark {
+  background: none;
+  color: inherit;
+}
+.m,
+small,
+.eg .ruExample,
+th,
+section p,
+dialog p {
+  color: var(--grey);
+  font-weight: 400;
+}
+.m .tip {
+  display: inline-block;
+  border: 1px solid #464653;
+  padding: 1px 8px;
+  font-size: 14px;
+  border-radius: 24px;
+  color: var(--text);
+  margin: 3px 0;
+}
+.tip {
+  cursor: help;
+  text-decoration: underline dotted #555 1px;
+  text-underline-offset: 4px;
+}
+.m .tip {
+  text-decoration: none;
+}
+#hint {
+  position: fixed;
+  z-index: 8;
+  background: var(--raised);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: min(280px, 90vw);
+  pointer-events: none;
+}
+.scheme {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+.scheme > div {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.scheme p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  font-size: clamp(21px, 2.6cqw, 31px);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.04em;
+  flex: 1;
+  min-height: 2.45em;
+  margin: 15px 0;
+}
+.stack span,
+.eg .ruExample {
+  display: block;
+}
+.eg {
+  font-size: clamp(17px, 1.8cqw, 22px);
+}
+.eg .ruExample {
+  font-size: 0.8em;
+}
+.a,
+i {
+  color: var(--aux);
+  font-style: normal;
+}
+.v,
+em {
+  color: var(--verb);
+  font-style: normal;
+}
+.n,
+strong {
+  color: var(--negative);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7cqw;
+  margin-top: 8cqw;
+}
+.card {
+  min-width: 0;
+}
+td:first-child {
+  min-width: 90px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: clamp(15px, 1.5cqw, 18px);
+}
+td,
+th {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td:first-child,
+.s {
+  font-weight: 600;
+}
+.scroll {
+  overflow: auto;
+}
+.row,
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.row button,
+.options button {
+  color: var(--grey);
+  padding: 8px 10px;
+  border-bottom: 1px solid transparent;
+  font-size: 16px;
+}
+.row button:hover,
+.options button:hover,
+.row button[aria-pressed="true"],
+.options button[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.box,
+.line,
+article > section + section {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.box p {
+  margin: 5px 0;
+  font-size: 15px;
+}
+.box .ex {
+  color: var(--text);
+  font-size: 21px;
+}
+.line {
+  font-size: clamp(20px, 2cqw, 23px);
+  margin-top: 26px;
+}
+.line button {
+  text-decoration: underline dotted #555;
+}
+a.row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+a.row:hover,
+.link {
+  color: var(--accent);
+}
+.link,
+.cta {
+  display: inline-block;
+  margin: 20px 12px 0 0;
+}
+dialog {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #333;
+  border-radius: 14px;
+  width: min(420px, 90vw);
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #000a;
+}
+.cta,
+dialog button,
+#answer button,
+#answer + .options button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+}
+#answer {
+  padding: 14px 0;
+  min-height: 85px;
+  border-bottom: 1px solid #333;
+  margin-bottom: 18px;
+}
+@container (max-width:940px) {
+  .cols {
+    grid-template-columns: 100%;
+  }
+}
+@container (max-width:760px) {
+  .scheme {
+    grid-template-columns: 1fr;
+  }
+  .scheme p {
+    font-size: 27px;
+  }
+  .cols {
+    margin-top: 48px;
+    gap: 44px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --side: 50px;
+  }
+  nav {
+    width: 50px;
+  }
+  aside {
+    left: 50px;
+    width: min(280px, 100vw - 50px);
+    box-shadow: 30vw 0 0 30vw #0009;
+  }
+  main {
+    padding: 30px 16px 80px;
+  }
+  .closed {
+    --side: 50px;
+  }
+  td,
+  th {
+    padding: 10px 5px;
+  }
+  h1,
+  #page > .lessonTitle {
+    font-size: 30px;
+  }
+  .row button {
+    padding: 10px 6px;
+  }
+  .scheme {
+    gap: 10px;
+  }
+}
+#theme {
+  margin: 0 0 9px;
+  position: relative;
+}
+#theme:after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  width: 25px;
+  border-bottom: 1px solid var(--line);
+}
+#save {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--grey);
+  padding: 6px;
+}
+article {
+  position: relative;
+}
+#save[aria-pressed="true"] {
+  color: var(--accent);
+}
+h1,
+#page > .lessonTitle {
+  padding-right: 42px;
+}
+nav {
+  gap: 5px;
+}
+nav a:first-child {
+  margin-bottom: 0;
+}
+#tree a {
+  overflow-wrap: anywhere;
+}
+.light * {
+  scrollbar-color: var(--grey) #eee;
+}
+.light #tree a.active {
+  color: var(--accent);
+}
+.light #save[aria-pressed="true"],
+.light a.link:hover {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .light aside {
+    box-shadow: 30vw 0 0 30vw #0003;
+  }
+  input {
+    font-size: 16px;
+  }
+}
+.nested {
+  margin-left: 5px;
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+}
+.nested summary {
+  margin: 11px 0 6px;
+  text-transform: none;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 3px 0;
+}
+#tree .nested > a {
+  padding-left: 0;
+  border: none;
+}
+#tree .nested a {
+  font-size: 15px;
+}
+.crumb,
+.periods,
+.tabs {
+  color: var(--grey);
+  font-size: 15px;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.crumb {
+  padding-right: 40px;
+  margin: 6px 0 18px;
+}
+.periods,
+.tabs {
+  gap: 0 22px;
+}
+.periods a,
+.tabs a {
+  padding: 7px 0;
+}
+.periods a[aria-current] {
+  color: inherit;
+  font-weight: bold;
+}
+.periods a[aria-current],
+.tabs a[aria-current],
+.light .tabs a:hover,
+.light .periods a:hover {
+  color: var(--accent);
+}
+.tabs {
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs a[aria-current] {
+  border-bottom: 2px solid var(--accent);
+}
+@media (max-width: 760px) {
+  .periods,
+  .tabs {
+    font-size: 14px;
+    gap: 0 12px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .tabs a {
+    width: fit-content;
+  }
+  .crumb {
+    font-size: 14px;
+  }
+}
+#tree {
+  padding-top: 12px;
+}
+#tree > details > summary,
+#tree > a {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: inherit;
+  text-transform: none;
+  margin: 0;
+  border: none;
+  padding: 11px 8px;
+  border-radius: 7px;
+  line-height: 1.4;
+}
+#tree > details > summary:hover,
+#tree > details[open] > summary,
+#tree > a:hover {
+  background: var(--raised);
+}
+.light #tree > details > summary:hover,
+.light #tree > details[open] > summary,
+.light #tree > a:hover {
+  background: #eeeef2;
+}
+#tree > details > a,
+.nested {
+  margin-left: 12px;
+}
+#tree > details > a {
+  font-size: 15px;
+}
+#tree > details[open] {
+  margin-bottom: 10px;
+}
+#tree > details[open] > summary {
+  margin-bottom: 6px;
+}
+#tree > a.active {
+  color: var(--accent);
+  padding-left: 8px;
+}
+#tree summary:after {
+  margin-top: 6px;
+}
+#tree .nested summary {
+  padding: 8px 0;
+  margin: 0;
+}
+#tree .nested details[open] > summary {
+  color: inherit;
+}
+article {
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.line {
+  padding: 20px 0 6px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.line button {
+  font-size: inherit;
+}
+.lead {
+  font-size: clamp(17px, 1.7cqw, 20px);
+  max-width: 65ch;
+}
+.study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7cqw;
+  margin: 48px 0 40px;
+}
+.study section {
+  min-width: 0;
+}
+.study .line {
+  margin-top: 10px;
+  border: 0;
+}
+.study .translation {
+  margin: 0;
+  font-size: 15px;
+}
+.study .question {
+  font-size: 20px;
+  color: inherit;
+}
+.study p {
+  max-width: 52ch;
+}
+.study .options {
+  border-bottom: 1px solid var(--line);
+}
+.study button {
+  padding: 10px 8px;
+}
+footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  color: var(--grey);
+  font-size: 15px;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+@container (max-width:800px) {
+  .study {
+    grid-template-columns: 1fr;
+    margin: 32px 0;
+    gap: 26px;
+  }
+  .study h2 {
+    margin-bottom: 12px;
+  }
+}
+.dictionary {
+  max-width: 720px;
+}
+.dictionary label {
+  display: block;
+  margin: 0;
+}
+.dictionary label svg {
+  top: 16px;
+  left: 16px;
+}
+#lookup {
+  font-size: 17px;
+  padding: 13px 14px 13px 44px;
+}
+#hits h2 {
+  margin: 36px 0 12px;
+  font-size: 28px;
+}
+.meaning {
+  font-size: 19px;
+}
+.forms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 26px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+.forms em {
+  display: block;
+  font-size: 19px;
+}
+#sentence .line {
+  border: 0;
+  margin: 12px 0;
+  padding: 6px 0;
+}
+#hits .link {
+  margin-top: 32px;
+}
+@container (max-width:540px) {
+  .forms {
+    grid-template-columns: 1fr 1fr;
+  }
+  #hits .options button {
+    padding: 9px 2px;
+    font-size: 14px;
+  }
+  #lookup {
+    font-size: 16px;
+    padding-left: 34px;
+  }
+  .dictionary label svg {
+    left: 10px;
+  }
+}
+.intro {
+  color: var(--grey);
+  margin-bottom: 36px;
+}
+.intro a {
+  color: var(--accent);
+}
+.catalog {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 6cqw;
+}
+.catalog section:first-child {
+  grid-row: span 2;
+}
+.catalog h2 {
+  margin-bottom: 10px;
+}
+.catalog a {
+  display: grid;
+  gap: 3px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.catalog b {
+  font-size: 18px;
+  font-weight: 500;
+}
+.catalog span {
+  font-size: 15px;
+  color: var(--grey);
+}
+.catalog small {
+  color: var(--accent);
+  font-size: 15px;
+}
+.catalog a:hover b,
+.intro a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@container (max-width:710px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+}
+.loader {
+  --color-1: rgba(255, 255, 255, 0.15);
+  --color-2: #907ff0;
+  --size: 1px;
+  width: 100%;
+  height: calc(4.8 * var(--size));
+  display: block;
+  position: relative;
+  background: var(--color-1);
+  overflow: hidden;
+}
+.light .loader {
+  --color-1: rgba(30, 20, 70, 0.12);
+}
+.loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-2);
+  transform-origin: left;
+  animation: animFw 10s linear infinite;
+}
+@keyframes animFw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader::after {
+    animation: none;
+    transform: scaleX(0.45);
+  }
+}
+main > .loader {
+  position: fixed;
+  top: 0;
+  left: var(--side);
+  width: calc(100% - var(--side));
+  z-index: 3;
+  visibility: hidden;
+  transition: visibility 0s 0.15s;
+}
+main[aria-busy="true"] > .loader {
+  visibility: visible;
+}
+#tokens {
+  font-size: clamp(20px, 3cqw, 31px);
+  margin: 30px 0 6px;
+}
+#tokens button {
+  padding: 5px 0;
+  margin-right: 0;
+  border-bottom: 2px solid transparent;
+}
+#tokens button:last-child {
+  margin: 0;
+}
+#tokens button:nth-child(2) {
+  color: var(--verb);
+}
+
+#tokens button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent);
+}
+#meaning {
+  color: var(--grey);
+}
+
+body,
+aside,
+nav,
+dialog,
+#hint,
+input {
+  color: var(--text);
+}
+input::placeholder {
+  color: var(--grey);
+  opacity: 1;
+}
+input:focus {
+  caret-color: var(--text);
+}
+input:autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 100px var(--panel) inset;
+}
+::selection {
+  background: var(--accent);
+  color: var(--panel);
+}
+#tree a:hover,
+.options button:hover,
+.row button:hover {
+  color: var(--text);
+}
+.light input,
+.light dialog,
+.light .m .tip {
+  border-color: #b5b6c1;
+}
+.light #tree a:not(.active) {
+  border-color: var(--line);
+}
+#hint {
+  border: 1px solid var(--line);
+}
+
+.order-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: clamp(19px, 2cqw, 23px);
+  align-items: end;
+}
+.order-words small {display:block; font-size:14px; margin-bottom:5px}
+.order-words button {background:var(--raised); padding:9px 12px; border-radius:8px}
+.order-words button[aria-pressed=true] {outline:2px solid var(--accent);color:var(--accent)}
+#reverse {margin-top:0}
+
+</style>
+  <style>
+.timeGrid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.timeTile {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--text);
+  font-size:19px;
+}
+.timeTile:hover, .timeTile:focus-visible {border-color:var(--accent)}
+.timeTile strong {color:var(--text);font-weight:500;font-size:21px;margin-bottom:8px}
+.timeTile .translation {color:var(--grey);font-size:16px;padding-bottom:14px}
+.timeTile figcaption {display:none}
+.timeTile .timeFigure svg {margin:0}
+.timeTile .timeFigure text {font-size:15px}
+.timeKey, .timeFigure {color:var(--grey);font-size:14px}
+.timeKey {margin:16px 0 26px;max-width:660px}
+.timeFigure {max-width:480px;margin:24px auto;text-align:center}
+.timeTile .timeFigure {margin:auto auto 0;width:82%;max-width:245px}
+.timeFigure svg {display:block;width:100%;height:auto;margin-bottom:12px}
+.timeFigure text {fill:currentColor;stroke:none;font:12px Arial,sans-serif}
+.axis {opacity:.55;stroke-width:1}
+.reference,.result {stroke:var(--accent);stroke-width:2}
+.result {stroke-dasharray:3 4}
+.event,.duration {stroke:var(--verb);stroke-width:2}
+.event {fill:var(--verb);transform-box:fill-box;transform-origin:center}
+.event.open {fill:var(--panel)}
+.helper {color:var(--aux)}
+.timeFigure .action, .timeTile .action {color:var(--verb)}
+@media (prefers-reduced-motion:no-preference) {
+  .visible .duration {transform-box:fill-box;transform-origin:center;animation:waveHeight 2.6s ease-in-out infinite}
+  .visible .event {animation:markTime .65s ease-out backwards}
+  .event:nth-of-type(2) {animation-delay:.12s}
+  .event:nth-of-type(3) {animation-delay:.24s}
+  .event:nth-of-type(4) {animation-delay:.36s}
+  .event:nth-of-type(5) {animation-delay:.48s}
+  .timeTile .visible .result {animation:flowTime 2s linear infinite}
+  .timeTile .visible .event {animation-name:pulseTime;animation-duration:4s;animation-iteration-count:infinite}
+}
+@keyframes waveHeight {0%,100% {transform:scaleY(1)} 50% {transform:scaleY(.58)}}
+@keyframes flowTime {to {stroke-dashoffset:-14}}
+@keyframes pulseTime {0%,35%,100% {transform:scale(1)} 15% {transform:scale(1.35)}}
+@keyframes markTime {from {transform:scale(0)} 65% {transform:scale(1.3)}}
+@media(max-width:1160px) {.timeGrid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px) {.timeGrid {grid-template-columns:1fr}}
+.sceneExample {font-size:16px;color:var(--text);margin-top:6px}
+.verbPicker {position:relative;margin:12px 0;max-width:360px}
+#verbInput,#verbHits button {width:100%;text-align:left;padding:10px 12px;font-size:16px;color:var(--text)}
+#verbInput,#verbMenu {border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#verbInput,#verbHits button[aria-selected=true] {color:var(--verb)}
+#verbMenu {position:absolute;inset:100% 0 auto;z-index:10;box-shadow:0 10px 22px #0003}
+.verbPicker label {display:block;margin-bottom:5px;font-size:14px;color:var(--grey)}
+#verbMenu p {padding:10px 12px;margin:0;color:var(--grey)}
+#verbHits button[aria-selected=true] {background:var(--raised)}
+#verbHits {max-height:min(245px,38vh);overflow:auto}
+#verbHits button:hover,#verbHits button:focus {background:var(--raised)}
+#verbHits span,#verbHits p {color:var(--grey);margin-left:12px}
+
+.tenseControls {display:grid;gap:12px;margin:0 0 18px;container-type:inline-size}
+.tenseControls .verbPicker {margin:0;width:min(100%,270px)}
+.tenseControls #verbInput {border-radius:24px;padding:8px 14px;font-size:16px;border-color:var(--grey)}
+.tenseControls #verbInput:focus {outline:2px solid var(--aux);outline-offset:0;border-color:transparent}
+.tenseControls #verbMenu {top:calc(100% + 5px)}
+.tenseControls .row {column-gap:clamp(12px,4cqw,26px);row-gap:2px}
+.tenseControls .row button {padding:7px 0;min-width:16px}
+.tenseControls .row button:first-child {text-align:left}
+.verbForms,.cols .practiceRu {font-size:15px;color:var(--grey)}
+.cols .practiceRu {display:block;margin-bottom:10px}
+.cols .box p:not(.m,.ex) {font-size:16px;line-height:1.55}
+@container (max-width:395px) {
+  .tenseControls .verbPicker + .row {display:grid;grid-template-columns:repeat(4,1fr)}
+  .tenseControls .verbPicker + .row button {justify-self:start}
+}
+.eg .ruExample {margin-top:6px}
+.cols .card h3 {font-size:clamp(22px,2.4cqw,28px);margin-bottom:18px}
+.cols .box .ex .n {font-weight:600}
+
+</style>
   <body>
     <nav aria-label="Разделы"></nav>
     <aside>
@@ -25,25 +1088,2463 @@
     </main>
     <dialog></dialog>
     <div id="hint" hidden></div>
-    <script src="data/tenses.js"></script>
-    <script src="data/guides.js"></script>
-    <script src="data/lessons.js"></script>
-    <script src="data/dictionary.js"></script>
-    <script src="js/shared.js"></script>
-    <script src="js/settings.js"></script>
-    <script src="js/grammar.js"></script>
-    <script src="data/verb-phrases.js"></script>
-    <script src="js/verb-picker.js"></script>
-    <script src="js/timeline.js"></script>
-    <script src="js/tenses.js"></script>
-    <script src="js/lessons.js"></script>
-    <script src="js/practice.js"></script>
-    <script src="js/examples.js"></script>
-    <script src="js/dictionary.js"></script>
-    <script src="data/navigation.js"></script>
-    <script src="js/sidebar.js"></script>
-    <script src="data/supabase.js"></script>
-    <script src="js/verb-store.js"></script>
-    <script src="js/app.js"></script>
+    <script>
+const aspects = ["Simple", "Continuous", "Perfect", "Perfect Continuous"],
+  times = ["Past", "Present", "Future"];
+// [когда используется, маркеры, время в примере, примеры]
+const D = [
+  [
+    [
+      "*Завершённое действие* в прошлом. Также *цепочка событий*: пришёл, сел, открыл.",
+      "yesterday, ago, last week, in 2020",
+      "yesterday",
+      [
+        "I saw him yesterday.|Я видел его вчера.",
+        "She got up and left.|Она встала и ушла.",
+        "Did you call me?|Ты мне звонил?",
+      ],
+    ],
+    [
+      "*Привычки*, *регулярные действия*, *факты* и *расписания*.",
+      "always, usually, often, never, every day",
+      "every day",
+      [
+        "Water boils at 100 °C.|Вода кипит при 100 °C.",
+        "He doesn’t eat meat.|Он не ест мясо.",
+        "Do you live here?|Ты здесь живёшь?",
+      ],
+    ],
+    [
+      "*Решение в момент речи*, *обещание*, *прогноз*.",
+      "tomorrow, next week, soon, I think",
+      "tomorrow",
+      [
+        "I will help you.|Я тебе помогу.",
+        "It won’t rain.|Дождя не будет.",
+        "Will you marry me?|Ты выйдешь за меня?",
+      ],
+    ],
+  ],
+  [
+    [
+      "Действие шло *в определённый момент прошлого*. Часто его *прерывает* другое действие (Past Simple).",
+      "while, when, at 5 pm yesterday",
+      "at 5 pm yesterday",
+      [
+        "I was sleeping when you called.|Я спал, когда ты позвонил.",
+        "They weren’t listening.|Они не слушали.",
+        "What were you doing?|Что ты делал?",
+      ],
+    ],
+    [
+      "Происходит *прямо сейчас* или *временно* в этот период. Ещё — *договорённости* на будущее.",
+      "now, at the moment, today, Look!",
+      "now",
+      [
+        "She is reading now.|Она сейчас читает.",
+        "I’m not joking.|Я не шучу.",
+        "Are you coming tonight?|Ты придёшь вечером?",
+      ],
+    ],
+    [
+      "Действие будет *в процессе* в определённый момент будущего.",
+      "at 5 pm tomorrow, this time next week",
+      "at 5 pm tomorrow",
+      [
+        "This time tomorrow I’ll be flying.|Завтра в это время я буду лететь.",
+        "He won’t be working at noon.|В полдень он не будет работать.",
+        "Will you be using the car?|Ты будешь брать машину?",
+      ],
+    ],
+  ],
+  [
+    [
+      "Действие закончилось *раньше другого момента* в прошлом.",
+      "before, after, by then, already",
+      "before noon",
+      [
+        "The train had left before we came.|Поезд ушёл до нашего прихода.",
+        "I hadn’t seen it before.|Раньше я этого не видел.",
+        "Had you eaten?|Ты уже поел (к тому моменту)?",
+      ],
+    ],
+    [
+      "Есть *результат сейчас* или *жизненный опыт*. Точное прошедшее время *не называется*.",
+      "already, just, yet, ever, never, this week",
+      "this week",
+      [
+        "I have lost my keys.|Я потерял ключи.",
+        "She hasn’t finished yet.|Она ещё не закончила.",
+        "Have you ever been to London?|Ты бывал в Лондоне?",
+      ],
+    ],
+    [
+      "Действие завершится *к определённому моменту в будущем*.",
+      "by Friday, by then, by 2030",
+      "by Friday",
+      [
+        "I will have finished by six.|Я закончу к шести.",
+        "They won’t have arrived by then.|К тому времени они не приедут.",
+        "Will you have read it?|Ты успеешь это прочитать?",
+      ],
+    ],
+  ],
+  [
+    [
+      "Действие длилось *какое-то время до момента* в прошлом.",
+      "for, since, before, all day",
+      "for two hours before noon",
+      [
+        "He had been waiting for an hour.|Он ждал уже час.",
+        "I hadn’t been sleeping well.|До этого я плохо спал.",
+        "Had it been raining?|До этого шёл дождь?",
+      ],
+    ],
+    [
+      "Началось в прошлом и *всё ещё идёт* (или только что закончилось, и виден след).",
+      "for, since, how long, all day",
+      "for two hours",
+      [
+        "I have been learning English for a year.|Я учу английский год.",
+        "She hasn’t been feeling well.|Ей нездоровится в последнее время.",
+        "How long have you been waiting?|Сколько ты уже ждёшь?",
+      ],
+    ],
+    [
+      "*Сколько времени* действие уже будет длиться к моменту в будущем.",
+      "for … by …",
+      "for two hours by noon",
+      [
+        "By May I will have been working here for a year.|К маю будет год, как я тут работаю.",
+        "He won’t have been driving long.|Он к тому моменту будет за рулём недолго.",
+        "Will you have been studying for long?|Ты к тому времени долго будешь учиться?",
+      ],
+    ],
+  ],
+];
+const RU = {
+  yesterday: "вчера",
+  ago: "назад",
+  "last week": "на прошлой неделе",
+  "in 2020": "в 2020 году",
+  always: "всегда",
+  usually: "обычно",
+  often: "часто",
+  never: "никогда",
+  "every day": "каждый день",
+  tomorrow: "завтра",
+  "next week": "на следующей неделе",
+  soon: "скоро",
+  "I think": "я думаю",
+  while: "пока, в то время как",
+  when: "когда",
+  "at 5 pm yesterday": "вчера в 17:00",
+  now: "сейчас",
+  "at the moment": "в данный момент",
+  today: "сегодня",
+  "Look!": "Смотри!",
+  "at 5 pm tomorrow": "завтра в 17:00",
+  "this time next week": "в это время на следующей неделе",
+  before: "до того как",
+  after: "после того как",
+  "by then": "к тому времени",
+  already: "уже",
+  just: "только что",
+  yet: "ещё, уже (в вопросах и отрицаниях)",
+  ever: "когда-либо",
+  "this week": "на этой неделе",
+  "by Friday": "к пятнице",
+  "by 2030": "к 2030 году",
+  for: "в течение (как долго)",
+  since: "с какого-то момента",
+  "all day": "весь день",
+  "how long": "как долго",
+  "for … by …": "столько-то времени к такому-то моменту",
+};
+// Начальная форма, 3-е лицо, Past Simple, причастие, форма на -ing, одно учебное значение.
+const verbRows = [
+  ["work", "works", "worked", "worked", "working", "работать"],
+  ["write", "writes", "wrote", "written", "writing", "писать"],
+  ["go", "goes", "went", "gone", "going", "идти"],
+  ["study", "studies", "studied", "studied", "studying", "учиться"],
+  ["swim", "swims", "swam", "swum", "swimming", "плавать"],
+  ["run", "runs", "ran", "run", "running", "бегать"],
+  ["sing", "sings", "sang", "sung", "singing", "петь"],
+  ["sleep", "sleeps", "slept", "slept", "sleeping", "спать"],
+  ["read", "reads", "read", "read", "reading", "читать"],
+  ["eat", "eats", "ate", "eaten", "eating", "есть"],
+  ["dance", "dances", "danced", "danced", "dancing", "танцевать"],
+  ["walk", "walks", "walked", "walked", "walking", "гулять"],
+  ["cook", "cooks", "cooked", "cooked", "cooking", "готовить"],
+  ["play", "plays", "played", "played", "playing", "играть"],
+  ["speak", "speaks", "spoke", "spoken", "speaking", "говорить"],
+  ["ride", "rides", "rode", "ridden", "riding", "ездить верхом"],
+];
+const verbs = Object.fromEntries(verbRows.map((row) => [row[0], row.slice(1, 5)]));
+
+</script>
+    <script>
+// Формат описан в docs/architecture/guides.md. Правильный ответ не зависит от порядка вариантов.
+const guideRecords = [
+  {
+    "id": "saytell",
+    "title": "Say или tell",
+    "section": "Близкие глаголы",
+    "order": 0,
+    "intro": "Сравните две формы передачи одного сообщения.",
+    "examples": [
+      {
+        "label": "say",
+        "line": "Mia <em>said</em> she was tired.",
+        "translation": "Мия сказала, что устала.",
+        "explanation": "После said сразу идёт сообщение."
+      },
+      {
+        "label": "tell",
+        "line": "Mia <em>told</em> me she was tired.",
+        "translation": "Мия сказала мне, что устала.",
+        "explanation": "В этой конструкции после told указываем, кому передали сообщение."
+      },
+      {
+        "label": "say to",
+        "line": "Mia <em>said</em> to me, “I’m tired.”",
+        "translation": "Мия сказала мне «Я устала».",
+        "explanation": "С say перед адресатом ставим to."
+      }
+    ],
+    "quiz": {
+      "prompt": "She ___ us that the train was late.",
+      "choices": [
+        "said",
+        "told"
+      ],
+      "answer": "told",
+      "explanation": "Перед us без предлога в этом предложении нужен told."
+    },
+    "next": "say",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/say-or-tell",
+    "status": "draft",
+    "review": "pending"
+  },
+  {
+    "id": "bringtake",
+    "title": "Bring или take",
+    "section": "Близкие глаголы",
+    "order": 10,
+    "intro": "Выберите направление движения относительно говорящего.",
+    "examples": [
+      {
+        "label": "Сюда",
+        "line": "Please <em>bring</em> the book here.",
+        "translation": "Принеси сюда книгу, пожалуйста.",
+        "explanation": "Книга движется к говорящему."
+      },
+      {
+        "label": "Отсюда",
+        "line": "Please <em>take</em> the book to school.",
+        "translation": "Отнеси книгу в школу, пожалуйста.",
+        "explanation": "Книгу уносят от говорящего в другое место."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я здесь. Can you ___ my bag here?",
+      "choices": [
+        "take",
+        "bring"
+      ],
+      "answer": "bring",
+      "explanation": "Сумку просят принести к говорящему."
+    },
+    "next": "bring",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/bring-or-take",
+    "status": "draft",
+    "review": "pending"
+  },
+  {
+    "id": "be",
+    "title": "Глагол to be",
+    "section": "Основы",
+    "order": 20,
+    "card": {
+      "question": "Как сказать, кто я и где я?",
+      "example": "I am at home."
+    },
+    "intro": "Выберите, кто сейчас дома.",
+    "examples": [
+      {
+        "label": "I",
+        "line": "I <i>am</i> at home.",
+        "translation": "Я дома.",
+        "explanation": "С I используем am."
+      },
+      {
+        "label": "She",
+        "line": "She <i>is</i> at home.",
+        "translation": "Она дома.",
+        "explanation": "С he, she и it используем is."
+      },
+      {
+        "label": "They",
+        "line": "They <i>are</i> at home.",
+        "translation": "Они дома.",
+        "explanation": "С you, we и they используем are."
+      }
+    ],
+    "quiz": {
+      "prompt": "We ___ ready.",
+      "choices": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "С we, you и they используем are."
+    },
+    "next": "order",
+    "source": null,
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "articles",
+    "title": "Артикли a и an",
+    "section": "Основы",
+    "order": 30,
+    "card": {
+      "question": "Как выбрать a или an?",
+      "example": "an hour · a university"
+    },
+    "intro": "Какой звук слышен в начале следующего слова?",
+    "examples": [
+      {
+        "label": "book",
+        "line": "<i>a</i> book",
+        "translation": "книга",
+        "explanation": "Перед согласным звуком /b/ ставим a."
+      },
+      {
+        "label": "apple",
+        "line": "<i>an</i> apple",
+        "translation": "яблоко",
+        "explanation": "Перед гласным звуком /æ/ ставим an."
+      },
+      {
+        "label": "hour",
+        "line": "<i>an</i> hour",
+        "translation": "час",
+        "explanation": "Буква h не произносится. Слово начинается с гласного звука."
+      },
+      {
+        "label": "university",
+        "line": "<i>a</i> university",
+        "translation": "университет",
+        "explanation": "Начальный звук /j/ — согласный, как «й»."
+      }
+    ],
+    "quiz": {
+      "prompt": "It takes ___ hour.",
+      "choices": [
+        "a",
+        "an"
+      ],
+      "answer": "an",
+      "explanation": "В hour буква h не произносится, поэтому an."
+    },
+    "next": "be",
+    "source": null,
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "timeprep",
+    "title": "Предлоги времени",
+    "section": "Основы",
+    "order": 40,
+    "card": {
+      "question": "Как указать день или время?",
+      "example": "on Monday · at nine"
+    },
+    "intro": "Выберите, когда начинается занятие.",
+    "examples": [
+      {
+        "label": "Время",
+        "line": "The class starts <em>at</em> nine.",
+        "translation": "Занятие начинается в девять.",
+        "explanation": "Для точного времени используем at."
+      },
+      {
+        "label": "День",
+        "line": "The class starts <em>on</em> Monday.",
+        "translation": "Занятие начинается в понедельник.",
+        "explanation": "Перед названием дня недели ставим on."
+      },
+      {
+        "label": "Месяц",
+        "line": "The class starts <em>in</em> May.",
+        "translation": "Занятие начинается в мае.",
+        "explanation": "Перед названием месяца ставим in."
+      }
+    ],
+    "quiz": {
+      "prompt": "We meet ___ Friday.",
+      "choices": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": "on",
+      "explanation": "Friday — день недели, поэтому on Friday."
+    },
+    "next": "articles",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "ability",
+    "title": "Модальный глагол can",
+    "section": "Основы",
+    "order": 50,
+    "card": {
+      "question": "Как сказать, что я умею делать?",
+      "example": "I can swim."
+    },
+    "intro": "Измените тип предложения. Обратите внимание на место can.",
+    "examples": [
+      {
+        "label": "Утверждение",
+        "line": "She <i>can</i> <em>swim</em>.",
+        "translation": "Она умеет плавать.",
+        "explanation": "После can используем глагол без to. Даже с she у swim нет окончания -s."
+      },
+      {
+        "label": "Вопрос",
+        "line": "<i>Can</i> she <em>swim</em>?",
+        "translation": "Она умеет плавать?",
+        "explanation": "Переносим can перед подлежащим. Does здесь не нужен."
+      },
+      {
+        "label": "Отрицание",
+        "line": "She <i>can</i><strong>not</strong> <em>swim</em>.",
+        "translation": "Она не умеет плавать.",
+        "explanation": "В полной форме cannot пишется слитно. Сокращённая форма — can’t."
+      }
+    ],
+    "quiz": {
+      "prompt": "Can he ___ a bike?",
+      "choices": [
+        "rides",
+        "ride",
+        "to ride"
+      ],
+      "answer": "ride",
+      "explanation": "После can ставим начальную форму ride без to."
+    },
+    "next": "order",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/can",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "lookverbs",
+    "title": "Сочетания с look",
+    "section": "Глаголы и предлоги",
+    "order": 50,
+    "intro": "Замените слово после look и сравните значения.",
+    "examples": [
+      {
+        "label": "at",
+        "line": "I <em>look at</em> the dog.",
+        "translation": "Я смотрю на собаку.",
+        "explanation": "Look at означает направить взгляд на кого-то или что-то."
+      },
+      {
+        "label": "for",
+        "line": "I <em>look for</em> the dog.",
+        "translation": "Я ищу собаку.",
+        "explanation": "Look for означает пытаться найти."
+      },
+      {
+        "label": "after",
+        "line": "I <em>look after</em> the dog.",
+        "translation": "Я присматриваю за собакой.",
+        "explanation": "Look after означает заботиться или присматривать."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я ищу ключи. I’m looking ___ my keys.",
+      "choices": [
+        "after",
+        "at",
+        "for"
+      ],
+      "answer": "for",
+      "explanation": "Поиск передаёт сочетание look for."
+    },
+    "next": "phrase",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/look",
+    "status": "draft",
+    "review": "pending"
+  },
+  {
+    "id": "there",
+    "title": "There is и there are",
+    "section": "Предложение",
+    "order": 70,
+    "card": {
+      "question": "Как сказать, что где-то что-то есть?",
+      "example": "There are two books."
+    },
+    "intro": "Расскажите, что лежит на столе. Измените количество предметов.",
+    "examples": [
+      {
+        "label": "Одна книга",
+        "line": "There <i>is</i> a book on the desk.",
+        "translation": "На столе лежит книга.",
+        "explanation": "Один предмет — is. Перед book нужен артикль a."
+      },
+      {
+        "label": "Две книги",
+        "line": "There <i>are</i> two books on the desk.",
+        "translation": "На столе лежат две книги.",
+        "explanation": "Несколько предметов — are. У books появляется окончание -s."
+      },
+      {
+        "label": "Вода",
+        "line": "There <i>is</i> some water on the desk.",
+        "translation": "На столе есть вода.",
+        "explanation": "Здесь water обозначает вещество. С неисчисляемым существительным используем is."
+      }
+    ],
+    "quiz": {
+      "prompt": "There ___ three cups on the table.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "Three cups — множественное число. Нужна форма are."
+    },
+    "next": "be",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-s-and-there-are",
+    "status": "published",
+    "review": "pending"
+  },
+  {
+    "id": "collocations",
+    "title": "Make или do",
+    "section": "Сочетаемость",
+    "order": 80,
+    "intro": "Выберите дополнение и сравните сочетания.",
+    "examples": [
+      {
+        "label": "homework",
+        "line": "I <em>do</em> my homework.",
+        "translation": "Я делаю домашнее задание.",
+        "explanation": "Делать домашнее задание — do homework."
+      },
+      {
+        "label": "breakfast",
+        "line": "I <em>make</em> breakfast.",
+        "translation": "Я готовлю завтрак.",
+        "explanation": "Готовить завтрак — make breakfast."
+      },
+      {
+        "label": "a mistake",
+        "line": "I <em>make</em> a mistake.",
+        "translation": "Я допускаю ошибку.",
+        "explanation": "Совершать ошибку — make a mistake."
+      }
+    ],
+    "quiz": {
+      "prompt": "I ___ my homework after school.",
+      "choices": [
+        "make",
+        "do"
+      ],
+      "answer": "do",
+      "explanation": "С homework используем do."
+    },
+    "next": "phrase",
+    "source": null,
+    "status": "draft",
+    "review": "pending"
+  },
+  {
+    "id": "personal",
+    "title": "Личные местоимения",
+    "section": "Местоимения",
+    "order": 90,
+    "card": {
+      "question": "Когда выбирать I, а когда me?",
+      "example": "She sees him. He sees her."
+    },
+    "intro": "Сравните две роли. Сначала местоимение отвечает на вопрос «кто видит?», затем — «кого видит Сэм?».",
+    "examples": [
+      {
+        "label": "I / me",
+        "line": "<b>I</b> see Sam. Sam sees <b>me</b>.",
+        "translation": "Я вижу Сэма. Сэм видит меня.",
+        "explanation": "I обозначает того, кто видит. Me обозначает того, кого видят."
+      },
+      {
+        "label": "you / you",
+        "line": "<b>You</b> see Sam. Sam sees <b>you</b>.",
+        "translation": "Ты видишь Сэма. Сэм видит тебя.",
+        "explanation": "Форма you одинакова в обеих ролях. Она подходит и при обращении к нескольким людям."
+      },
+      {
+        "label": "he / him",
+        "line": "<b>He</b> sees Sam. Sam sees <b>him</b>.",
+        "translation": "Он видит Сэма. Сэм видит его.",
+        "explanation": "После he в Present Simple глагол принимает форму sees. После глагола в роли дополнения используем him."
+      },
+      {
+        "label": "she / her",
+        "line": "<b>She</b> sees Sam. Sam sees <b>her</b>.",
+        "translation": "Она видит Сэма. Сэм видит её.",
+        "explanation": "She — подлежащее. Her здесь отвечает на вопрос «кого?»."
+      },
+      {
+        "label": "it / it",
+        "line": "<b>It</b> sees Sam. Sam sees <b>it</b>.",
+        "translation": "Котёнок видит Сэма. Сэм видит его.",
+        "explanation": "Здесь it заменяет слово kitten (котёнок). В обеих ролях можно использовать it."
+      },
+      {
+        "label": "we / us",
+        "line": "<b>We</b> see Sam. Sam sees <b>us</b>.",
+        "translation": "Мы видим Сэма. Сэм видит нас.",
+        "explanation": "В роли подлежащего используем we. После see и после предлога, например with us, нужна форма us."
+      },
+      {
+        "label": "they / them",
+        "line": "<b>They</b> see Sam. Sam sees <b>them</b>.",
+        "translation": "Они видят Сэма. Сэм видит их.",
+        "explanation": "Здесь речь о нескольких людях. They обозначает группу, которая видит Сэма, а them — группу, которую видит Сэм."
+      }
+    ],
+    "quiz": {
+      "prompt": "Мия рядом. Sam can see ___.",
+      "choices": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "answer": "her",
+      "explanation": "Мия — та, кого видит Сэм. После see здесь нужна объектная форма her."
+    },
+    "next": "possessives",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "possessives",
+    "title": "Притяжательные формы",
+    "section": "Местоимения",
+    "order": 100,
+    "card": {
+      "question": "Когда ставить my, а когда mine?",
+      "example": "my book · mine"
+    },
+    "intro": "Перед существительным нужна форма вроде my. Если из контекста понятно, о каком предмете речь, всю группу my book можно заменить словом mine.",
+    "examples": [
+      {
+        "label": "I",
+        "line": "This is <b>my</b> book. This book is <b>mine</b>.",
+        "translation": "Это моя книга. Эта книга — моя.",
+        "explanation": "My стоит перед book. Mine заменяет сочетание my book."
+      },
+      {
+        "label": "you",
+        "line": "This is <b>your</b> book. This book is <b>yours</b>.",
+        "translation": "Это твоя книга. Эта книга — твоя.",
+        "explanation": "В конце yours пишем s без апострофа."
+      },
+      {
+        "label": "he",
+        "line": "This is <b>his</b> book. This book is <b>his</b>.",
+        "translation": "Это его книга. Эта книга — его.",
+        "explanation": "Обе формы совпадают. Роль понятна по соседним словам."
+      },
+      {
+        "label": "she",
+        "line": "This is <b>her</b> book. This book is <b>hers</b>.",
+        "translation": "Это её книга. Эта книга — её.",
+        "explanation": "Her определяет слово book. Hers употребляется самостоятельно."
+      },
+      {
+        "label": "we",
+        "line": "This is <b>our</b> book. This book is <b>ours</b>.",
+        "translation": "Это наша книга. Эта книга — наша.",
+        "explanation": "Перед book используем our, самостоятельно — ours."
+      },
+      {
+        "label": "they",
+        "line": "This is <b>their</b> book. This book is <b>theirs</b>.",
+        "translation": "Это их книга. Эта книга — их.",
+        "explanation": "Their стоит перед существительным. Theirs заменяет всю группу."
+      }
+    ],
+    "quiz": {
+      "prompt": "Это наша комната. This room is ___.",
+      "choices": [
+        "we",
+        "our",
+        "ours"
+      ],
+      "answer": "ours",
+      "explanation": "После пропуска нет существительного. Всю группу our room заменяет ours."
+    },
+    "next": "reflexive",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "reflexive",
+    "title": "Возвратные и усилительные формы",
+    "order": 110,
+    "section": "Местоимения",
+    "card": {
+      "question": "Чем herself отличается от her?",
+      "example": "She sees herself."
+    },
+    "intro": "Мия и Анна стоят у зеркала. Мия смотрит в него. Кого она видит?",
+    "examples": [
+      {
+        "label": "herself",
+        "line": "She sees <b>herself</b>.",
+        "translation": "Она видит себя.",
+        "explanation": "Мия видит собственное отражение. Действие направлено на того же человека."
+      },
+      {
+        "label": "her",
+        "line": "She sees <b>her</b>.",
+        "translation": "Она видит её.",
+        "explanation": "В этом примере she — Мия, а her — Анна. Это два разных человека."
+      },
+      {
+        "label": "she herself",
+        "line": "She <b>herself</b> sees Anna.",
+        "translation": "Она сама видит Анну.",
+        "explanation": "Herself подчёркивает, кто именно видит Анну. Если его убрать, предложение останется грамматически правильным."
+      }
+    ],
+    "quiz": {
+      "prompt": "Я вижу себя в зеркале. I see ___ in the mirror.",
+      "choices": [
+        "me",
+        "myself",
+        "mine"
+      ],
+      "answer": "myself",
+      "explanation": "Когда I и дополнение обозначают одного человека, здесь нужна возвратная форма myself."
+    },
+    "next": "reciprocal",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-reflexive-myself-themselves-etc",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "reciprocal",
+    "title": "Взаимные местоимения",
+    "order": 120,
+    "section": "Местоимения",
+    "card": {
+      "question": "Друг друга или самих себя?",
+      "example": "They draw each other."
+    },
+    "intro": "Два художника рисуют портреты. Измените последнюю часть предложения и проследите, кто попал на холст.",
+    "examples": [
+      {
+        "label": "each other",
+        "line": "They draw <b>each other</b>.",
+        "translation": "Они рисуют друг друга.",
+        "explanation": "Анна рисует Лео, а Лео рисует Анну. Действие взаимно."
+      },
+      {
+        "label": "one another",
+        "line": "They draw <b>one another</b>.",
+        "translation": "Они рисуют друг друга.",
+        "explanation": "Здесь one another и each other взаимозаменяемы. Обе формы подходят и для двух людей, и для группы."
+      },
+      {
+        "label": "themselves",
+        "line": "They draw <b>themselves</b>.",
+        "translation": "Они рисуют самих себя.",
+        "explanation": "Теперь каждый создаёт автопортрет. Это возвратное значение."
+      }
+    ],
+    "quiz": {
+      "prompt": "Они помогают друг другу. They help ___.",
+      "choices": [
+        "themselves",
+        "each other",
+        "ourselves"
+      ],
+      "answer": "each other",
+      "explanation": "Each other передаёт взаимность. Themselves означало бы «самим себе»."
+    },
+    "next": "demonstratives",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/each-other-one-another",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "demonstratives",
+    "title": "Указательные местоимения",
+    "order": 130,
+    "section": "Местоимения",
+    "card": {
+      "question": "Как выбрать this, that, these или those?",
+      "example": "This is my book."
+    },
+    "intro": "Представьте книги рядом с вами и на дальней полке. Выберите расстояние и количество.",
+    "examples": [
+      {
+        "label": "Рядом · 1",
+        "line": "<b>This</b> is my book.",
+        "translation": "Это моя книга.",
+        "explanation": "Одна книга рядом. This употребляется с is."
+      },
+      {
+        "label": "Рядом · 2",
+        "line": "<b>These</b> are my books.",
+        "translation": "Это мои книги.",
+        "explanation": "Книг несколько. Меняются сразу три формы — these, are и books."
+      },
+      {
+        "label": "Далеко · 1",
+        "line": "<b>That</b> is my book.",
+        "translation": "Вон та книга моя.",
+        "explanation": "Для одной книги в отдалении выбираем that и is."
+      },
+      {
+        "label": "Далеко · 2",
+        "line": "<b>Those</b> are my books.",
+        "translation": "Вон те книги мои.",
+        "explanation": "Для нескольких книг в отдалении выбираем those и are."
+      }
+    ],
+    "quiz": {
+      "prompt": "Вон те ключи мои. ___ are my keys over there.",
+      "choices": [
+        "This",
+        "That",
+        "These",
+        "Those"
+      ],
+      "answer": "Those",
+      "explanation": "Ключей несколько, а over there указывает на расстояние."
+    },
+    "next": "indefinite",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those",
+    "status": "published",
+    "review": "rule-checked"
+  },
+  {
+    "id": "indefinite",
+    "title": "Неопределённые местоимения",
+    "order": 140,
+    "section": "Местоимения",
+    "card": {
+      "question": "Как сказать «кто-то», «кто-нибудь» или «никто»?",
+      "example": "Someone is here."
+    },
+    "intro": "Сравните четыре сообщения об одной комнате. Обратите внимание на форму глагола be.",
+    "examples": [
+      {
+        "label": "someone",
+        "line": "<b>Someone</b> is here.",
+        "translation": "Здесь кто-то есть.",
+        "explanation": "Говорящий знает, что в комнате есть человек, но не называет его."
+      },
+      {
+        "label": "anyone",
+        "line": "Is <b>anyone</b> here?",
+        "translation": "Здесь кто-нибудь есть?",
+        "explanation": "В нейтральном вопросе о присутствии людей обычно подходит anyone."
+      },
+      {
+        "label": "no one",
+        "line": "<b>No one</b> is here.",
+        "translation": "Здесь никого нет.",
+        "explanation": "Отрицание уже выражено словами no one. Ещё одно not не требуется."
+      },
+      {
+        "label": "everyone",
+        "line": "<b>Everyone</b> is here.",
+        "translation": "Все здесь.",
+        "explanation": "Хотя речь идёт о нескольких людях, с everyone используется форма единственного числа is."
+      }
+    ],
+    "quiz": {
+      "prompt": "Все готовы. Everyone ___ ready.",
+      "choices": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "Everyone требует согласования в единственном числе."
+    },
+    "next": "personal",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-indefinite-body-one-thing-where",
+    "status": "published",
+    "review": "rule-checked"
+  }
+];
+
+</script>
+    <script>
+const topics = {
+  order: ["Вопросы с do и does", "Вопросы с do и does", "вопросы word order"],
+  voice: ["Активный и пассивный залог", "Active & Passive Voice", "залоги"],
+};
+const words = {
+  work: [
+    "work",
+    "работать · работа",
+    "Глагол · I work here. — Я здесь работаю.<br>Существительное · I have work to do. — У меня есть работа.",
+  ],
+  look: [
+    "look after",
+    "присматривать за",
+    "Фразовый глагол · She looks after her brother. — Она присматривает за братом.",
+  ],
+  cook: [
+    "cook",
+    "готовить · повар",
+    "Глагол · We cook together. — Мы готовим вместе.<br>Существительное · He is a cook. — Он повар.",
+  ],
+};
+const sentenceSets = [
+  [
+    ["She", "They"],
+    ["reads", "read"],
+    ["books", "letters"],
+    ["daily", "weekly"],
+  ],
+  [
+    ["Она", "Они"],
+    ["читает", "читают"],
+    ["книги", "письма"],
+    ["каждый день", "каждую неделю"],
+  ],
+];
+const grammarCards = {
+  parts: ["Какую роль играет каждое слово?", "She reads books daily."],
+  basicOrder: ["Кто совершает действие и на кого оно направлено?", "Mia helps Leo. · SVO"],
+  order: ["Как задать вопрос с do или does?", "Does she work here?"],
+  voice: ["Как перенести внимание на результат?", "Lunch is prepared by the chef."],
+  tenses: ["Как выбрать время действия?", "Past · Present · Future"],
+};
+
+// В каждом примере оба имени могут быть подлежащим. Перестановка меняет смысл.
+const orderExamples = [
+  { words: ["Mia", "helps", "Leo"], translations: ["Мия помогает Лео.", "Лео помогает Мии."] },
+  { words: ["Max", "calls", "Anna"], translations: ["Макс звонит Анне.", "Анна звонит Максу."] },
+  { words: ["Kate", "sees", "Tom"], translations: ["Кейт видит Тома.", "Том видит Кейт."] }
+];
+
+// Один смысл, два способа расставить акценты.
+const voiceExamples = [
+  {label:"Обед", subject:"The chef", verb:"prepares", object:"lunch", passive:"is", participle:"prepared", translation:"Повар готовит обед."},
+  {label:"Письма", subject:"Mia", verb:"writes", object:"the letters", passive:"are", participle:"written", translation:"Мия пишет письма."},
+  {label:"Окно", subject:"Leo", verb:"opened", object:"the window", passive:"was", participle:"opened", translation:"Лео открыл окно."}
+];
+
+</script>
+    <script>
+// Формы глаголов берём из общей таблицы. У каждого примера есть собственный контекст.
+const contexts = {
+  work: ["at home", "работает дома", "работала дома", "будет работать дома"],
+  write: ["a letter", "пишет письмо", "написала письмо", "напишет письмо"],
+  go: ["to school", "ходит в школу", "ходила в школу", "пойдёт в школу"],
+  study: ["English", "изучает английский", "изучала английский", "будет изучать английский"],
+  swim: ["in the lake", "плавает в озере", "плавала в озере", "будет плавать в озере"],
+  run: ["in the park", "бегает в парке", "бегала в парке", "будет бегать в парке"],
+  sing: ["in a choir", "поёт в хоре", "пела в хоре", "будет петь в хоре"],
+  sleep: ["well", "хорошо спит", "хорошо спала", "будет хорошо спать"],
+  read: ["a book", "читает книгу", "прочитала книгу", "прочитает книгу"],
+  eat: ["an apple", "ест яблоко", "съела яблоко", "съест яблоко"],
+  dance: [
+    "with her friends",
+    "танцует с друзьями",
+    "танцевала с друзьями",
+    "будет танцевать с друзьями",
+  ],
+  walk: ["in the park", "гуляет в парке", "гуляла в парке", "будет гулять в парке"],
+  cook: ["dinner", "готовит ужин", "приготовила ужин", "приготовит ужин"],
+  play: ["tennis", "играет в теннис", "играла в теннис", "будет играть в теннис"],
+  speak: ["to the teacher", "говорит с учителем", "поговорила с учителем", "поговорит с учителем"],
+  ride: ["a horse", "ездит верхом", "ездила верхом", "будет ездить верхом"],
+  say: ["hello", "здоровается", "поздоровалась", "поздоровается", "saytell"],
+  tell: [
+    "me a story",
+    "рассказывает мне историю",
+    "рассказала мне историю",
+    "расскажет мне историю",
+    "saytell",
+  ],
+  bring: ["coffee here", "приносит сюда кофе", "принесла сюда кофе", "принесёт сюда кофе", "bringtake"],
+  take: [
+    "lunch to school",
+    "берёт обед в школу",
+    "взяла обед в школу",
+    "возьмёт обед в школу",
+    "bringtake",
+  ],
+  make: ["breakfast", "готовит завтрак", "приготовила завтрак", "приготовит завтрак", "collocations"],
+  do: ["her homework", "делает уроки", "сделала уроки", "сделает уроки", "collocations"],
+};
+const entries = {};
+for (const [base, s, past, part, ing, ru] of [
+  ...verbRows,
+  ["say", "says", "said", "said", "saying", "сказать, говорить"],
+  ["tell", "tells", "told", "told", "telling", "рассказать, сообщить"],
+  ["bring", "brings", "brought", "brought", "bringing", "приносить, принести"],
+  ["take", "takes", "took", "taken", "taking", "брать, взять, отнести"],
+  ["make", "makes", "made", "made", "making", "делать, создавать"],
+  ["do", "does", "did", "done", "doing", "делать"],
+]) {
+  const [tail, ...examples] = contexts[base];
+  entries[base] = {
+    base,
+    ru,
+    forms: [s, past, part, ing],
+    tail,
+    examples,
+    topic: examples[3] || "tense10",
+  };
+}
+const extra = {
+  book: [
+    "book",
+    "книга",
+    "Существительное",
+    "This book is mine.",
+    "Эта книга моя.",
+    "articles",
+    ["books"],
+  ],
+  apple: [
+    "apple",
+    "яблоко",
+    "Существительное",
+    "I have an apple.",
+    "У меня есть яблоко.",
+    "articles",
+    ["apples"],
+  ],
+  water: [
+    "water",
+    "вода",
+    "Существительное",
+    "There is some water in the glass.",
+    "В стакане есть вода.",
+    "there",
+    [],
+  ],
+  homework: [
+    "homework",
+    "домашнее задание",
+    "Существительное",
+    "I do my homework after school.",
+    "Я делаю уроки после школы.",
+    "collocations",
+    [],
+  ],
+  look: [
+    "look after",
+    "присматривать за, заботиться о",
+    "Фразовый глагол",
+    "I look after my sister.",
+    "Я присматриваю за сестрой.",
+    "lookverbs",
+    ["looks after", "looked after", "looking after"],
+  ],
+  lookfor: [
+    "look for",
+    "искать",
+    "Сочетание с предлогом",
+    "I’m looking for my keys.",
+    "Я ищу ключи.",
+    "lookverbs",
+    ["looks for", "looked for", "looking for"],
+  ],
+  lookat: [
+    "look at",
+    "смотреть на",
+    "Сочетание с предлогом",
+    "Look at the sky.",
+    "Посмотри на небо.",
+    "lookverbs",
+    ["looks at", "looked at", "looking at"],
+  ],
+};
+for (const [id, [base, ru, type, en, translation, topic, aliases]] of Object.entries(extra))
+  entries[id] = { base, ru, type, en, translation, topic, aliases };
+const nouns = {
+  work: "работа",
+  cook: "повар",
+  run: "пробежка",
+  walk: "прогулка",
+  swim: "заплыв",
+  dance: "танец",
+};
+const keys = Object.keys(entries);
+
+</script>
+    <script>
+const $ = (s) => document.querySelector(s),
+  page = $("#page"),
+  input = $("input"),
+  results = $("#results"),
+  modal = $("dialog");
+const row = (id, t, d) =>
+  '<a class="row" href="#' + id + '"><b>' + t + "</b><small>" + d + " ↗</small></a>";
+const list = (obj) =>
+  Object.entries(obj)
+    .map(([id, v]) => row(id, ...v))
+    .join("");
+const options = (labels, selected, fn) =>
+  '<div class="options">' +
+  labels
+    .map(
+      (label, n) =>
+        '<button aria-pressed="' +
+        (n === selected) +
+        '" onclick="' +
+        fn +
+        "(" +
+        n +
+        ')">' +
+        label +
+        "</button>",
+    )
+    .join("") +
+  "</div>";
+let route,
+  form = 0,
+  plural = 0,
+  passive = 0,
+  subject = 0,
+  answer = [];
+const icon = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+function readSetting(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem("lab." + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function storeSetting(key, value) {
+  try {
+    localStorage.setItem("lab." + key, JSON.stringify(value));
+  } catch {}
+}
+
+</script>
+    <script>
+function updateTheme() {
+  const light = body.classList.contains("light");
+  const name = light ? "Включить тёмную тему" : "Включить светлую тему";
+  const button = $("#theme");
+  button.title = name;
+  button.setAttribute("aria-label", name);
+  button.innerHTML = icon(
+    light
+      ? "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"
+      : "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+  );
+  button.onclick = () => {
+    storeSetting("light", body.classList.toggle("light"));
+    updateTheme();
+  };
+}
+const bookmark = "M6 3h12v18l-6-4-6 4z";
+const saved = new Set(readSetting("saved", []));
+let current;
+function updateSave() {
+  const button = $("#save"),
+    active = saved.has(current);
+  button.hidden = ["home", "saved", "topics", "words"].includes(current);
+  button.title = active ? "Убрать из избранного" : "Добавить в избранное";
+  button.setAttribute("aria-label", button.title);
+  button.setAttribute("aria-pressed", String(active));
+  button.innerHTML = icon(bookmark);
+  if (active) button.querySelector("svg").style.fill = "currentColor";
+  button.onclick = () => {
+    if (active) saved.delete(current);
+    else saved.add(current);
+    storeSetting("saved", [...saved]);
+    updateSave();
+  };
+}
+
+</script>
+    <script>
+// a — аспект, c — время, p — местоимение, w — глагол
+let a = 0,
+  c = 1,
+  p = "he",
+  w = "work";
+const tip = (t, x, k = "") => `<span class="tip ${k}" tabindex="0" data-tip="${t}">${x}</span>`;
+const hint = (k, x) =>
+  k == "n"
+    ? "not: делает предложение отрицательным"
+    : k == "s"
+      ? "Местоимение: кто действует"
+      : k == "a"
+        ? "Вспомогательный глагол: показывает время"
+        : "Основной глагол «" +
+          w +
+          "»: " +
+          (x.endsWith("ing")
+            ? "форма с -ing"
+            : a == 2
+              ? "V3, причастие"
+              : x == w
+                ? "начальная форма (V1)"
+                : a == 0 && c == 0
+                  ? "прошедшая форма (V2)"
+                  : "с окончанием -s для he, she, it");
+const sp = (k, x) => (x ? tip(hint(k, x), x, k) : "");
+
+const cap = (x) => x[0].toUpperCase() + x.slice(1);
+function aux(s, aspect = a, period = c) {
+  const a = aspect, c = period;
+  const one = ["he", "she", "it"].includes(s),
+    have = one ? "has" : "have";
+  if (a == 0) return c == 2 ? "will" : c == 0 ? "did" : one ? "does" : "do";
+  if (a == 1)
+    return [s == "I" || one ? "was" : "were", s == "I" ? "am" : one ? "is" : "are", "will be"][c];
+  if (a == 2) return ["had", have, "will have"][c];
+  return ["had been", have + " been", "will have been"][c];
+}
+function say(s, t) {
+  const [vs, v2, v3, ing] = tenseEntry(w).forms,
+    [first, ...rest] = aux(s).split(" "),
+    r = rest.join(" "),
+    end = exampleEnding(a,c);
+  let verb = [w, ing, v3, ing][a],
+    x;
+  if (a == 0 && c < 2 && t == 0) {
+    verb = c == 0 ? v2 : ["he", "she", "it"].includes(s) ? vs : w;
+    x = [sp("s", cap(s))];
+  } else
+    x =
+      t == 2
+        ? [sp("a", cap(first)), sp("s", s), sp("a", r)]
+        : [sp("s", cap(s)), sp("a", first), t == 1 ? sp("n", "not") : "", sp("a", r)];
+  return [...x, sp("v", verb), end].filter(Boolean).join(" ") + (t == 2 ? "?" : ".");
+}
+function formulas() {
+  const V = ["V1", "V-ing", "V3", "V-ing"][a];
+  const full = [
+    ["did", "do / does", "will"],
+    ["was / were", "am / is / are", "will be"],
+    ["had", "have / has", "will have"],
+    ["had been", "have been / has been", "will have been"],
+  ][a][c];
+  let [first, ...rest] = full.split(" "),
+    tail = "";
+  if (full.includes("/")) {
+    const q = full.split(" / ");
+    first = q.map((x) => x.split(" ")[0]).join(" / ");
+    rest = q[0].split(" ").slice(1);
+  }
+  tail = rest.join(" ");
+  const pos = a == 0 && c < 2 ? (c == 0 ? "V2" : "V1 (he, she, it: V1 + s)") : full + " + " + V;
+  return [
+    pos,
+    [first, "not", tail, "+", V].filter(Boolean).join(" "),
+    [first, "+ кто +", tail, V].filter(Boolean).join(" ") + "?",
+  ];
+}
+const shortNeg = () =>
+  a == 0
+    ? ["didn’t", "don’t, doesn’t", "won’t"][c]
+    : c == 2
+      ? "won’t"
+      : c == 0
+        ? a == 1
+          ? "wasn’t, weren’t"
+          : "hadn’t"
+        : a == 1
+          ? "isn’t, aren’t (после I: I’m not)"
+          : "haven’t, hasn’t";
+
+</script>
+    <script>
+// Контекст, инфинитив, настоящее (я/он/мы/они), прошедшее, результат и простое будущее.
+const verbPhrases = {
+ drive:"a car|машину|водить вожу водит водим водят водил поводил повожу поводит поводим поводят",
+ write:"a letter|письмо|писать пишу пишет пишем пишут писал написал напишу напишет напишем напишут",
+ go:"to school|в школу|идти иду идёт идём идут шёл ушёл уйду уйдёт уйдём уйдут",
+ study:"English|английский|изучать изучаю изучает изучаем изучают изучал поизучал поизучаю поизучает поизучаем поизучают",
+ swim:"in the lake|в озере|плавать плаваю плавает плаваем плавают плавал поплавал поплаваю поплавает поплаваем поплавают",
+ run:"in the park|в парке|бегать бегаю бегает бегаем бегают бегал побегал побегаю побегает побегаем побегают",
+ sing:"a song|песню|петь пою поёт поём поют пел спел спою споёт споём споют",
+ sleep:"| |спать сплю спит спим спят спал поспал посплю поспит поспим поспят",
+ read:"a book|книгу|читать читаю читает читаем читают читал прочитал прочитаю прочитает прочитаем прочитают",
+ eat:"lunch|обед|есть ем ест едим едят ел съел съем съест съедим съедят",
+ dance:"with friends|с друзьями|танцевать танцую танцует танцуем танцуют танцевал потанцевал потанцую потанцует потанцуем потанцуют",
+ walk:"in the park|в парке|гулять гуляю гуляет гуляем гуляют гулял погулял погуляю погуляет погуляем погуляют",
+ cook:"dinner|ужин|готовить готовлю готовит готовим готовят готовил приготовил приготовлю приготовит приготовим приготовят",
+ play:"tennis|в теннис|играть играю играет играем играют играл сыграл сыграю сыграет сыграем сыграют",
+ speak:"to the teacher|с учителем|говорить говорю говорит говорим говорят говорил поговорил поговорю поговорит поговорим поговорят",
+ ride:"a horse|верхом|ездить езжу ездит ездим ездят ездил поездил поезжу поездит поездим поездят",
+ say:"the line|реплику|произносить произношу произносит произносим произносят произносил произнёс произнесу произнесёт произнесём произнесут",
+ tell:"a story|историю|рассказывать рассказываю рассказывает рассказываем рассказывают рассказывал рассказал расскажу расскажет расскажем расскажут",
+ bring:"food|еду|приносить приношу приносит приносим приносят приносил принёс принесу принесёт принесём принесут",
+ take:"photos|фотографии|делать делаю делает делаем делают делал сделал сделаю сделает сделаем сделают",
+ make:"breakfast|завтрак|готовить готовлю готовит готовим готовят готовил приготовил приготовлю приготовит приготовим приготовят",
+ do:"the exercises|упражнения|делать делаю делает делаем делают делал сделал сделаю сделает сделаем сделают",
+};
+
+</script>
+    <script>
+// Дополнительный пример только для тренажёра времён.
+const drivingExample = {forms:["drives","drove","driven","driving"],ru:"водить машину"};
+function tenseEntry(key) {
+  return entries[key] ?? (key === "drive" ? drivingExample : undefined);
+}
+
+function verbPicker() {
+  return `<div class="verbPicker">
+    ${route === "tenses" ? '<label for="verbInput">Введите или выберите глагол</label>' : ""}
+    <input id="verbInput" type="search" role="combobox" aria-autocomplete="list"
+      aria-expanded="false" aria-controls="verbHits" autocomplete="off" spellcheck="false"
+      aria-label="Найти глагол" placeholder="Найти глагол: take или брать" value="${route === "tenses" ? w : ""}">
+    <div id="verbMenu" hidden><div id="verbHits" role="listbox" aria-label="Глаголы"></div>
+      <p role="status" hidden>Глагол не найден</p></div>
+  </div>`;
+}
+
+function highlightVerb(field, index) {
+  const options = [...$("#verbHits").children];
+  field.removeAttribute("aria-activedescendant");
+  options.forEach((option,i) => option.setAttribute("aria-selected", i === index));
+  if (options[index]) {
+    field.setAttribute("aria-activedescendant", options[index].id);
+    options[index].scrollIntoView({block:"nearest"});
+  }
+}
+
+function showVerbs(field, query) {
+  const normalize = s => s.toLowerCase().replaceAll("ё","е").trim();
+  const q = normalize(query);
+  const found = [...new Set([...keys,"drive"])].filter(k => tenseEntry(k).forms &&
+    [k,...tenseEntry(k).forms,...tenseEntry(k).ru.split(",")].some(x => normalize(x).startsWith(q)));
+  $("#verbHits").innerHTML = found.map(k =>
+    `<button type="button" role="option" tabindex="-1" id="choice-${k}" data-choice="${k}">${k}<span>${tenseEntry(k).ru}</span></button>`
+  ).join("");
+  $("#verbMenu p").hidden = found.length !== 0;
+  $("#verbMenu").hidden = false;
+  field.setAttribute("aria-expanded","true");
+  highlightVerb(field, q ? 0 : found.indexOf(w));
+}
+
+function closeVerbs(field) {
+  field.value = route === "tenses" ? w : "";
+  field.setAttribute("aria-expanded","false");
+  field.removeAttribute("aria-activedescendant");
+  $("#verbMenu").hidden = true;
+}
+
+function chooseVerb(key) {
+  w = key;
+  route === "tenses" ? tenseOverview() : updateTenseExamples();
+}
+
+page.addEventListener("focusin", ({target}) => {
+  if (target.id !== "verbInput") return;
+  target.select();
+  showVerbs(target, "");
+});
+page.addEventListener("input", ({target}) => {
+  if (target.id === "verbInput") showVerbs(target, target.value);
+});
+page.addEventListener("mousedown", e => {
+  if (e.target.closest("[data-choice]")) e.preventDefault();
+});
+page.addEventListener("focusout", e => {
+  if (e.target.id === "verbInput" && e.target.isConnected && !e.relatedTarget?.closest("[data-choice]"))
+    closeVerbs(e.target);
+});
+page.addEventListener("click", e => {
+  const option = e.target.closest("[data-choice]");
+  if (option) chooseVerb(option.dataset.choice);
+  if (e.target.id === "verbInput" && e.target.value === w) {
+    e.target.select();
+    showVerbs(e.target, "");
+  }
+});
+page.addEventListener("keydown", e => {
+  const field = e.target;
+  if (field.id !== "verbInput" || e.isComposing) return;
+  const active = document.getElementById(field.getAttribute("aria-activedescendant"));
+  if (e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    closeVerbs(field);
+    field.select();
+  } else if (e.key === "Enter" && active) {
+    e.preventDefault();
+    chooseVerb(active.dataset.choice);
+  } else if (["ArrowDown","ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    if ($("#verbMenu").hidden) return showVerbs(field,"");
+    const list = [...$("#verbHits").children];
+    if (list.length) highlightVerb(field,(list.indexOf(active)+(e.key==="ArrowDown"?1:-1)+list.length)%list.length);
+  }
+});
+
+function verbTail(aspect, word = w) {
+  if (word === "work") return "";
+  if (aspect === 3 && w === "say") return "the same line over and over";
+  return verbPhrases[word]?.split("|")[0] ?? tenseEntry(word).tail;
+}
+function translateVerb(aspect, period, subject) {
+  if (!verbPhrases[w]) return w + " — " + tenseEntry(w).ru;
+  const [,object,forms] = verbPhrases[w].split("|");
+  const f = forms.split(" ");
+  const [who,i,end,will] = {
+    I:["я",1,"(а)","буду"],you:["вы",3,"и","будете"],he:["он",2,"","будет"],
+    she:["она",2,"а","будет"],it:["оно",2,"о","будет"],we:["мы",3,"и","будем"],they:["они",4,"и","будут"]
+  }[subject];
+  const past = x => subject === "I" && /(шёл|нёс)$/.test(x) ? x+"\/"+x.replace("шёл","шла").replace("нёс","несла") : end && subject !== "I" ? x.replace("шёл","шл").replace("нёс","несл")+end : x+end;
+  let present = f[i], future = f[i+6], obj = object.trim();
+  if (w === "go" && !aspect) present = ["","хожу","ходит","ходим","ходят"][i];
+  if (w === "say" && aspect === 3) obj = "одну и ту же реплику";
+  const process = [past(f[5]),present,will+" "+f[0]][period];
+  const result = period === 2 ? future : past(f[6]);
+  const when = [
+    ["вчера","каждый день","завтра"],
+    ["вчера в пять","сейчас","завтра в пять"],
+    ["вчера к полудню","уже","к пятнице"],
+    ["вчера к полудню","сейчас","завтра к полудню"]
+  ][aspect][period];
+  const sentence = [when,who,aspect===2?result:process,obj,aspect===3?"уже два часа":""].filter(Boolean);
+  if (period===1) [sentence[0],sentence[1]]=[who,when];
+  if (period===1 && aspect===3) sentence.splice(1,1);
+  if (period===1 && aspect===0) sentence.push(sentence.splice(1,1)[0]);
+  return cap(sentence.join(" "))+".";
+}
+
+</script>
+    <script>
+// Подписи описывают один конкретный сценарий для каждой формы.
+const timeScenes = [
+  ["Работа закончена вчера", "Работа повторяется каждый день", "Работа запланирована на завтра"],
+  ["Вчера в пять работа шла", "Работа идёт сейчас", "Завтра в пять работа будет идти"],
+  ["Вчера к полудню весь список уже разобрали", "Весь список уже разобрали", "К пятнице разберут весь список"],
+  ["К полудню вчера работа шла уже два часа", "Работа идёт уже два часа", "Завтра к полудню пройдёт два часа с начала работы"],
+];
+
+function timeFigure(aspect, period) {
+  const ref = [68, 150, 232][period];
+  const wave = aspect === 1 || aspect === 3;
+  const start = ref - (aspect === 3 ? 56 : 28);
+  const end = aspect === 3 ? ref : ref + 28;
+  const dot = (x, open = false) =>
+    `<circle class="event ${open ? 'open' : ''}" cx="${x}" cy="22" r="4.5"/>`;
+  let shape;
+  if (wave) {
+    const path = Array.from({length: (end-start)/14}, () => "q3.5 -14 7 0 t7 0").join(" ");
+    shape = `<path class="duration" pathLength="1" d="M${start} 22 ${path}"/>`;
+  } else if (aspect === 2) {
+    shape = `<path class="result" d="M${ref-46} 22 H${ref}"/>` + dot(ref-46);
+  } else {
+    shape = period === 1 ? [42,96,150,204,258].map(x => dot(x,true)).join("") : dot(ref,period===2);
+  }
+  return `<figure class="timeFigure">
+    <svg viewBox="0 0 300 56" aria-hidden="true">
+      <path class="axis" d="M4 22 H296 m-6 -4 l6 4 -6 4 M150 7 V36"/>
+      ${aspect ? `<path class="reference" d="M${ref} 10 v24"/>` : ""}
+      ${shape}
+      <text x="4" y="51">прошлое</text><text x="150" y="51" text-anchor="middle">сейчас</text><text x="296" y="51" text-anchor="end">будущее</text>
+    </svg>
+    <figcaption>${timeScenes[aspect][period]}</figcaption>
+  ${route === "tenses" ? "" : `<div class="sceneExample">${timeExample(aspect,period,"work","he")}</div>`}</figure>`;
+}
+
+function exampleEnding(aspect, period, verbKey = w) {
+  if (aspect === 2) {
+    if (verbKey === "work") return ["through the list by noon yesterday","through the whole list","through the list by Friday"][period];
+    return [verbTail(aspect,verbKey), ["by noon yesterday","","by Friday"][period]].filter(Boolean).join(" ");
+  }
+  const marker = aspect === 3
+    ? ["for two hours by noon yesterday","for two hours","for two hours by noon tomorrow"][period]
+    : D[aspect][period][2];
+  return [verbTail(aspect,verbKey), marker].filter(Boolean).join(" ");
+}
+
+function timeExample(aspect, period, word = w, subject = p) {
+  const [third,past,part,ing] = tenseEntry(word).forms;
+  const simple = aspect===0 && period!==2;
+  const helper = simple ? "" : aux(subject,aspect,period);
+  const verb = simple ? (period===0 ? past : ["he","she","it"].includes(subject) ? third : word)
+    : [word,ing,part,ing][aspect];
+  return [cap(subject),helper && `<span class="helper">${helper}</span>`,
+    `<span class="action">${verb}</span>`,exampleEnding(aspect,period,word)].filter(Boolean).join(" ")+".";
+}
+
+function timeTranslation(aspect, period, subject) {
+  if (w !== "work") return translateVerb(aspect,period,subject);
+  const [who, present, past, future, suffix] = {
+    I: ["Я", "работаю", "работал(а)", "буду", "(а)"],
+    you: ["Вы", "работаете", "работали", "будете", "и"],
+    he: ["Он", "работает", "работал", "будет", ""],
+    she: ["Она", "работает", "работала", "будет", "а"],
+    it: ["Оно", "работает", "работало", "будет", "о"],
+    we: ["Мы", "работаем", "работали", "будем", "и"],
+    they: ["Они", "работают", "работали", "будут", "и"],
+  }[subject];
+  const finish = {I:"разберу",you:"разберёте",he:"разберёт",she:"разберёт",
+    it:"разберёт",we:"разберём",they:"разберут"}[subject];
+  return [
+    [`${who} ${past} вчера.`, `${who} ${present} каждый день.`, `${who} ${future} работать завтра.`],
+    [`Вчера в пять ${who.toLowerCase()} ${past}.`, `${who} сейчас ${present}.`, `Завтра в пять ${who.toLowerCase()} ${future} работать.`],
+    [`Вчера к полудню ${who.toLowerCase()} уже разобрал${suffix} весь список.`, `${who} уже разобрал${suffix} весь список.`, `К пятнице ${who.toLowerCase()} ${finish} весь список.`],
+    [`Вчера к полудню ${who.toLowerCase()} ${past} уже два часа.`, `${who} ${present} уже два часа.`, `Завтра к полудню ${who.toLowerCase()} ${future} работать уже два часа.`],
+  ][aspect][period];
+}
+
+function tenseOverview() {
+  page.innerHTML = `<div class="row" role="group" aria-label="Местоимение">
+    ${["I","you","he","she","it","we","they"].map(s =>
+      `<button data-p="${s}" aria-pressed="${s===p}">${s}</button>`).join("")}
+    </div>
+    ${verbPicker()}<p class="timeKey">Точка — завершённое действие. Кружок — повторение или план. Волна — процесс. Цветная черта — момент, с которым сравниваем действие.</p>
+    <div class="timeGrid">${aspects.map((name,i) => times.map((period,j) =>
+      `<a class="timeTile" href="#tense${j}${i}"><strong>${period} ${name}</strong>
+      <div lang="en">${timeExample(i,j)}</div>
+      <span class="translation">${timeTranslation(i,j,p)}</span>
+      ${timeFigure(i,j)}</a>`).join("")).join("")}</div>`;
+  animateTimes();
+}
+
+const timeObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      timeObserver.unobserve(entry.target);
+    }
+  }
+});
+function animateTimes() {
+  timeObserver.disconnect();
+  page.querySelectorAll(".timeFigure").forEach(el => timeObserver.observe(el));
+}
+
+</script>
+    <script>
+function lessonTranslation(type) {
+  const phrase = timeTranslation(a,c,p);
+  if (!type || (w !== "work" && !verbPhrases[w])) return phrase;
+  if (type === 2) return phrase.replace(/\.$/, "?");
+  // В отрицательных примерах «уже» меняется на «ещё» для результата.
+  if (a === 2) return phrase.replace(/уже /,"").replace(
+    /(^| )(я|вы|он|она|оно|мы|они) /iu, "$1$2 ещё не ");
+  if (a === 0 && c === 1) return phrase.replace(" каждый день.", " не каждый день.");
+  if (a === 3 && c === 1) return phrase.replace(" уже два часа.", ".").replace(" ", " уже два часа не ");
+  return phrase.replace(/(^| )(я|вы|он|она|оно|мы|они) (сейчас )?/iu, "$1$2 $3не ");
+}
+
+function scheme() {
+  const A = [
+    [["did"], ["do", "does"], ["will"]],
+    [["was", "were"], ["am", "is", "are"], ["will"]],
+    [["had"], ["have", "has"], ["will"]],
+    [["had"], ["have", "has"], ["will"]],
+  ][a][c];
+  const N = [
+    [["didn’t"], ["don’t", "doesn’t"], ["won’t"]],
+    [["wasn’t", "weren’t"], ["am not", "isn’t", "aren’t"], ["won’t"]],
+    [["hadn’t"], ["haven’t", "hasn’t"], ["won’t"]],
+    [["hadn’t"], ["haven’t", "hasn’t"], ["won’t"]],
+  ][a][c];
+  const tail = [
+    ["V", "V", "V"],
+    ["Ving", "Ving", "be Ving"],
+    ["V3", "V3", "have V3"],
+    ["been Ving", "been Ving", "have been Ving"],
+  ][a][c];
+  const st = (list, k) =>
+    `<span class="stack ${k}">${list.map((x) => `<span>${x}</span>`).join("")}</span>`;
+  const main = (x) => `<span class="v">${x}</span>`;
+  const pos =
+    a == 0 && c == 0
+      ? main("V2 / Ved")
+      : a == 0 && c == 1
+        ? st(["V", "V+s"], "v")
+        : `${st(A, "a")} + ${main(tail)}`;
+  const rows = [
+    ["Утверждение", pos],
+    ["Вопрос", `${st(A.map(cap), "a")} + кто + ${main(tail)}?`],
+    ["Отрицание", `${st(N, "n")} + ${main(tail)}`],
+  ];
+  return `<div class="scheme">${rows
+    .map(([l, f], i) => {
+      const type = [0, 2, 1][i];
+      const [en, ru] = D[a][c][3][type].split("|");
+      return `<div><small>${l}</small><p>${f}</p><div class="eg">${en}<span class="ruExample">${ru}</span></div></div>`;
+    })
+    .join("")}</div>`;
+}
+function draw() {
+  const [use, marks] = D[a][c];
+  page.innerHTML = `<div class="crumb"><a href="#topics">Грамматика</a> / <a href="#tenses">Времена</a></div>
+<div class="periods">${["Прошедшее", "Настоящее", "Будущее"].map((name, j) => '<a href="#tense' + j + a + '" ' + (j === c ? 'aria-current="true"' : "") + ">" + name + "</a>").join("")}</div>
+<div class="tabs" aria-label="Формы времени">${aspects.map((name, k) => '<a href="#tense' + c + k + '" ' + (k === a ? 'aria-current="page"' : "") + ">" + name + "</a>").join("")}</div>
+<h2 class="lessonTitle">${times[c]} ${aspects[a]}</h2><p class="use">${use.replace(/\*(.+?)\*/g, "<mark>$1</mark>")}</p><p class="m">Слова-подсказки: ${marks
+    .split(", ")
+    .map((m) => tip(RU[m] || m, m))
+    .join(" ")}</p>${timeFigure(a,c)}
+${scheme()}
+<div class="cols"></div>`;
+  updateTenseExamples();
+  animateTimes();
+}
+
+function updateTenseExamples() {
+  const f = formulas();
+  const btn = (k, list, cur) =>
+    `<div class="row">${list.map((x) => `<button data-${k}="${x}" aria-pressed="${x == cur}">${x}</button>`).join("")}</div>`;
+  const names = ["Утверждение", "Отрицание", "Вопрос"];
+  const simple = a == 0 && c < 2;
+  const neg = `Ставим not после ${a == 0 || (a == 1 && c < 2) || (a == 2 && c < 2) ? "вспомогательного" : "первого вспомогательного"} глагола. ${simple ? "Основной глагол возвращается в начальную форму: ни -s, ни V2." : ""} Сокращения: ${shortNeg()}.`;
+  const q = `Первый вспомогательный глагол выносим перед местоимением. Вопросительное слово (where, why, how) ставится ещё раньше. В кратком ответе повторяем этот же глагол: Yes, I ${aux("I").split(" ")[0]}.`;
+  $(".cols").innerHTML = `<section class="card"><h3>С какими местоимениями какая форма</h3><div class="scroll"><table><tr><th>Кто</th>${names.map((n) => `<th>${n}</th>`).join("")}</tr>${[
+    ["I", "I"],
+    ["he, she, it", "he"],
+    ["you, we, they", "they"],
+  ]
+    .map(([l, s]) => `<tr><td>${l}</td>${[0, 1, 2].map((t) => `<td>${say(s, t)}</td>`).join("")}</tr>`)
+    .join("")}</table></div></section>
+<section class="card"><h3>Попробуйте сами</h3>
+<div class="tenseControls">${btn("p", ["I", "you", "he", "she", "it", "we", "they"], p)}${verbPicker()}${btn("w", ["work", "write", "go", "study", "read", "play", "eat", "drive"], w)}
+<div class="verbForms" aria-live="polite">${w} · ${tenseEntry(w).forms[1]} · ${tenseEntry(w).forms[2]} — ${tenseEntry(w).ru}</div></div>
+${names.map((n, t) => `<div class="box"><p class="m">${n}: ${f[t]}</p><p class="ex">${say(p, t)}</p><small class="practiceRu">${lessonTranslation(t)}</small>${t ? `<p>${t == 1 ? neg : q}</p>` : ""}</div>`).join("")}</section>`;
+}
+page.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p],[data-w]");
+  if (!b) return;
+  if (b.dataset.p) p = b.dataset.p;
+  else w = b.dataset.w;
+  const attr = b.attributes[0].name;
+  if (route === "tenses") tenseOverview();
+  else updateTenseExamples();
+  page.querySelector("[" + attr + '="' + b.getAttribute(attr) + '"]').focus({ preventScroll: true });
+});
+
+</script>
+    <script>
+function lesson(n = 0) {
+  const {intro, examples, next, source, quiz} = lessons[route];
+
+  const {prompt,choices} = quiz;
+  page.innerHTML = `<p class="lead">${intro}</p>
+ <div class="study"><section><h2>Попробуйте сами</h2>
+ ${options(
+   examples.map(example => example.label),
+   n,
+   "selectVariant",
+ )}
+ <div aria-live="polite" id="sample"></div></section>
+ <section><h2>Проверьте себя</h2><p class="question">${prompt}</p>
+ ${options(choices, -1, "grade")}<p role="status" id="feedback">Выберите подходящий вариант.</p></section></div>
+ <footer><a class="link" href="#${next}">${titles[next]} →</a>
+ ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+  selectVariant(n);
+}
+function selectVariant(n) {
+  const {line, explanation: reason, translation} = lessons[route].examples[n];
+  page
+    .querySelectorAll(".study section:first-child button")
+    .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
+  $("#sample").innerHTML =
+    `<div class="line">${line}</div><p class="translation">${translation}</p><p>${reason}</p>`;
+}
+function grade(n) {
+  const {prompt, choices, answer, explanation: reason} = lessons[route].quiz;
+  page
+    .querySelectorAll(".study section:last-child button")
+    .forEach((button, i) => button.setAttribute("aria-pressed", i === n));
+  $(".question").textContent = prompt.replace("___", choices[n]);
+  $("#feedback").textContent = (choices[n] === answer ? "Верно. " : "Попробуйте ещё раз. ") + reason;
+}
+function partsLesson() {
+  const choices = [0, 0, 0, 0];
+  let selected = 0;
+  page.innerHTML = `<p class="lead">Часть речи показывает, к какой группе относится слово. Член предложения — какую роль оно играет в этой фразе.</p>
+ <p class="m">Нажмите на слово, чтобы разобрать его и подобрать замену.</p>
+ <div id="tokens" lang="en">${choices.map((_, i) => "<button></button>").join(" ")}.</div>
+ <div id="meaning" aria-live="polite"></div>
+ <div class="study"><section><h2 id="kind"></h2><p id="role"></p><div class="options" id="swap"></div><p id="why" aria-live="polite"></p></section>
+ <section><h2>Проверьте себя</h2><p>Какой член предложения отвечает здесь на вопрос «что читают?»</p>
+ <div class="options" id="trial"><button>Подлежащее</button><button>Сказуемое</button><button>Дополнение</button></div><p role="status" id="reply"></p></section></div>
+ <footer><a href="#topics" class="link">Каталог грамматики</a><a href="#basicOrder">Базовый порядок слов →</a></footer>`;
+  const tokens = [...page.querySelectorAll("#tokens button")];
+  // Временное наречие оставляем в конце для обоих вариантов.
+  function render() {
+    choices[1] = choices[0];
+    const [en, ru] = sentenceSets.map((set) => set.map((list, i) => list[choices[i]]));
+    tokens.forEach((button, i) => {
+      button.textContent = en[i];
+      button.setAttribute("aria-pressed", selected === i);
+      button.onclick = () => {
+        selected = i;
+        render();
+      };
+    });
+    $("#meaning").textContent = [ru[0], ru[3], ru[1], ru[2]].join(" ") + ".";
+    $("#kind").textContent = ["Местоимение", "Глагол", "Существительное", "Наречие"][selected];
+    $("#role").textContent = [
+      "Подлежащее. Кто читает?",
+      "Сказуемое. Что делает подлежащее?",
+      "Прямое дополнение. Что читают?",
+      "Обстоятельство времени. Как часто читают?",
+    ][selected];
+    const index = selected === 1 ? 0 : selected;
+    const agreement = choices[0]
+      ? "С they используем read без окончания."
+      : "С she в Present Simple добавляем -s к read.";
+    $("#why").textContent = [
+      agreement,
+      "Смените подлежащее, чтобы изменить форму глагола. " + agreement,
+      "Оба слова стоят во множественном числе. Замена дополнения не меняет форму глагола.",
+      "Меняется частота действия. Подлежащее и глагол остаются прежними.",
+    ][selected];
+    const swap = $("#swap");
+    swap.replaceChildren();
+    sentenceSets[0][index].forEach((label, k) => {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.setAttribute("aria-pressed", choices[index] === k);
+      button.onclick = () => {
+        choices[index] = k;
+        render();
+        swap.children[k].focus({ preventScroll: true });
+      };
+      swap.append(button);
+    });
+    $("#reply").textContent = "";
+    page.querySelectorAll("#trial button").forEach((button, k) => {
+      button.setAttribute("aria-pressed", false);
+      button.onclick = () => {
+        page
+          .querySelectorAll("#trial button")
+          .forEach((el) => el.setAttribute("aria-pressed", el === button));
+        $("#reply").textContent = [
+          "Подлежащее — " + en[0] + ". Оно отвечает на вопрос «кто?».",
+          "Сказуемое " + en[1] + " обозначает действие. Найдите его объект.",
+          "Верно! " + en[2] + " — то, что читают.",
+        ][k];
+      };
+    });
+  }
+  render();
+}
+function grammarCatalog() {
+  const sections = Object.entries(groups[1][2]).slice(1);
+  page.innerHTML = `<p class="intro">Начните с <a href="#parts">разбора предложения</a> или выберите вопрос, который хотите разобрать.</p>
+ <div class="catalog">${sections
+   .map(
+     ([title, ids]) => `<section><h2>${title}</h2>
+ ${ids
+   .filter((id) => grammarCards[id])
+   .map(
+     (id) =>
+       `<a href="#${id}"><b>${titles[id]}</b><span>${grammarCards[id][0]}</span><small lang="en">${grammarCards[id][1]}</small></a>`,
+   )
+   .join("")}</section>`,
+   )
+   .join("")}</div>`;
+}
+
+function basicOrderLesson() {
+  page.innerHTML = `
+    <p class="lead">В обычном утверждении с прямым дополнением сначала называем того, кто действует, затем действие и его объект.</p>
+    <div class="study">
+      <section>
+        <h2>Кто кому помогает?</h2>
+        <div id="roles" class="order-words" aria-live="polite"></div>
+        <p id="translated"></p>
+        <button class="cta" id="reverse">Поменять имена местами</button>
+        <p id="explain"></p>
+        <p>У некоторых глаголов дополнение не требуется. Например, в <span lang="en">Mia <em>smiles</em>.</span> есть только подлежащее и сказуемое. Мия улыбается.</p>
+      </section>
+      <section>
+        <h2>Соберите предложение</h2>
+        <div id="orderTasks" class="options"></div>
+        <p class="question" id="goal"></p>
+        <p>Нажмите на два слова, чтобы поменять их местами. Начните с того, кто выполняет действие.</p>
+        <div class="order-words" id="arrange" lang="en"></div>
+        <button class="cta" id="verify">Проверить</button>
+        <button class="link" id="restart">Сначала</button>
+        <p role="status" id="orderHint"></p>
+      </section>
+    </div>
+    <footer><a class="link" href="#order">Вопросы с do и does →</a>
+    <a href="https://dictionary.cambridge.org/grammar/british-grammar/clauses" target="_blank" rel="noopener noreferrer">Cambridge Grammar · Clauses</a></footer>`;
+
+  let reversed = false;
+  function demonstrate() {
+    const { words, translations } = orderExamples[0];
+    const [who, verb, whom] = reversed ? [...words].reverse() : words;
+    $("#roles").innerHTML = `<span><small>Кто?</small>${who}</span>
+      <span><small>Что делает?</small><em>${verb}</em></span>
+      <span><small>Кому?</small>${whom}.</span>`;
+    $("#translated").textContent = translations[Number(reversed)];
+    $("#explain").textContent = `${who} — подлежащее, ${whom} — дополнение. Оба имени стоят в единственном числе, поэтому форма helps сохраняется.`;
+  }
+  $("#reverse").onclick = () => { reversed = !reversed; demonstrate(); };
+  demonstrate();
+
+  const hint = $("#orderHint");
+  let task, target, arrangement, selected;
+  function start(index) {
+    task = index;
+    const item = orderExamples[index];
+    target = index === 1 ? item.words : [...item.words].reverse();
+    arrangement = [target[1], target[2], target[0]];
+    selected = null;
+    hint.textContent = "";
+    $("#goal").textContent = item.translations[Number(index !== 1)];
+    [...$("#orderTasks").children].forEach((b,i) => b.setAttribute("aria-pressed", i === index));
+    refresh();
+  }
+  function refresh() {
+    [...$("#arrange").children].forEach((b,i) => {
+      b.textContent = arrangement[i];
+      b.setAttribute("aria-pressed", selected === i);
+    });
+  }
+  function swap(i) {
+    hint.textContent = "";
+    if (selected === null) selected = i;
+    else {
+      [arrangement[i], arrangement[selected]] = [arrangement[selected], arrangement[i]];
+      selected = null;
+    }
+    refresh();
+  }
+  orderExamples.forEach((item,i) => {
+    const tab = document.createElement("button");
+    tab.textContent = "№ " + (i+1);
+    tab.onclick = () => start(i);
+    $("#orderTasks").append(tab);
+  });
+
+  orderExamples[0].words.forEach((_,i) => {
+    const word = document.createElement("button");
+    word.onclick = () => swap(i);
+    $("#arrange").append(word);
+  });
+  $("#restart").onclick = () => start(task);
+  $("#verify").onclick = () => {
+    selected = null;
+    refresh();
+    if (arrangement[1] !== target[1]) {
+      hint.textContent = "Поставьте глагол " + target[1] + " между именами.";
+    } else if (arrangement[0] !== target[0]) {
+      hint.textContent = "Так тоже можно сказать, но смысл изменился. Сейчас действие выполняет " + arrangement[0] + ". Сверьтесь с переводом.";
+    } else {
+      hint.textContent = "Верно! " + arrangement.join(" ") + ". " + $("#goal").textContent;
+    }
+  };
+  start(0);
+}
+
+</script>
+    <script>
+const tokens = ["here", "she", "work", "Does"];
+function pick(n) {
+  answer.push(n);
+  exercise();
+}
+function undo(n) {
+  answer.splice(n, 1);
+  exercise();
+}
+function exercise() {
+  const chip = (n, action, k) =>
+    '<button onclick="' + action + "(" + k + ')">' + tokens[n] + "</button>";
+  page.innerHTML =
+    '<section><h2>Она здесь работает?</h2><p>Собери вопрос по словам. Нажми на выбранное слово, чтобы вернуть его.</p><div id="answer" class="options">' +
+    answer.map((n, k) => chip(n, "undo", k)).join("") +
+    ' ?</div><div class="options">' +
+    tokens.map((_, n) => (answer.includes(n) ? "" : chip(n, "pick", n))).join("") +
+    '</div><button class="cta" onclick="check()">Проверить</button> <button onclick="answer=[];exercise()">Сначала</button><p id="feedback" role="status"></p><a class="link" href="#order">К правилу →</a></section>';
+}
+function check() {
+  $("#feedback").textContent =
+    answer.length < 4
+      ? "Используй все четыре слова."
+      : answer.join("") === "3120"
+        ? "Верно! Does she work here?"
+        : answer[0] !== 3
+          ? "Начни с вспомогательного глагола Does."
+          : answer[1] !== 1
+            ? "После Does поставь местоимение she."
+            : "Сначала действие work, затем место here.";
+}
+
+</script>
+    <script>
+function showWord(id) {
+  const [title, meaning, example] = words[id];
+  modal.innerHTML =
+    "<h2>" +
+    title +
+    "</h2><em>" +
+    meaning +
+    "</em><p>" +
+    example +
+    '</p><button onclick="modal.close()">Закрыть</button>';
+  modal.showModal();
+}
+function example() {
+  const aux = plural ? "do" : "does",
+    who = plural ? "they" : "she";
+  const lines = [
+    (plural ? "They" : "She") + " <em>work" + (plural ? "" : "s") + "</em> here.",
+    (plural ? "They" : "She") + " <i>" + aux + "</i> <strong>not</strong> <em>work</em> here.",
+    "<i>" + (plural ? "Do" : "Does") + "</i> " + who + " <em>work</em> here?",
+  ];
+  return (
+    "<section><h2>Измени предложение</h2>" +
+    options(["She", "They"], plural, "changeWho") +
+    options(["Утверждение", "Отрицание", "Вопрос"], form, "changeForm") +
+    '<div class="line" aria-live="polite">' +
+    lines[form].replace(
+      /<em>(.*?)<\/em>/,
+      '<button onclick="showWord(&quot;work&quot;)"><em>$1</em></button>',
+    ) +
+    "</div><p>" +
+    (form
+      ? (form === 2
+          ? "В вопросе " + aux + " стоит перед подлежащим. "
+          : "После " + aux + " ставим not. ") + "Глагол work остаётся в начальной форме."
+      : plural
+        ? "После they используем work без окончания."
+        : "В Present Simple после she добавляем к work окончание -s.") +
+    '</p><a class="link" href="#' +
+    (route === "home" ? "order" : "practice") +
+    '">' +
+    (route === "home" ? "Как устроен вопрос" : "Собрать вопрос") +
+    " →</a></section>"
+  );
+}
+function changeWho(n) {
+  plural = n;
+  paint();
+}
+function changeForm(n) {
+  form = n;
+  paint();
+}
+function changeVoice(n) {
+  passive = n;
+  paint();
+}
+function changeSubject(n) {
+  subject = n;
+  paint();
+}
+function paint() {
+  if (route === "topics" || route === "words")
+    page.innerHTML = list(route === "topics" ? topics : words);
+  else if (route === "practice") exercise();
+  else if (route === "order")
+    page.innerHTML =
+      "<p>В общем вопросе в Present Simple с глаголом work порядок такой</p><h2><i>Do / Does</i> + кто + <em>work</em> + где?</h2>" +
+      example();
+  else if (route === "voice") {
+    const e=voiceExamples[voiceIndex];
+    const agent=e.subject.replace(/^The /,"the ");
+    const object=e.object[0].toUpperCase()+e.object.slice(1);
+    page.innerHTML=`<p class="lead">Смените залог и проследите, что становится подлежащим. Время действия сохраняется.</p>
+    ${options(voiceExamples.map(x=>x.label),voiceIndex,"chooseVoiceExample")}
+    <p>${e.translation}</p>
+    ${options(["Активный","Пассивный"],passive,"changeVoice")}
+    <div aria-live="polite"><div class="line" lang="en">${passive
+      ? `${object} <i>${e.passive}</i> <em>${e.participle}</em> by ${agent}.`
+      : `${e.subject} <em>${e.verb}</em> ${e.object}.`}</div>
+    <p>${passive
+      ? `Теперь подлежащее — ${object}. Форма be — ${e.passive}, третья форма глагола — ${e.participle}. После by указан исполнитель.`
+      : `Подлежащее ${e.subject} называет исполнителя. В пассиве на первое место перейдёт ${e.object}.`}</p></div>`;
+  }
+  else if (route === "phrase")
+    page.innerHTML =
+      "<section><h2>Кто присматривает за сестрой?</h2>" +
+      options(["I", "She"], subject, "changeSubject") +
+      '<div class="line">' +
+      (subject ? "She" : "I") +
+      ' <button onclick="showWord(&quot;look&quot;)"><em>look' +
+      (subject ? "s" : "") +
+      " after</em></button> my sister.</div><p>Нажми на выделенную фразу, чтобы узнать её значение.</p></section>";
+  else {
+    const [t, m, e] = words[route];
+    page.innerHTML =
+      "<section><h2>" +
+      m +
+      "</h2><p>" +
+      e +
+      '</p><a class="link" href="#' +
+      { look: "phrase", work: "order", cook: "voice" }[route] +
+      '">К теме →</a></section>';
+  }
+  if (route === "phrase") page.innerHTML += '<a class="link" href="#look">В словарь →</a>';
+  else if (topics[route] || words[route])
+    page.innerHTML +=
+      '<a class="link" href="#' +
+      (topics[route] ? "topics" : "words") +
+      '">← ' +
+      (topics[route] ? "Все темы" : "Словарь") +
+      "</a>";
+}
+
+let voiceIndex = 0;
+function chooseVoiceExample(index) {
+  voiceIndex = index;
+  paint();
+}
+
+</script>
+    <script>
+function matches(query) {
+  const q = query.trim().toLowerCase().replaceAll("ё", "е").replace(/\s+/g, " ");
+  if (!q) return [];
+  const terms = (id) => {
+    const e = entries[id];
+    return [e.base, ...(e.forms || e.aliases), ...e.ru.split(", "), nouns[id] || ""].map((x) =>
+      x.replaceAll("ё", "е"),
+    );
+  };
+  const exact = keys.filter((id) => terms(id).includes(q));
+  return exact.length ? exact : keys.filter((id) => terms(id).some((term) => term.startsWith(q)));
+}
+let lastQuery = "";
+function dictionary(id) {
+  $("h1").textContent = "Словарь";
+  page.innerHTML = `<div class="dictionary"><label>${icon("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6")}<input id="lookup" type="search" autocomplete="off" aria-label="Поиск в словаре" placeholder="Слово, форма или перевод"></label><div id="hits" aria-live="polite"></div></div>`;
+  const field = $("#lookup");
+  field.value = id ? entries[id].base : lastQuery;
+  function searchWords() {
+    lastQuery = field.value;
+    const found = matches(lastQuery);
+    $("#save").hidden = true;
+    $("#hits").innerHTML = !lastQuery.trim()
+      ? ""
+      : !found.length
+        ? "<p>В учебном словаре пока нет такого слова. Проверьте написание или попробуйте начальную форму.</p>"
+        : found.length > 1
+          ? found.map((key) => row(key, entries[key].base, entries[key].ru)).join("")
+          : "";
+    if (found.length === 1) displayEntry(found[0]);
+  }
+  field.oninput = searchWords;
+  field.onkeydown = (e) => {
+    if (e.key === "Enter") $("#hits a.row")?.click();
+  };
+  searchWords();
+}
+function displayEntry(id) {
+  const e = entries[id];
+  current = id;
+  updateSave();
+  const labels = ["he / she / it", "Past Simple", "Причастие V3", "Форма -ing"];
+  $("#hits").innerHTML =
+    `<h2>${e.base}</h2><small>${e.type || "Глагол"}</small><div class="meaning">${e.ru}</div>
+ ${nouns[id] ? "<p><small>Существительное</small><br>" + nouns[id] + "</p>" : ""}
+ ${e.forms ? '<div class="forms">' + e.forms.map((v, i) => "<span><small>" + labels[i] + "</small><em>" + v + "</em></span>").join("") + "</div>" + options(["Прошедшее", "Настоящее", "Будущее"], 1, "shiftTime") : ""}
+ <div id="sentence"></div>${titles[e.topic] ? `<a class="link" href="#${e.topic}">${titles[e.topic]} →</a>` : ""}`;
+  if (e.forms) shiftTime(1);
+  else
+    $("#sentence").innerHTML =
+      '<div class="line">' + e.en + "</div><small>" + e.translation + "</small>";
+}
+function shiftTime(n) {
+  const e = entries[current];
+  if (e.topic === "tense10") {
+    const topic = "tense" + n + "0";
+    $("#hits .link").href = "#" + topic;
+    $("#hits .link").textContent = titles[topic] + " →";
+  }
+  const form = [e.forms[1], e.forms[0], e.base][n];
+  $("#sentence").innerHTML =
+    `<div class="line">She ${n === 2 ? "<i>will</i> " : ""}<em>${form}</em> ${e.tail}.</div><small>Она ${e.examples[[1, 0, 2][n]]}.</small>`;
+  document.querySelectorAll("#hits button").forEach((b, i) => b.setAttribute("aria-pressed", n === i));
+}
+
+</script>
+    <script>
+const timesMenu = {},
+  titles = {
+    home: "English Lab",
+    practice: "Соберите вопрос",
+  };
+for (const [id, v] of Object.entries({ ...topics, ...words })) titles[id] = v[0];
+["Прошедшее", "Настоящее", "Будущее"].forEach((group, j) => {
+  timesMenu[group] = aspects.map((name, k) => {
+    const id = "tense" + j + k;
+    titles[id] = times[j] + " " + name;
+    return id;
+  });
+});
+Object.assign(titles, {
+  tenses: "Все времена",
+  topics: "Каталог грамматики",
+  words: "Словарь",
+  saved: "Избранное",
+});
+const publishedGuides = guideRecords.filter(g => g.status === "published").sort((a,b) => a.order-b.order);
+const lessons = Object.fromEntries(publishedGuides.map(g => [g.id,g]));
+function guidesIn(section) {
+  return publishedGuides.filter(g => g.section === section).map(g => g.id);
+}
+for (const guide of publishedGuides) {
+  titles[guide.id] = guide.title;
+  if (guide.card) grammarCards[guide.id] = [guide.card.question, guide.card.example];
+}
+for (const id of keys) titles[id] = entries[id].base;
+titles.parts = "Части речи и члены предложения";
+titles.basicOrder = "Базовый порядок слов";
+const groups = [
+  ["Главная", "M2 6l10-4 10 4-10 4zM2 12l10 4 10-4M2 18l10 4 10-4", { Платформа: ["home"] }],
+  [
+    "Грамматика",
+    "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
+    {
+      Обзор: ["topics"],
+      Основы: ["parts", "basicOrder", ...guidesIn("Основы")],
+      Местоимения: guidesIn("Местоимения"),
+      Предложение: ["order", ...guidesIn("Предложение"), "voice"],
+      Времена: ["tenses", ...Object.values(timesMenu).flat()],
+    },
+  ],
+  [
+    "Словарь",
+    "M5 20V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6M9 10h4",
+    { "Поиск по слову": ["words", ...keys] },
+  ],
+  ["Практика", "M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6", { "Порядок слов": ["practice"] }],
+  ["Избранное", bookmark, { "Мои материалы": ["saved"] }],
+];
+
+const dictionaryGroup = groups.findIndex(([, , sections]) => Object.values(sections).flat().includes("words"));
+const oldRoutes = new Map([
+  ["builder", "order"], ["transform", "voice"], ["phrase", "look"],
+  ["lookverbs", "look"], ["saytell", "say"], ["bringtake", "bring"], ["collocations", "make"]
+]);
+
+for (const id of ["builder", "transform"]) {
+  if (saved.delete(id)) saved.add(oldRoutes.get(id));
+}
+
+</script>
+    <script>
+const mobile = matchMedia("(max-width:760px)"),
+  tree = $("#tree"),
+  body = document.body;
+let group = 1;
+body.classList.toggle("light", readSetting("light", false));
+function toggle(closed) {
+  body.classList.toggle("closed", closed);
+  $("#expand").setAttribute("aria-expanded", String(!closed));
+}
+function renderNav() {
+  $("nav").innerHTML =
+    groups
+      .map(
+        ([name, path], i) =>
+          '<a href="#' +
+          Object.values(groups[i][2])[0][0] +
+          '" title="' +
+          name +
+          '" aria-label="' +
+          name +
+          '" data-group="' +
+          i +
+          '" class="' +
+          (i === group ? "on" : "") +
+          '">' +
+          icon(path) +
+          "</a>",
+      )
+      .join("") +
+    '<button id="expand" title="Меню" aria-label="Меню">' +
+    icon("M3 5h18v14H3zM9 5v14") +
+    "</button>";
+  $("nav a").insertAdjacentHTML("afterend", '<button id="theme"></button>');
+  updateTheme();
+  $("#expand").hidden = group === dictionaryGroup;
+  $("#expand").style.display = group === dictionaryGroup ? "none" : "grid";
+  $("#expand").onclick = () => toggle(!body.classList.contains("closed"));
+  $("header span").textContent = groups[group][0];
+  input.value = "";
+  renderTree();
+}
+function renderTree() {
+  const query = input.value.trim().toLowerCase();
+  if (group === dictionaryGroup && !query) {
+    tree.innerHTML = "";
+    return;
+  }
+  const link = (id) =>
+    '<a href="#' +
+    id +
+    '" ' +
+    (id === current ? 'class="active" aria-current="page"' : "") +
+    ">" +
+    titles[id] +
+    "</a>";
+  function block(name, ids) {
+    if (!query && ids.length === 1) return link(ids[0]);
+    if (!query && name === "Времена") {
+      const open = location.hash && ids.includes(current);
+      return (
+        '<details id="timesBranch" ' +
+        (open ? "open" : "") +
+        '><summary>Времена</summary><div class="nested">' +
+        link("tenses") +
+        Object.entries(timesMenu)
+          .map(
+            ([period, items]) =>
+              "<details " +
+              (open && items.includes(current) ? "open" : "") +
+              "><summary>" +
+              period +
+              "</summary>" +
+              items.map(link).join("") +
+              "</details>",
+          )
+          .join("") +
+        "</div></details>"
+      );
+    }
+    return (
+      "<details " +
+      (query || (location.hash && ids.includes(current)) ? "open" : "") +
+      "><summary>" +
+      name +
+      "</summary>" +
+      ids.map(link).join("") +
+      "</details>"
+    );
+  }
+  tree.innerHTML = query
+    ? groups
+        .map(([name, , set]) => {
+          const ids =
+            name === "Словарь"
+              ? matches(query)
+              : Object.entries(set).flatMap(([label, items]) =>
+                  items.filter((id) =>
+                    [
+                      label,
+                      titles[id],
+                      ...(grammarCards[id] || []),
+                      ...(lessons[id]?.examples.flatMap(example => Object.values(example)) || []).map((x) => x.replace(/<[^>]+>/g, "")),
+                      ...(words[id] || topics[id] || []),
+                    ]
+                      .join(" ")
+                      .toLowerCase()
+                      .includes(query),
+                  ),
+                );
+          return ids.length ? block(name, ids) : "";
+        })
+        .join("") || "<p>Ничего не найдено</p>"
+    : Object.entries(groups[group][2])
+        .map(([name, ids]) => block(name, ids))
+        .join("");
+}
+tree.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  if (!summary || input.value.trim()) return;
+  const branch = summary.parentElement;
+  for (const sibling of branch.parentElement.querySelectorAll(":scope > details[open]")) {
+    if (sibling !== branch) sibling.open = false;
+    sibling.querySelectorAll("details[open]").forEach((item) => (item.open = false));
+  }
+});
+input.oninput = renderTree;
+input.onkeydown = (e) => {
+  if (e.key === "Enter") tree.querySelector("a")?.click();
+};
+$("#collapse").innerHTML = icon("M15 5l-7 7 7 7");
+$("#collapse").onclick = () => toggle(true);
+$("label").insertAdjacentHTML("afterbegin", icon("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"));
+$("nav").onclick = (e) => {
+  const target = e.target.closest("a");
+  if (!target) return;
+  e.preventDefault();
+  if (target.hash === "#words") {
+    lastQuery = "";
+    if (location.hash === "#words") openPage();
+    else location.hash = "words";
+    return;
+  }
+  group = +target.dataset.group;
+  renderNav();
+  toggle(false);
+  if (!mobile.matches || !group) location.hash = target.hash;
+  if ((!group || target.hash === "#saved") && mobile.matches) {
+    location.hash = target.hash;
+    toggle(true);
+  }
+};
+tree.onclick = (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  if (link.hash === location.hash) {
+    openPage();
+    return;
+  }
+  if (mobile.matches) toggle(true);
+};
+
+</script>
+    <script>
+// Только публичные настройки. Пустой URL включает локальный словарь.
+const labDatabase = { url: "https://lfdxoragqeqdssxagjme.supabase.co", publishableKey: "sb_publishable_pYBOZo1a8X_L0enoE1O23A_1zEvQPTT" };
+
+</script>
+    <script>
+// Небольшой учебный набор. Локальные статьи служат резервом.
+async function loadVerbCatalog({ url, publishableKey }) {
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) ||
+      !publishableKey.startsWith("sb_publishable_")) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const columns = "base,third_person,past,participle,gerund,ru,tail,present_ru,past_ru,future_ru";
+    const response = await fetch(url + "/rest/v1/lab_verbs?select=" + columns +
+      "&published=eq.true&order=base.asc&limit=500", {
+      headers: { apikey: publishableKey }, signal: controller.signal
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error("Некорректный ответ");
+    for (const item of rows) {
+      // Текущие шаблоны используют innerHTML. Принимаем только простой текст.
+      if (!columns.split(",").every(k => typeof item?.[k] === "string" &&
+          /^[a-zа-яё ,.'’–-]{1,160}$/iu.test(item[k]) && item[k].trim())) continue;
+      const {base, third_person, past, participle, gerund, ru, tail} = item;
+      if (!/^[a-z]+$/.test(base) || (base in titles && !entries[base]?.forms) ||
+          base in Object.prototype) continue;
+      const forms = [third_person, past, participle, gerund];
+      if (!entries[base]) {
+        keys.push(base);
+        titles[base] = base;
+        groups[dictionaryGroup][2]["Поиск по слову"].push(base);
+      }
+      entries[base] = {base, forms, ru, tail, topic: entries[base]?.topic || "tense10",
+        examples: [item.present_ru, item.past_ru, item.future_ru]};
+      verbs[base] = forms;
+    }
+  } catch {
+    console.warn("Supabase недоступен. Используется встроенный словарь.");
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+</script>
+    <script>
+function openPage() {
+  const requested = location.hash.slice(1);
+  const hash = oldRoutes.get(requested) || requested;
+  route = Object.hasOwn(titles, hash) ? hash : "topics";
+  current = route;
+  updateSave();
+  const contains = (g) => Object.values(g[2]).flat().includes(route);
+  if (!contains(groups[group])) group = groups.findIndex(contains);
+  renderNav();
+  toggle(mobile.matches || group === dictionaryGroup);
+  tree.querySelector(".active")?.scrollIntoView({ block: "nearest" });
+  document.title = titles[route] + " · English Lab";
+  $("h1").textContent = /^tense[0-2][0-3]$/.test(route) ? "" : titles[route];
+  $("h1").hidden = !$("h1").textContent;
+  if (/^tense[0-2][0-3]$/.test(route)) {
+    c = +route[5];
+    a = +route[6];
+    draw();
+  } else if (group === dictionaryGroup) dictionary(route === "words" ? null : route);
+  else if (route === "parts") partsLesson();
+  else if (route === "basicOrder") basicOrderLesson();
+  else if (lessons[route]) lesson();
+  else if (route === "saved")
+    page.innerHTML =
+      [...saved]
+        .filter((id) => Object.hasOwn(titles,id))
+        .map((id) => row(id, titles[id], id === "tenses" ? "12 форм" : "Открыть"))
+        .join("") ||
+      '<p>Здесь будут ваши материалы. Нажмите на закладку справа от заголовка любой темы.</p><a class="link" href="#topics">Выбрать тему →</a>';
+  else if (route === "topics") grammarCatalog();
+  else if (route === "tenses") tenseOverview();
+  else if (route === "home")
+    page.innerHTML = groups
+      .slice(1)
+      .map(([name, , set]) => row(Object.values(set)[0][0], name, Object.keys(set).join(" · ")))
+      .join("");
+  else {
+    paint();
+  }
+  scrollTo(0, 0);
+}
+const hintBox = $("#hint");
+function tooltip(e) {
+  const el = e.target.closest?.("[data-tip]");
+  hintBox.hidden = !el;
+  if (!el) return;
+  hintBox.textContent = el.dataset.tip;
+  const r = el.getBoundingClientRect();
+  hintBox.style.left = Math.max(6, Math.min(r.left, innerWidth - hintBox.offsetWidth - 8)) + "px";
+  hintBox.style.top = (r.top > 90 ? r.top - hintBox.offsetHeight - 7 : r.bottom + 6) + "px";
+}
+document.onmouseover = document.onfocusin = document.onclick = tooltip;
+window.onscroll = () => (hintBox.hidden = true);
+document.onkeydown = (e) => {
+  if (e.key === "Escape") {
+    hintBox.hidden = true;
+    if (!modal.open) toggle(true);
+  }
+};
+mobile.onchange = () => toggle(mobile.matches);
+function finishLoading() {
+  $("main").setAttribute("aria-busy", "false");
+  $(".loader").remove();
+}
+async function refreshCatalog() {
+  const initialHash = location.hash;
+  const pendingId = initialHash.slice(1);
+  const unknown = pendingId && !Object.hasOwn(titles, pendingId);
+  await loadVerbCatalog(labDatabase);
+  if (unknown && location.hash === initialHash && Object.hasOwn(entries, pendingId)) {
+    openPage();
+    return;
+  }
+  // Обновляем только открытый поиск, сохраняя ввод и позицию в уроке.
+  const field = $("#verbInput");
+  if (field && !$("#verbMenu").hidden)
+    showVerbs(field, field.value === w ? "" : field.value);
+  if ($("#lookup")?.value && !$("#hits .forms")) $("#lookup").oninput();
+  if (input.value) renderTree();
+}
+window.onhashchange = openPage;
+openPage();
+finishLoading();
+if (location.protocol !== "file:" && labDatabase.url) refreshCatalog();
+
+</script>
   </body>
 </html>

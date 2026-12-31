@@ -62,11 +62,23 @@ function finishLoading() {
   $("main").setAttribute("aria-busy", "false");
   $(".loader").remove();
 }
-async function startApp() {
-  if (labDatabase.url) await loadVerbCatalog(labDatabase);
-  window.onhashchange = openPage;
-  openPage();
-  if (document.readyState === "complete") finishLoading();
-  else window.addEventListener("load", finishLoading, { once: true });
+async function refreshCatalog() {
+  const initialHash = location.hash;
+  const pendingId = initialHash.slice(1);
+  const unknown = pendingId && !Object.hasOwn(titles, pendingId);
+  await loadVerbCatalog(labDatabase);
+  if (unknown && location.hash === initialHash && Object.hasOwn(entries, pendingId)) {
+    openPage();
+    return;
+  }
+  // Обновляем только открытый поиск, сохраняя ввод и позицию в уроке.
+  const field = $("#verbInput");
+  if (field && !$("#verbMenu").hidden)
+    showVerbs(field, field.value === w ? "" : field.value);
+  if ($("#lookup")?.value && !$("#hits .forms")) $("#lookup").oninput();
+  if (input.value) renderTree();
 }
-startApp();
+window.onhashchange = openPage;
+openPage();
+finishLoading();
+if (location.protocol !== "file:" && labDatabase.url) refreshCatalog();
