@@ -83,7 +83,7 @@ const guideRecords = [
       "question": "Как сказать, кто я и где я?",
       "example": "I am at home."
     },
-    "intro": "Выберите, кто сейчас дома.",
+    "intro": "В русском можно сказать «Я дома» или «Она врач». В английском между подлежащим и местом, профессией или признаком нужна связка. В настоящем времени у be три формы — am, is и are.",
     "examples": [
       {
         "label": "I",
@@ -115,9 +115,15 @@ const guideRecords = [
       "explanation": "С we, you и they используем are."
     },
     "next": "order",
-    "source": null,
+    "source": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple-be",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Как задать вопрос и ответить коротко?",
+      "Перенесите am, is или are в начало. Для отрицания поставьте not после связки. В утвердительном кратком ответе сохраните полную форму глагола.",
+      "Is Mia at home? — Yes, she is. / No, she isn’t.",
+      "Мия дома? — Да. / Нет."
+    ]
   },
   {
     "id": "articles",
@@ -178,7 +184,7 @@ const guideRecords = [
       "question": "Как указать день или время?",
       "example": "on Monday · at nine"
     },
-    "intro": "Выберите, когда начинается занятие.",
+    "intro": "Русское «в» перед временем переводится по-разному. Для точного часа нужен at, для дня или даты — on, для месяца, года или сезона — in. Сравните, как меняется одна и та же фраза.",
     "examples": [
       {
         "label": "Время",
@@ -212,7 +218,14 @@ const guideRecords = [
     "next": "articles",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Почему in the morning, но on Friday morning?",
+      "Часть дня сама по себе обычно требует in. Если указываем ещё и день недели, используем on. Перед next Friday, last week и every morning предлог не ставим.",
+      "We meet on Friday morning. We meet again next Friday.",
+      "Мы встречаемся в пятницу утром. Следующая встреча — в следующую пятницу."
+    ],
+    "reading": true
   },
   {
     "id": "ability",
@@ -223,7 +236,7 @@ const guideRecords = [
       "question": "Как сказать, что я умею делать?",
       "example": "I can swim."
     },
-    "intro": "Измените тип предложения. Обратите внимание на место can.",
+    "intro": "Can показывает умение или возможность. Для всех лиц форма одна. После can ставьте начальную форму глагола без to. Сравните утверждение, вопрос и отрицание.",
     "examples": [
       {
         "label": "Утверждение",
@@ -257,7 +270,13 @@ const guideRecords = [
     "next": "order",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/can",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Как понять, это вопрос об умении или просьба?",
+      "Вопрос Can you swim? обычно касается умения. Когда собеседник стоит рядом с окном, вопрос о том, может ли он его закрыть, скорее всего означает просьбу.",
+      "Can you close the window, please?",
+      "Закрой, пожалуйста, окно."
+    ]
   },
   {
     "id": "lookverbs",
@@ -309,7 +328,7 @@ const guideRecords = [
       "question": "Как сказать, что где-то что-то есть?",
       "example": "There are two books."
     },
-    "intro": "Расскажите, что лежит на столе. Измените количество предметов.",
+    "intro": "There is и there are вводят новый предмет в разговор. В русском переводе обычно сначала называют место. В английской фразе начните с there, затем выберите is или are по числу предметов.",
     "examples": [
       {
         "label": "Одна книга",
@@ -342,7 +361,13 @@ const guideRecords = [
     "next": "be",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-s-and-there-are",
     "status": "published",
-    "review": "pending"
+    "review": "rule-checked",
+    "note": [
+      "Что меняется, если книгу уже назвали?",
+      "В первой фразе мы сообщаем, что книга есть. Во второй собеседник уже знает о книге, и мы уточняем, где она.",
+      "There’s a book on the desk. The book is next to the lamp.",
+      "На столе лежит книга. Она рядом с лампой."
+    ]
   },
   {
     "id": "collocations",
@@ -525,7 +550,7 @@ const guideRecords = [
       "question": "Чем herself отличается от her?",
       "example": "She sees herself."
     },
-    "intro": "Мия и Анна стоят у зеркала. Мия смотрит в него. Кого она видит?",
+    "intro": "В зеркале Мия может увидеть себя или стоящую рядом Анну. Сравните, когда нужна возвратная форма, а когда достаточно обычного местоимения.",
     "examples": [
       {
         "label": "herself",
@@ -559,7 +584,14 @@ const guideRecords = [
     "next": "reciprocal",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-reflexive-myself-themselves-etc",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "«Себя» или «сама»?",
+      "В Mia saw herself слово herself отвечает на вопрос «кого?». В Mia herself called us оно подчёркивает, кто позвонил. Если убрать усиление, останется законченное сообщение.",
+      "Mia herself called us. → Mia called us.",
+      "Мия сама нам позвонила. → Мия нам позвонила."
+    ],
+    "reading": true
   },
   {
     "id": "reciprocal",
@@ -570,7 +602,7 @@ const guideRecords = [
       "question": "Друг друга или самих себя?",
       "example": "They draw each other."
     },
-    "intro": "Два художника рисуют портреты. Измените последнюю часть предложения и проследите, кто попал на холст.",
+    "intro": "Each other и one another обозначают взаимное действие. В паре оно направлено от одного человека к другому и обратно. Если каждый действует по отношению к себе, меняется и местоимение.",
     "examples": [
       {
         "label": "each other",
@@ -604,7 +636,14 @@ const guideRecords = [
     "next": "demonstratives",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/each-other-one-another",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Обязательно ли различать двоих и группу?",
+      "Нет. Обе формы подходят для двух и более участников. Each other встречается чаще. Важно, чтобы действие было взаимным.",
+      "The three neighbours help each other.",
+      "Три соседа помогают друг другу."
+    ],
+    "reading": true
   },
   {
     "id": "demonstratives",
@@ -615,7 +654,7 @@ const guideRecords = [
       "question": "Как выбрать this, that, these или those?",
       "example": "This is my book."
     },
-    "intro": "Представьте книги рядом с вами и на дальней полке. Выберите расстояние и количество.",
+    "intro": "Выбор зависит от расстояния и числа. На близкий предмет указываем this, на далёкий — that. Если предметов несколько, используем соответственно these и those.",
     "examples": [
       {
         "label": "Рядом · 1",
@@ -656,7 +695,13 @@ const guideRecords = [
     "next": "indefinite",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Можно ли обойтись без существительного?",
+      "Если вы показываете на предмет и собеседник понимает, о чём речь, слово books можно опустить. Число по-прежнему видно по этим двум словам — these и are.",
+      "These are mine. Those are yours.",
+      "Эти мои. Те твои."
+    ]
   },
   {
     "id": "indefinite",
@@ -667,7 +712,7 @@ const guideRecords = [
       "question": "Как сказать «кто-то», «кто-нибудь» или «никто»?",
       "example": "Someone is here."
     },
-    "intro": "Сравните четыре сообщения об одной комнате. Обратите внимание на форму глагола be.",
+    "intro": "Someone, anyone, no one и everyone говорят о людях, не называя имён. Все четыре слова согласуются с глаголом в единственном числе, даже когда перевод начинается со слова «все».",
     "examples": [
       {
         "label": "someone",
@@ -707,6 +752,13 @@ const guideRecords = [
     "next": "personal",
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns-indefinite-body-one-thing-where",
     "status": "published",
-    "review": "rule-checked"
+    "review": "rule-checked",
+    "note": [
+      "Где поставить прилагательное?",
+      "После неопределённого местоимения признак ставим вслед за ним. Сравните a new colleague и someone new. Так же строится something interesting.",
+      "I met someone new today.",
+      "Сегодня я познакомился с новым человеком."
+    ],
+    "reading": true
   }
 ];

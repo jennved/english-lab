@@ -32,11 +32,15 @@ with sync_playwright() as pw:
             check(q.prompt.includes('___') && q.explanation && q.choices.length>=2 &&
               q.choices.includes(q.answer) && new Set(q.choices).size===q.choices.length,'quiz');
             route=g.id;lesson();
+            if(g.source) check(document.querySelector('footer a[target="_blank"]')?.href===g.source,'source link');
+            if(g.note) check($('.lessonNote').textContent.includes(g.note[3]),'note');
+            if(g.note?.[4]) check($('.lessonNote a').href===g.note[4],'note link');
             for(const [i,e] of g.examples.entries()){
               check(e.label && e.line && e.translation && e.explanation,'example');
               if(g.reading){
                 const pair = document.querySelectorAll(".readingPair")[i];
                 check(pair.textContent.includes(e.translation),"reading");
+                if(g.headings) check(pair.querySelector('h3')?.textContent===e.label,'heading');
                 if(e.contrast) check(pair.textContent.includes(e.contrast.translation),"pair");
               }else{
                 selectVariant(i);

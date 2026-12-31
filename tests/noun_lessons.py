@@ -19,7 +19,13 @@ with sync_playwright() as pw:
         page.click('footer a[href="#countability"]')
         assert "two coffees" in page.inner_text(".readingPair")
         assert "a piece of advice" in page.inner_text(".lessonNote")
-        for lesson,drill in [("countability","nounPractice"),("zeroArticle","articlePractice")]:
+        for lesson, drill in [
+            ("countability", "nounPractice"),
+            ("zeroArticle", "articlePractice"),
+            ("usedTo", "constructionPractice"),
+            ("adjCompare", "adjectivePractice"),
+            ("frequency", "adverbPractice"),
+        ]:
             page.evaluate('id => location.hash = id',lesson)
             page.click(f'.study a[href="#{drill}"]')
             page.wait_for_selector(".drill")
@@ -36,12 +42,12 @@ with sync_playwright() as pw:
                 $('.drill .cta').click();
               };
               tasks.forEach((task,i)=>clickAnswer(task,i!==1));
-              if(!$('.drill h2').textContent.includes('5 из 6'))throw Error('score');
+              if(!$('.drill h2').textContent.includes((tasks.length-1)+' из '+tasks.length))throw Error('score');
               $('#retry').click();
               clickAnswer(tasks[1],true);
               if($('#retry')||!$('.drill h2').textContent.includes('1 из 1'))throw Error('retry');
               $('#restart').click();
-              if(!$('.drill .m').textContent.includes('1 из 6'))throw Error('restart');
+              if(!$('.drill .m').textContent.includes('1 из '+tasks.length))throw Error('restart');
             }""",drill)
         assert not errors, errors
         print(width, "OK")

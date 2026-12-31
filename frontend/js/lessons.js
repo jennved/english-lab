@@ -2,10 +2,19 @@ function sampleText({line, translation, explanation}) {
   return `<div class="line" lang="en">${line}</div><p class="translation">${translation}</p><p>${explanation}</p>`;
 }
 
-function readingExamples(examples) {
+function readingExamples(examples, headings) {
   return examples.map(example =>
-    `<div class="readingPair">${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
+    `<div class="readingPair">${headings ? `<h3>${example.label}</h3>` : ""}${sampleText(example)}${example.contrast ? sampleText(example.contrast) : ""}</div>`
   ).join("");
+}
+
+function sourceLink(url) {
+  const name = {
+    "dictionary.cambridge.org": "Cambridge Grammar",
+    "learnenglish.britishcouncil.org": "British Council",
+    "www.perfect-english-grammar.com": "Perfect English Grammar"
+  }[new URL(url).hostname];
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="Открыть источник в новой вкладке">${name || "Источник"}</a>`;
 }
 
 function lessonNote(note) {
@@ -13,11 +22,11 @@ function lessonNote(note) {
   const [title, text, en, ru, reference] = note;
   return `<div class="lessonNote"><h2>${title}</h2><p>${text}</p>
     <div lang="en">${en}</div><p class="translation">${ru}</p>
-    ${reference ? `<a href="${reference}" target="_blank" rel="noopener noreferrer">Подробнее в Cambridge Grammar</a>` : ""}</div>`;
+    ${reference ? sourceLink(reference) : ""}</div>`;
 }
 
 function lesson(n = 0) {
-  const {intro, examples, next, source, quiz, reading, contexts, section} = lessons[route];
+  const {intro, examples, next, source, quiz, reading, contexts, section, note, headings} = lessons[route];
   const drillId = Object.keys(drills).find(id => drills[id].section === section);
   const interactive = () => `${options(examples.map(example => example.label), n, "selectVariant")}
     ${contexts ? options(contexts, 0, "selectContext") : ""}
@@ -25,16 +34,16 @@ function lesson(n = 0) {
 
   page.innerHTML = `<p class="lead">${intro}</p>
     <div class="study"><section><h2>${reading ? "Сравните примеры" : "Попробуйте сами"}</h2>
-      ${reading ? readingExamples(examples) : interactive()}
+      ${reading ? readingExamples(examples, headings) : interactive()}
     </section>
-    <section>${lessonNote(guideNotes[route])}
+    <section>${lessonNote(note || guideNotes[route])}
       <h2>Проверьте себя</h2><p class="question">${quiz.prompt}</p>
       ${options(quiz.choices, -1, "grade")}
       <p role="status" id="feedback">Выберите подходящий вариант.</p>
       ${drillId ? `<a class="link" href="#${drillId}">Практика · ${drills[drillId].tasks.length} заданий →</a>` : ""}
     </section></div>
     <footer><a class="link" href="#${next}">${titles[next]} →</a>
-    ${source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">Правило в Cambridge Grammar</a>' : ""}</footer>`;
+    ${source ? sourceLink(source) : ""}</footer>`;
   if (!reading) selectVariant(n);
 }
 function selectVariant(n) {

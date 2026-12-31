@@ -4,6 +4,12 @@
 
 Начните с разбора предложения в каталоге грамматики. Нажмите She и замените на They. Сравните reads и read, затем ответьте на вопрос о дополнении.
 
+## Конструкции, прилагательные и наречия
+
+[Как различать used to, be used to и get used to](https://jennved.github.io/english-lab/#usedTo) · [Практика с used to и get](https://jennved.github.io/english-lab/#constructionPractice) · [Сравнение трёх учебных сайтов](docs/research/teaching.md)
+
+Снимки уроков · [Used to](docs/screenshots/used-to.png) · [Ремонт телефона](docs/screenshots/get-done-mobile.png) · [Степени сравнения](docs/screenshots/adjective-comparison.png) · [Hard и hardly](docs/screenshots/adverbs.png)
+
 ## Базовый порядок слов
 
 [Урок на компьютере](docs/screenshots/word-order.png) · [Урок на телефоне](docs/screenshots/word-order-mobile.png)
@@ -41,7 +47,9 @@
 | Что изменить | Файл внутри frontend |
 | --- | --- |
 | Цвета тем и оформление | styles/theme.css и styles/layout.css |
-| Методички с выбором примера и ответа | data/guides.js |
+| Базовые методички и общие функции | data/guides.js, data/guide-format.js |
+| Уроки по разделам | data/nouns.js, data/constructions.js, data/adjectives.js, data/adverbs.js |
+| Наборы заданий | data/drills.js |
 | Содержание 12 времён и формы глаголов | data/tenses.js |
 | Группы и адреса страниц | data/navigation.js |
 | Согласование глаголов | js/grammar.js |

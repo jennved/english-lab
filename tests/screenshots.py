@@ -8,6 +8,10 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     for name, route, width, height, light in [
         ('grammar', 'topics', 1440, 980, False),
+        ('used-to', 'usedTo', 1440, 960, False),
+        ('get-done-mobile', 'getDone', 390, 844, True),
+        ('adjective-comparison', 'adjCompare', 1440, 920, False),
+        ('adverbs', 'adverbPairs', 1440, 920, False),
         ('noun-number', 'nounNumber', 1440, 900, False),
         ('countability', 'countability', 1440, 900, False),
         ('article-mobile', 'definiteArticle', 390, 844, True),
@@ -30,6 +34,9 @@ with sync_playwright() as pw:
         page.wait_for_function('id => current === id', arg=route)
         if light:
             page.click('#theme')
+        if route == 'adjCompare':
+            page.get_by_role('button', name='expensive', exact=True).click()
+            page.get_by_role('button', name='Вся группа', exact=True).click()
         if route == 'nounNumber':
             page.get_by_role('button', name='child', exact=True).click()
             page.get_by_role('button', name='Два', exact=True).click()
