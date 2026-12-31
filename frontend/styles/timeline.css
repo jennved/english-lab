@@ -51,11 +51,13 @@
 @media(max-width:680px) {.timeGrid {grid-template-columns:1fr}}
 .sceneExample {font-size:16px;color:var(--text);margin-top:6px}
 .verbPicker {position:relative;margin:12px 0;max-width:360px}
-.verbToggle,#verbMenu input,#verbHits button {width:100%;text-align:left;padding:10px 12px;font-size:16px;color:var(--text)}
-.verbToggle,#verbMenu {border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.verbToggle b,#verbHits button[aria-pressed=true] {color:var(--verb)}
+#verbInput,#verbHits button {width:100%;text-align:left;padding:10px 12px;font-size:16px;color:var(--text)}
+#verbInput,#verbMenu {border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#verbInput,#verbHits button[aria-selected=true] {color:var(--verb)}
 #verbMenu {position:absolute;inset:100% 0 auto;z-index:10;box-shadow:0 10px 22px #0003}
-#verbMenu input {background:transparent;border-bottom:1px solid var(--line)}
+.verbPicker label {display:block;margin-bottom:5px;font-size:14px;color:var(--grey)}
+#verbMenu p {padding:10px 12px;margin:0;color:var(--grey)}
+#verbHits button[aria-selected=true] {background:var(--raised)}
 #verbHits {max-height:min(245px,38vh);overflow:auto}
 #verbHits button:hover,#verbHits button:focus {background:var(--raised)}
 #verbHits span,#verbHits p {color:var(--grey);margin-left:12px}
