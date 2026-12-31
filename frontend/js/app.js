@@ -58,11 +58,15 @@ document.onkeydown = (e) => {
   }
 };
 mobile.onchange = () => toggle(mobile.matches);
-window.onhashchange = openPage;
-openPage();
 function finishLoading() {
   $("main").setAttribute("aria-busy", "false");
   $(".loader").remove();
 }
-if (document.readyState === "complete") finishLoading();
-else window.addEventListener("load", finishLoading, { once: true });
+async function startApp() {
+  if (labDatabase.url) await loadVerbCatalog(labDatabase);
+  window.onhashchange = openPage;
+  openPage();
+  if (document.readyState === "complete") finishLoading();
+  else window.addEventListener("load", finishLoading, { once: true });
+}
+startApp();
